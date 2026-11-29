@@ -313,7 +313,8 @@ class Table:
     
     def go_bookmark(self):
         block = ARTICLES.get_bookmark()
-        if not block:
+        if not block or (\
+        (block.Ignore or block.Block) and CONFIG.new['BlockSubjects']):
             self.go_first_term()
             return
         self.update_cell()
