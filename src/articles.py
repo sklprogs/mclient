@@ -77,7 +77,7 @@ class Articles:
         return self.get_max_id() + 1
     
     def add(self, search='', url='', blocks=[], subjf=[]
-           ,prioritized=[], art_subj={}, phurl='', bookmark=None):
+           ,prioritized=[], art_subj={}, phurl=''):
         f = '[MClient] articles.Articles.add'
         # Do not add articles that were not found to history
         if not blocks:
@@ -99,7 +99,7 @@ class Articles:
                                     ,'prioritized' : prioritized
                                     ,'art_subj'    : art_subj
                                     ,'phurl'       : phurl
-                                    ,'bookmark'    : bookmark}
+                                    ,'bookmark'    : None}
         self.set_id(id_)
     
     def clear_article(self):

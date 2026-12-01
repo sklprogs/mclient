@@ -801,8 +801,7 @@ class App:
                         ,subjf = SUBJECTS.article
                         ,prioritized = SUBJECTS.prior
                         ,art_subj = ielems.art_subj
-                        ,phurl = ielems.phurl
-                        ,bookmark=TABLE.logic.block)
+                        ,phurl = ielems.phurl)
             HistorySubjects().add(ielems.art_subj)
             self.add_history()
         else:
