@@ -38,7 +38,7 @@ class Search:
                 return block
     
     def _search_sensitive_cell(self, blocks):
-        cellno = -1
+        cellno = TABLE.logic.block.cellno
         for block in blocks:
             if cellno == block.cellno:
                 continue
@@ -52,7 +52,7 @@ class Search:
                 return block
     
     def _search_insensitive_cell(self, blocks):
-        cellno = -1
+        cellno = TABLE.logic.block.cellno
         for block in blocks:
             if cellno == block.cellno:
                 continue
