@@ -933,6 +933,10 @@ class App:
         POPUP.gui.textbox.sig_pgdn.connect(lambda: TABLE.go_page(True))
         POPUP.gui.textbox.sig_go.connect(self.go_keyboard)
         POPUP.gui.textbox.sig_copy.connect(self.solve_copy)
+        POPUP.gui.bind(CONFIG.new['actions']['search_article_forward']['hotkeys']
+                      ,SEARCH.search_next)
+        POPUP.gui.bind(CONFIG.new['actions']['search_article_backward']['hotkeys']
+                      ,SEARCH.search_prev)
         
         self.gui.bind(('Ctrl+Q',), self.close)
         self.gui.bind(('Esc',), self.minimize)
