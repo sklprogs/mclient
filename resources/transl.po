@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MClient\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-26 21:17+0300\n"
-"PO-Revision-Date: 2026-09-26 21:20+0300\n"
+"POT-Creation-Date: 2026-12-05 22:57+0300\n"
+"PO-Revision-Date: 2026-12-05 22:59+0300\n"
 "Last-Translator: Peter Sklyar <skl.progs@gmail.com>\n"
 "Language-Team: ru <petersklyar@gmail.com>\n"
 "Language: ru_RU\n"
@@ -559,37 +559,29 @@ msgstr "Французский"
 msgid "test"
 msgstr "тест"
 
-#: mclient/src/instance.py:101
+#: mclient/src/instance.py:103
 msgid "not running"
 msgstr "не работает"
 
-#: mclient/src/logic.py:74
+#: mclient/src/logic.py:73
 msgid "Print"
 msgstr "Печать"
 
-#: mclient/src/logic.py:87 mclient/src/mclient.py:865
+#: mclient/src/logic.py:86 mclient/src/mclient.py:842
 msgid "Nothing has been found."
 msgstr "Ничего не найдено."
 
-#: mclient/src/logic.py:92 mclient/src/mclient.py:861
+#: mclient/src/logic.py:91 mclient/src/mclient.py:838
 msgid "Nothing has been found (skipped subjects: {})."
 msgstr "Ничего не найдено (игнорировано тематик: {})."
 
-#: mclient/src/logic.py:203
+#: mclient/src/logic.py:206
 msgid "The request is long ({} symbols). Do you really want to send it?"
 msgstr "Запрос длинный ({} символов). Отправить?"
 
-#: mclient/src/logic.py:230
+#: mclient/src/logic.py:233
 msgid "Unable to use unverified certificates!"
 msgstr "Не удается использовать неподтвержденные сертификаты!"
-
-#: mclient/src/logic.py:298
-msgid "Row #{}. Column #{}: \"{}\""
-msgstr "Строка №{}, столбец №{}: \"{}\""
-
-#: mclient/src/logic.py:312
-msgid "Row #{}. Column #{}. Text: \"{}\""
-msgstr "Строка №{}, столбец №{}. Текст: \"{}\""
 
 #: mclient/src/manager.py:108
 msgid "Phrases"
@@ -637,52 +629,60 @@ msgstr "Заблокировано {} тематик ({} ячеек)"
 msgid "Nothing was blocked"
 msgstr "Ничего не заблокировано"
 
-#: mclient/src/mclient.py:287
+#: mclient/src/mclient.py:267
 msgid "No suggestions are available!"
 msgstr "Нет доступных вариантов!"
 
-#: mclient/src/mclient.py:409 mclient/src/mclient.py:762
+#: mclient/src/mclient.py:374 mclient/src/mclient.py:726
 msgid "Open link: {}"
 msgstr "Открывается ссылка: {}"
 
-#: mclient/src/mclient.py:424
+#: mclient/src/mclient.py:389
 msgid "Status: {}"
 msgstr "Состояние: {}"
 
-#: mclient/src/mclient.py:462
+#: mclient/src/mclient.py:427
 msgid "what is \"{}\"?"
 msgstr "что такое \"{}\"?"
 
-#: mclient/src/mclient.py:576
+#: mclient/src/mclient.py:541
 msgid "A value of this field should be within the range of {}-{}!"
 msgstr "Значение этого поля должно быть в диапазоне {}-{}!"
 
-#: mclient/src/mclient.py:593
+#: mclient/src/mclient.py:558
 msgid "Table width: {}"
 msgstr "Ширина таблицы: {}"
 
-#: mclient/src/mclient.py:595
+#: mclient/src/mclient.py:560
 msgid "Term column width: {}"
 msgstr "Ширина столбца с терминами: {}"
 
-#: mclient/src/mclient.py:635 mclient/src/mclient.py:648
+#: mclient/src/mclient.py:600 mclient/src/mclient.py:613
 msgid "Set the number of columns to {} ({} in total)"
 msgstr "Задать число столбцов: {} (всего {})"
 
-#: mclient/src/mclient.py:701 mclient/src/mclient.py:708
-#: mclient/src/mclient.py:714 mclient/src/mclient.py:720
+#: mclient/src/mclient.py:666 mclient/src/mclient.py:673
+#: mclient/src/mclient.py:679 mclient/src/mclient.py:685
 msgid "Set language: {}"
 msgstr "Установка языка: \"{}\""
 
-#: mclient/src/mclient.py:831
+#: mclient/src/mclient.py:808
 msgid "Load article No. {} from memory"
 msgstr "Загрузка статьи №{} из памяти"
 
-#: mclient/src/mclient.py:1159
+#: mclient/src/mclient.py:1151
 msgid "Invalid configuration!"
 msgstr "Некорректная конфигурация!"
 
-#: mclient/src/popup/controller.py:84
+#: mclient/src/popup/controller.py:82
+msgid "Disable popup mode"
+msgstr "Отключение всплывающих окон"
+
+#: mclient/src/popup/controller.py:89
+msgid "Enable popup mode"
+msgstr "Включение всплывающих окон"
+
+#: mclient/src/popup/controller.py:97
 msgid "Full cell text"
 msgstr "Весь текст ячейки"
 
@@ -727,7 +727,7 @@ msgid "From the article"
 msgstr "Из статьи"
 
 #: mclient/src/prior_block/controller.py:199
-#: mclient/src/prior_block/controller.py:251 mclient/src/save/controller.py:188
+#: mclient/src/prior_block/controller.py:251 mclient/src/save/controller.py:159
 msgid ""
 "An unknown mode \"{}\"!\n"
 "\n"
@@ -782,35 +782,35 @@ msgstr "Номер строки изменен: {} → {}"
 msgid "Save article"
 msgstr "Сохранение статьи"
 
-#: mclient/src/save/controller.py:181 mclient/src/save/gui.py:20
+#: mclient/src/save/controller.py:152 mclient/src/save/gui.py:20
 msgid "Save as web-page (*.htm)"
 msgstr "Сохранить как веб-страницу (*.htm)"
 
-#: mclient/src/save/controller.py:183 mclient/src/save/gui.py:21
+#: mclient/src/save/controller.py:154 mclient/src/save/gui.py:21
 msgid "Save as plain text in UTF-8 (*.txt)"
 msgstr "Сохранить как обычный текст в кодировке UTF-8 (*.txt)"
 
-#: mclient/src/save/controller.py:185 mclient/src/save/gui.py:22
+#: mclient/src/save/controller.py:156 mclient/src/save/gui.py:22
 msgid "Copy article to clipboard"
 msgstr "Скопировать статью в буфер обмена"
 
-#: mclient/src/save/controller.py:198
+#: mclient/src/save/controller.py:169
 msgid "Web-pages (*.htm, *.html)"
 msgstr "Веб-страницы (*.htm, *.html)"
 
-#: mclient/src/save/controller.py:219
+#: mclient/src/save/controller.py:188
 msgid "Plain text (*.txt)"
 msgstr "Обычный текст (*.txt)"
 
-#: mclient/src/search/controller.py:75 mclient/src/search/controller.py:95
+#: mclient/src/search/controller.py:71 mclient/src/search/controller.py:89
 msgid "No matches!"
 msgstr "Совпадений нет!"
 
-#: mclient/src/search/controller.py:79
+#: mclient/src/search/controller.py:76
 msgid "The end has been reached. Searching from the start."
 msgstr "Достигнут конец. Поиск производится с начала."
 
-#: mclient/src/search/controller.py:99
+#: mclient/src/search/controller.py:94
 msgid "The start has been reached. Searching from the end."
 msgstr "Достигнуто начало. Поиск производится с конца."
 
@@ -1137,36 +1137,36 @@ msgstr "Начальный фрагмент: \"{}\""
 msgid "End fragment: \"{}\""
 msgstr "Конечный фрагмент: \"{}\""
 
-#: mclient/src/sources/multitrancom/elems.py:184
+#: mclient/src/sources/multitrancom/elems.py:193
 msgid "thes."
 msgstr "тез."
 
-#: mclient/src/sources/multitrancom/elems.py:185
+#: mclient/src/sources/multitrancom/elems.py:194
 msgid "Thesaurus"
 msgstr "Тезаурус"
 
-#: mclient/src/sources/multitrancom/elems.py:249
+#: mclient/src/sources/multitrancom/elems.py:258
 msgid "Separate words"
 msgstr "Отдельные слова"
 
-#: mclient/src/sources/multitrancom/elems.py:250
+#: mclient/src/sources/multitrancom/elems.py:259
 msgid "sep. words"
 msgstr "отд. слова"
 
-#: mclient/src/sources/multitrancom/elems.py:352
+#: mclient/src/sources/multitrancom/elems.py:361
 msgid "Unexpected block type: \"{}\"!"
 msgstr "Неожиданный тип блока: \"{}\"!"
 
-#: mclient/src/sources/multitrancom/elems.py:391
-#: mclient/src/sources/multitrancom/elems.py:404
+#: mclient/src/sources/multitrancom/elems.py:400
+#: mclient/src/sources/multitrancom/elems.py:413
 msgid "Block #{}. Text: \"{}\". URL: {}"
 msgstr "Блок №{}. Текст: \"{}\". URL: {}"
 
-#: mclient/src/sources/multitrancom/elems.py:433
+#: mclient/src/sources/multitrancom/elems.py:442
 msgid "Block #{}. Type: \"{}\". Text: \"{}\". URL: \"{}\""
 msgstr "Блок №{}. Тип: \"{}\". Текст: \"{}\". URL: \"{}\""
 
-#: mclient/src/sources/multitrancom/elems.py:580
+#: mclient/src/sources/multitrancom/elems.py:589
 msgid "See also"
 msgstr "См. также"
 
@@ -13890,32 +13890,28 @@ msgstr "ЗАБЛОКИРОВАНО"
 msgid "Paste symbols"
 msgstr "Вставка символов"
 
-#: mclient/src/table/controller.py:198 mclient/src/table/controller.py:203
+#: mclient/src/table/controller.py:33
+msgid "Disable block mode"
+msgstr "Отключение блочного режима"
+
+#: mclient/src/table/controller.py:35
+msgid "Enable block mode"
+msgstr "Включение блочного режима"
+
+#: mclient/src/table/controller.py:199 mclient/src/table/controller.py:204
 msgid "Page: {}. Minimal row no: {}. Maximal row no: {}"
 msgstr ""
 "Страница: {}. Минимальный номер строки: {}. Максимальный номер строки: {}"
 
-#: mclient/src/table/controller.py:252
-msgid "No cell is selected!"
-msgstr "Нет выбранных ячеек!"
-
-#: mclient/src/table/controller.py:393
+#: mclient/src/table/controller.py:380
 msgid "Window height: {}"
 msgstr "Высота окна: {}"
 
-#: mclient/src/table/controller.py:424
-msgid "Enable block mode"
-msgstr "Включение блочного режима"
-
-#: mclient/src/table/controller.py:430
-msgid "Disable block mode"
-msgstr "Отключение блочного режима"
-
-#: mclient/src/table/gui.py:95
+#: mclient/src/table/gui.py:137
 msgid "Index must be set externally!"
 msgstr "Индекс должен быть задан извне!"
 
-#: mclient/src/table/logic.py:160
+#: mclient/src/table/logic.py:162
 msgid "Table size: {}×{}"
 msgstr "Размеры таблицы: {}×{}"
 
@@ -13939,79 +13935,79 @@ msgstr "СТОЛБЕЦ"
 msgid "BLOCK"
 msgstr "БЛОК"
 
-#: mclient/src/tests/sources.py:534
+#: mclient/src/tests/sources.py:536
 msgid "Phrase \"{}\" is blocked"
 msgstr "Фраза \"{}\" блокируется"
 
-#: mclient/src/tests/sources.py:536
+#: mclient/src/tests/sources.py:538
 msgid "Phrase \"{}\" is NOT blocked"
 msgstr "Фраза \"{}\" НЕ блокируется"
 
-#: mclient/src/tests/sources.py:542
+#: mclient/src/tests/sources.py:544
 msgid "Phrase \"{}\" is prioritized"
 msgstr "Фраза \"{}\" имеет приоритет"
 
-#: mclient/src/tests/sources.py:544
+#: mclient/src/tests/sources.py:546
 msgid "Phrase \"{}\" is NOT prioritized"
 msgstr "Фраза \"{}\" НЕ имеет приоритета"
 
-#: mclient/src/tests/sources.py:550
+#: mclient/src/tests/sources.py:552
 msgid "Subject \"{}\" is blocked"
 msgstr "Тематика \"{}\" блокируется"
 
-#: mclient/src/tests/sources.py:552
+#: mclient/src/tests/sources.py:554
 msgid "Subject \"{}\" is NOT blocked"
 msgstr "Тематика \"{}\" НЕ блокируется"
 
-#: mclient/src/tests/sources.py:558
+#: mclient/src/tests/sources.py:560
 msgid "Subject \"{}\" is prioritized"
 msgstr "Тематика \"{}\" имеет приоритет"
 
-#: mclient/src/tests/sources.py:560
+#: mclient/src/tests/sources.py:562
 msgid "Subject \"{}\" is NOT prioritized"
 msgstr "Тематика \"{}\" НЕ имеет приоритета"
 
-#: mclient/src/tests/sources.py:649 mclient/src/tests/sources.py:702
+#: mclient/src/tests/sources.py:651 mclient/src/tests/sources.py:704
 msgid "Dictionary: \"{}\""
 msgstr "Словарь: \"{}\""
 
-#: mclient/src/tests/sources.py:653 mclient/src/tests/sources.py:704
+#: mclient/src/tests/sources.py:655 mclient/src/tests/sources.py:706
 msgid "Article:"
 msgstr "Статья:"
 
-#: mclient/src/tests/sources.py:915
+#: mclient/src/tests/sources.py:917
 msgid "Prioritized subjects:"
 msgstr "Приоритетные тематики"
 
-#: mclient/src/tests/sources.py:920
+#: mclient/src/tests/sources.py:922
 msgid "Subject: \"{}\""
 msgstr "Тематика: \"{}\""
 
-#: mclient/src/tests/sources.py:923
+#: mclient/src/tests/sources.py:925
 msgid "Highest priority (ascending order): {}"
 msgstr "Самый высокий приоритет (упорядоченность по возрастанию): {}"
 
-#: mclient/src/tests/sources.py:926
+#: mclient/src/tests/sources.py:928
 msgid "Details:"
 msgstr "Подробности:"
 
-#: mclient/src/tests/sources.py:933
+#: mclient/src/tests/sources.py:935
 msgid "SUBJECT"
 msgstr "ТЕМАТИКА"
 
-#: mclient/src/tests/sources.py:933
+#: mclient/src/tests/sources.py:935
 msgid "PRIORITY"
 msgstr "ПРИОРИТЕТ"
 
-#: mclient/src/tests/sources.py:956
+#: mclient/src/tests/sources.py:958
 msgid "SHORT"
 msgstr "КОРОТКО"
 
-#: mclient/src/tests/sources.py:956
+#: mclient/src/tests/sources.py:958
 msgid "FULL"
 msgstr "ПОЛНАЯ"
 
-#: mclient/src/tests/sources.py:1110
+#: mclient/src/tests/sources.py:1112
 msgid ""
 "The following pairs are not supported:\n"
 "{}"
@@ -14019,19 +14015,19 @@ msgstr ""
 "Следующие пары не поддерживаются:\n"
 "{}"
 
-#: mclient/src/tests/sources.py:1174
+#: mclient/src/tests/sources.py:1176
 msgid "Source: \"{}\"; pair: \"{}\"; search: \"{}\""
 msgstr "Источник: \"{}\"; пара: \"{}\"; запрос: \"{}\""
 
-#: mclient/src/tests/sources.py:1217
+#: mclient/src/tests/sources.py:1219
 msgid "Source: {}; timeout: {}"
 msgstr "Источник: {}; таймаут: {}"
 
-#: mclient/src/tests/sources.py:1223 mclient/src/tests/sources.py:1230
+#: mclient/src/tests/sources.py:1225 mclient/src/tests/sources.py:1232
 msgid "Offline"
 msgstr "Оффлайн"
 
-#: mclient/src/tests/sources.py:1233 mclient/src/tests/sources.py:1238
+#: mclient/src/tests/sources.py:1235 mclient/src/tests/sources.py:1240
 msgid "Source: {}; accessibility: {}"
 msgstr "Источник: {}; доступность: {}"
 
@@ -14906,6 +14902,15 @@ msgstr ""
 "Заданные параметры времени неверны или не поддерживаются.\n"
 "\n"
 "Подробности: {}"
+
+#~ msgid "Row #{}. Column #{}: \"{}\""
+#~ msgstr "Строка №{}, столбец №{}: \"{}\""
+
+#~ msgid "Row #{}. Column #{}. Text: \"{}\""
+#~ msgstr "Строка №{}, столбец №{}. Текст: \"{}\""
+
+#~ msgid "No cell is selected!"
+#~ msgstr "Нет выбранных ячеек!"
 
 #~ msgid "Row #{}. Column #{}"
 #~ msgstr "Строка №{}. Столбец №{}"
