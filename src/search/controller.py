@@ -40,6 +40,7 @@ class Search:
     def set_bindings(self):
         self.gui.bind(('Esc',), self.close)
         self.gui.ent_src.bind(('Return',), self.solve_enter)
+        self.gui.ent_src.widget.mousePressEvent = self.gui.ent_src.select_all
         self.gui.btn_srp.set_action(self.search_prev)
         self.gui.btn_srn.set_action(self.search_next)
         self.gui.btn_cls.action = self.close
