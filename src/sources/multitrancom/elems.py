@@ -152,7 +152,8 @@ class Trash:
         f = '[MClient] sources.multitrancom.elems.Trash.remove_year'
         old_len = len(self.blocks)
         self.blocks = [block for block in self.blocks \
-                      if not block.url.startswith('a=506&pl=')]
+                      if not block.url.startswith('a=506&pl=') \
+                      and not (block.type == 'comment' and block.text == '|')]
         rep.matches(f, old_len-len(self.blocks))
     
     def run(self):
