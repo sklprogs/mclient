@@ -34,7 +34,7 @@ class App:
         #TODO: elaborate
         skipped = []
         #skipped = com.get_skipped_terms()
-        code = HTM(TABLE.logic.blocks, skipped).run()
+        code = HTM(skipped).run()
         if not code:
             rep.empty(f)
             return
