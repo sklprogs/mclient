@@ -181,7 +181,7 @@
         }
     }
 ,"rows": {"height": 42
-         ,"border": {"color": "#CCCCCC", "length": 70}
+         ,"border": {"color": "red", "length": 70}
          }
 ,"columns":
     {"num": 6
