@@ -298,12 +298,15 @@ class Table:
         return True
     
     def set_col_width(self):
+        f = '[MClient] table.controller.Table.set_col_width'
         # For some reason, this works only after filling cells
         for colno in range(self.logic.colnum):
             if self._is_col_empty(colno):
                 width = 0
             else:
                 width = COL_WIDTH.get_width(colno)
+            mes = _('Set column #{} to width {}').format(colno, width)
+            Message(f, mes).show_info()
             self.gui.set_col_width(colno, width)
     
     def go_first_term(self):
