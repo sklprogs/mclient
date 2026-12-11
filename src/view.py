@@ -406,6 +406,13 @@ class Wrap:
         return row
     
     def wrap(self):
+        f = '[MClient] view.Wrap.wrap'
+        if COL_WIDTH.term_num == 0:
+            rep.empty(f)
+            return
+        elif COL_WIDTH.term_num < 0:
+            rep.wrong_input(f, COL_WIDTH.term_num)
+            return
         collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
         new_blocks = []
         source = dic = subj = wform = speech = transc = ''
@@ -426,7 +433,7 @@ class Wrap:
                 transc = block.transc
             elif block.cellno != cellno:
                 cellno = block.cellno
-                if self.colno + 1 == collimit:
+                if self.colno + 1 >= collimit:
                     new_blocks += self._create_row(block, True)
                 else:
                     self.colno += 1
