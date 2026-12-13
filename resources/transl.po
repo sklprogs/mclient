@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MClient\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 22:57+0300\n"
-"PO-Revision-Date: 2026-12-05 22:59+0300\n"
+"POT-Creation-Date: 2026-12-13 21:46+0300\n"
+"PO-Revision-Date: 2026-12-13 21:49+0300\n"
 "Last-Translator: Peter Sklyar <skl.progs@gmail.com>\n"
 "Language-Team: ru <petersklyar@gmail.com>\n"
 "Language: ru_RU\n"
@@ -348,38 +348,42 @@ msgstr "Любые вопросы, пожелания и пр. излагай�
 msgid "Wrong input data: \"{}\"!"
 msgstr "Недопустимые входные данные: \"{}\"!"
 
-#: mclient/src/columns.py:15
+#: mclient/src/columns.py:19
 msgid "Sources"
 msgstr "Источники"
 
-#: mclient/src/columns.py:15
+#: mclient/src/columns.py:19
 msgid "Dictionaries"
 msgstr "Словари"
 
-#: mclient/src/columns.py:16
+#: mclient/src/columns.py:20
 msgid "Subjects"
 msgstr "Тематики"
 
-#: mclient/src/columns.py:16
+#: mclient/src/columns.py:20
 msgid "Word forms"
 msgstr "Словоформы"
 
-#: mclient/src/columns.py:17
+#: mclient/src/columns.py:21
 msgid "Parts of speech"
 msgstr "Части речи"
 
-#: mclient/src/columns.py:18
+#: mclient/src/columns.py:22
 msgid "Transcriptions"
 msgstr "Транскрипции"
 
-#: mclient/src/columns.py:18 mclient/src/columns.py:24 mclient/src/columns.py:141
-#: mclient/src/columns.py:146
+#: mclient/src/columns.py:22 mclient/src/columns.py:28 mclient/src/columns.py:135
+#: mclient/src/columns.py:140
 msgid "Do not set"
 msgstr "Не задано"
 
+#: mclient/src/columns.py:104
+msgid "Set the number of term columns to {}"
+msgstr "Задать число столбцов с терминами: {}"
+
 #: mclient/src/columns.py:113
-msgid "Number of term columns: {}"
-msgstr "Число столбцов с терминами: {}"
+msgid "Create {} columns"
+msgstr "Создать {} столбцов"
 
 #: mclient/src/config.py:66
 msgid "Update default configuration"
@@ -563,23 +567,23 @@ msgstr "тест"
 msgid "not running"
 msgstr "не работает"
 
-#: mclient/src/logic.py:73
+#: mclient/src/logic.py:71
 msgid "Print"
 msgstr "Печать"
 
-#: mclient/src/logic.py:86 mclient/src/mclient.py:842
+#: mclient/src/logic.py:84 mclient/src/mclient.py:811
 msgid "Nothing has been found."
 msgstr "Ничего не найдено."
 
-#: mclient/src/logic.py:91 mclient/src/mclient.py:838
+#: mclient/src/logic.py:89 mclient/src/mclient.py:807
 msgid "Nothing has been found (skipped subjects: {})."
 msgstr "Ничего не найдено (игнорировано тематик: {})."
 
-#: mclient/src/logic.py:206
+#: mclient/src/logic.py:194
 msgid "The request is long ({} symbols). Do you really want to send it?"
 msgstr "Запрос длинный ({} символов). Отправить?"
 
-#: mclient/src/logic.py:233
+#: mclient/src/logic.py:209
 msgid "Unable to use unverified certificates!"
 msgstr "Не удается использовать неподтвержденные сертификаты!"
 
@@ -633,7 +637,7 @@ msgstr "Ничего не заблокировано"
 msgid "No suggestions are available!"
 msgstr "Нет доступных вариантов!"
 
-#: mclient/src/mclient.py:374 mclient/src/mclient.py:726
+#: mclient/src/mclient.py:374 mclient/src/mclient.py:696
 msgid "Open link: {}"
 msgstr "Открывается ссылка: {}"
 
@@ -645,32 +649,28 @@ msgstr "Состояние: {}"
 msgid "what is \"{}\"?"
 msgstr "что такое \"{}\"?"
 
-#: mclient/src/mclient.py:541
+#: mclient/src/mclient.py:535
 msgid "A value of this field should be within the range of {}-{}!"
 msgstr "Значение этого поля должно быть в диапазоне {}-{}!"
 
-#: mclient/src/mclient.py:558
+#: mclient/src/mclient.py:552
 msgid "Table width: {}"
 msgstr "Ширина таблицы: {}"
 
-#: mclient/src/mclient.py:560
+#: mclient/src/mclient.py:554
 msgid "Term column width: {}"
 msgstr "Ширина столбца с терминами: {}"
 
-#: mclient/src/mclient.py:600 mclient/src/mclient.py:613
-msgid "Set the number of columns to {} ({} in total)"
-msgstr "Задать число столбцов: {} (всего {})"
-
-#: mclient/src/mclient.py:666 mclient/src/mclient.py:673
-#: mclient/src/mclient.py:679 mclient/src/mclient.py:685
+#: mclient/src/mclient.py:636 mclient/src/mclient.py:643
+#: mclient/src/mclient.py:649 mclient/src/mclient.py:655
 msgid "Set language: {}"
 msgstr "Установка языка: \"{}\""
 
-#: mclient/src/mclient.py:808
+#: mclient/src/mclient.py:779
 msgid "Load article No. {} from memory"
 msgstr "Загрузка статьи №{} из памяти"
 
-#: mclient/src/mclient.py:1151
+#: mclient/src/mclient.py:1120
 msgid "Invalid configuration!"
 msgstr "Некорректная конфигурация!"
 
@@ -802,15 +802,15 @@ msgstr "Веб-страницы (*.htm, *.html)"
 msgid "Plain text (*.txt)"
 msgstr "Обычный текст (*.txt)"
 
-#: mclient/src/search/controller.py:71 mclient/src/search/controller.py:89
+#: mclient/src/search/controller.py:72 mclient/src/search/controller.py:90
 msgid "No matches!"
 msgstr "Совпадений нет!"
 
-#: mclient/src/search/controller.py:76
+#: mclient/src/search/controller.py:77
 msgid "The end has been reached. Searching from the start."
 msgstr "Достигнут конец. Поиск производится с начала."
 
-#: mclient/src/search/controller.py:94
+#: mclient/src/search/controller.py:95
 msgid "The start has been reached. Searching from the end."
 msgstr "Достигнуто начало. Поиск производится с конца."
 
@@ -1137,36 +1137,36 @@ msgstr "Начальный фрагмент: \"{}\""
 msgid "End fragment: \"{}\""
 msgstr "Конечный фрагмент: \"{}\""
 
-#: mclient/src/sources/multitrancom/elems.py:193
+#: mclient/src/sources/multitrancom/elems.py:194
 msgid "thes."
 msgstr "тез."
 
-#: mclient/src/sources/multitrancom/elems.py:194
+#: mclient/src/sources/multitrancom/elems.py:195
 msgid "Thesaurus"
 msgstr "Тезаурус"
 
-#: mclient/src/sources/multitrancom/elems.py:258
+#: mclient/src/sources/multitrancom/elems.py:259
 msgid "Separate words"
 msgstr "Отдельные слова"
 
-#: mclient/src/sources/multitrancom/elems.py:259
+#: mclient/src/sources/multitrancom/elems.py:260
 msgid "sep. words"
 msgstr "отд. слова"
 
-#: mclient/src/sources/multitrancom/elems.py:361
+#: mclient/src/sources/multitrancom/elems.py:362
 msgid "Unexpected block type: \"{}\"!"
 msgstr "Неожиданный тип блока: \"{}\"!"
 
-#: mclient/src/sources/multitrancom/elems.py:400
-#: mclient/src/sources/multitrancom/elems.py:413
+#: mclient/src/sources/multitrancom/elems.py:401
+#: mclient/src/sources/multitrancom/elems.py:414
 msgid "Block #{}. Text: \"{}\". URL: {}"
 msgstr "Блок №{}. Текст: \"{}\". URL: {}"
 
-#: mclient/src/sources/multitrancom/elems.py:442
+#: mclient/src/sources/multitrancom/elems.py:443
 msgid "Block #{}. Type: \"{}\". Text: \"{}\". URL: \"{}\""
 msgstr "Блок №{}. Тип: \"{}\". Текст: \"{}\". URL: \"{}\""
 
-#: mclient/src/sources/multitrancom/elems.py:589
+#: mclient/src/sources/multitrancom/elems.py:590
 msgid "See also"
 msgstr "См. также"
 
@@ -13903,7 +13903,11 @@ msgid "Page: {}. Minimal row no: {}. Maximal row no: {}"
 msgstr ""
 "Страница: {}. Минимальный номер строки: {}. Максимальный номер строки: {}"
 
-#: mclient/src/table/controller.py:380
+#: mclient/src/table/controller.py:308
+msgid "Set column #{} to width {}"
+msgstr "Привести столбец №{} к ширине {}"
+
+#: mclient/src/table/controller.py:383
 msgid "Window height: {}"
 msgstr "Высота окна: {}"
 
@@ -13911,7 +13915,7 @@ msgstr "Высота окна: {}"
 msgid "Index must be set externally!"
 msgstr "Индекс должен быть задан извне!"
 
-#: mclient/src/table/logic.py:162
+#: mclient/src/table/logic.py:159
 msgid "Table size: {}×{}"
 msgstr "Размеры таблицы: {}×{}"
 
@@ -14903,6 +14907,12 @@ msgstr ""
 "\n"
 "Подробности: {}"
 
+#~ msgid "Number of term columns: {}"
+#~ msgstr "Число столбцов с терминами: {}"
+
+#~ msgid "Set the number of columns to {} ({} in total)"
+#~ msgstr "Задать число столбцов: {} (всего {})"
+
 #~ msgid "Row #{}. Column #{}: \"{}\""
 #~ msgstr "Строка №{}, столбец №{}: \"{}\""
 
@@ -15668,9 +15678,6 @@ msgstr ""
 
 #~ msgid "This block does not contain a URL!"
 #~ msgstr "Этот блок не содержит URL!"
-
-#~ msgid "Set the number of columns to {}"
-#~ msgstr "Задать число столбцов: {}"
 
 #~ msgid "No subjects have been provided for blacklisting!"
 #~ msgstr "Список блокируемых тематик пуст!"
