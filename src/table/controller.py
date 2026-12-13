@@ -306,7 +306,7 @@ class Table:
             else:
                 width = COL_WIDTH.get_width(colno)
             mes = _('Set column #{} to width {}').format(colno, width)
-            Message(f, mes).show_info()
+            Message(f, mes).show_debug()
             self.gui.set_col_width(colno, width)
     
     def go_first_term(self):
