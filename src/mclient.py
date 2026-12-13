@@ -565,8 +565,8 @@ class App:
         # This loads the article and must come the last
         self.reset_article()
     
-    def change_col_no(self, no=0):
-        f = '[MClient] mclient.App.change_col_no'
+    def change_colnum(self, no=0):
+        f = '[MClient] mclient.App.change_colnum'
         if no:
             gi.objs.get_panel().opt_col.set(no)
         else:
@@ -919,16 +919,16 @@ class App:
         self.gui.bind(('Return', 'Enter',), self.go_keyboard)
         self.gui.bind(('Ctrl+Return', 'Ctrl+Enter',), self.solve_copy)
         
-        self.gui.bind(('Alt+0',), lambda:self.change_col_no(10))
-        self.gui.bind(('Alt+1',), lambda:self.change_col_no(1))
-        self.gui.bind(('Alt+2',), lambda:self.change_col_no(2))
-        self.gui.bind(('Alt+3',), lambda:self.change_col_no(3))
-        self.gui.bind(('Alt+4',), lambda:self.change_col_no(4))
-        self.gui.bind(('Alt+5',), lambda:self.change_col_no(5))
-        self.gui.bind(('Alt+6',), lambda:self.change_col_no(6))
-        self.gui.bind(('Alt+7',), lambda:self.change_col_no(7))
-        self.gui.bind(('Alt+8',), lambda:self.change_col_no(8))
-        self.gui.bind(('Alt+9',), lambda:self.change_col_no(9))
+        self.gui.bind(('Alt+0',), lambda:self.change_colnum(10))
+        self.gui.bind(('Alt+1',), lambda:self.change_colnum(1))
+        self.gui.bind(('Alt+2',), lambda:self.change_colnum(2))
+        self.gui.bind(('Alt+3',), lambda:self.change_colnum(3))
+        self.gui.bind(('Alt+4',), lambda:self.change_colnum(4))
+        self.gui.bind(('Alt+5',), lambda:self.change_colnum(5))
+        self.gui.bind(('Alt+6',), lambda:self.change_colnum(6))
+        self.gui.bind(('Alt+7',), lambda:self.change_colnum(7))
+        self.gui.bind(('Alt+8',), lambda:self.change_colnum(8))
+        self.gui.bind(('Alt+9',), lambda:self.change_colnum(9))
         
         self.gui.bind(CONFIG.new['actions']['clear_history']['hotkeys']
                      ,self.clear_history)
@@ -1070,7 +1070,8 @@ class App:
         gi.objs.panel.ent_src.widget.sig_right_arrow.connect(self.go_right)
         gi.objs.panel.opt_lg1.widget.activated.connect(self.go_search)
         gi.objs.panel.opt_lg2.widget.activated.connect(self.go_search)
-        gi.objs.panel.opt_col.set_action(self.change_col_no)
+        # Strangely, when no lambda is used, colnum is decremented by 1
+        gi.objs.panel.opt_col.set_action(lambda:self.change_colnum(0))
         
         self.symbols.gui.table.clicked.connect(self.paste_symbol)
         self.symbols.gui.table.sig_space.connect(self.paste_symbol)
