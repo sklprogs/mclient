@@ -436,7 +436,6 @@ class App:
     
     def toggle_alphabet(self):
         CONFIG.new['AlphabetizeTerms'] = not CONFIG.new['AlphabetizeTerms']
-        ARTICLES.delete_bookmarks()
         self.load_article()
     
     def add_history(self):
@@ -577,7 +576,6 @@ class App:
 
     def reset_article(self):
         if not gi.objs.get_article_proxy().is_welcome():
-            ARTICLES.delete_bookmarks()
             self.load_article()
         gi.objs.get_panel().ent_src.focus()
     
