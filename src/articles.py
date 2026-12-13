@@ -18,7 +18,6 @@ class Articles:
     
     def reset(self):
         self.set_values()
-        self.delete_bookmarks()
     
     def get_phurl(self):
         f = '[MClient] articles.Articles.get_phurl'
