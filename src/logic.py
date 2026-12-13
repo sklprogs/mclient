@@ -51,9 +51,7 @@ class App:
 class HTM:
 
     def __init__(self, skipped=0):
-        ''' - Takes ~0.01s for 'set' on AMD E-300.
-            - 'collimit' includes fixed blocks.
-        '''
+        # Takes ~0.01s for 'set' on AMD E-300
         self.code = ['<html><body><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">']
         self.landscape = ''
         self.skipped = 0
@@ -135,8 +133,6 @@ class HTM:
 class CurRequest:
 
     def __init__(self):
-        self.cols = ('source', 'dic', 'subj', 'wform', 'transc', 'speech')
-        self.collimit = len(self.cols)
         ''' Toggling blacklisting should not depend on a number of blocked
             subjects (otherwise, it is not clear how blacklisting should be
             toggled).
@@ -146,19 +142,11 @@ class CurRequest:
         '''
         self.reset()
     
-    def set_col_limit(self):
-        f = '[MClient] logic.CurRequest.set_col_limit'
-        if not CONFIG.Success:
-            rep.cancel(f)
-            return
-        self.collimit = CONFIG.new['columns']['num'] + len(self.cols)
-    
     def reset(self):
         self.htm = ''
         self.text = ''
         self.search = ''
         self.url = ''
-        self.set_col_limit()
 
 
 
@@ -208,18 +196,6 @@ class Commands:
             if not Message(f, mes, True).show_question():
                 Confirmed = False
         return Confirmed
-    
-    def export_style(self):
-        f = '[MClient] logic.Commands.export_style'
-        ''' Do not use 'gettext' to name internal types - this will make
-            the program ~0.6s slower.
-        '''
-        types = COL_WIDTH.get_fixed_types()
-        if not types:
-            rep.lazy(f)
-            return
-        REQUEST.cols = tuple(types)
-        #TODO: Should we change REQUEST.collimit here?
         
     def use_unverified(self):
         f = '[MClient] logic.Commands.use_unverified'
