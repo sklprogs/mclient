@@ -521,12 +521,6 @@ class App:
     def get_width(self):
         return self.gui.get_width()
     
-    def _set_col_num(self, window_width):
-        if window_width <= 1024:
-            return 3
-        else:
-            return 5
-    
     def suggest_col_widths(self):
         f = '[MClient] mclient.App.suggest_col_widths'
         table_width = self.get_width()
@@ -535,13 +529,13 @@ class App:
             return
         col_num = SETTINGS.gui.ent_num.get()
         if not col_num:
-            col_num = self._set_col_num(table_width)
+            col_num = CONFIG.new['columns']['num']
         col_num = Input(f, col_num).get_integer()
         if not 0 < col_num <= 10:
             mes = _('A value of this field should be within the range of {}-{}!')
             mes = mes.format(1, 10)
             Message(f, mes, True).show_warning()
-            col_num = self._set_col_num(table_width)
+            col_num = CONFIG.new['columns']['num']
         
         ''' How we got this formula. The recommended fixed column width
             is 63 (provided that there are 4 fixed columns). This value
@@ -563,56 +557,32 @@ class App:
         SETTINGS.gui.ent_num.set_text(col_num)
         SETTINGS.gui.ent_trm.set_text(term_width)
     
-    def set_col_num(self):
-        gi.objs.get_panel().opt_col.set(COL_WIDTH.term_num)
-    
     def apply_settings(self):
         SETTINGS.close()
         SUBJECTS.reset(ARTICLES.get_art_subj())
         SAVE_SETTINGS.run()
-        lg.com.export_style()
-        COL_WIDTH.reset()
-        COL_WIDTH.run()
-        self.set_col_num()
+        self.set_ui_colnum()
         # This loads the article and must come the last
-        self.set_columns()
+        self.reset_article()
     
-    def change_col_no(self, no):
-        gi.objs.get_panel().opt_col.set(no)
-        self.set_columns()
+    def change_col_no(self, no=0):
+        f = '[MClient] mclient.App.change_col_no'
+        if no:
+            gi.objs.get_panel().opt_col.set(no)
+        else:
+            no = gi.objs.get_panel().opt_col.get()
+            no = Input(f, no).get_integer()
+        COL_WIDTH.set_term_num(no)
+        self.reset_article()
 
-    def set_columns(self):
-        self.reset_columns()
+    def reset_article(self):
         if not gi.objs.get_article_proxy().is_welcome():
             ARTICLES.delete_bookmarks()
             self.load_article()
         gi.objs.get_panel().ent_src.focus()
-
-    def reset_columns(self):
-        ''' Count only term columns since fixed columns can now have zero width
-            (they are not visible to the user and are not considered by them).
-        '''
-        f = '[MClient] mclient.App.reset_columns'
-        if not ARTICLES.is_parallel():
-            CONFIG.new['columns']['num'] = Input(title = f
-                                                ,value = gi.objs.get_panel().opt_col.get()).get_integer()
-        collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
-        mes = _('Set the number of columns to {} ({} in total)')
-        mes = mes.format(COL_WIDTH.term_num, collimit)
-        Message(f, mes).show_info()
     
-    def update_columns(self):
-        ''' Update a column number in GUI; adjust the column number (both logic
-            and GUI) in special cases.
-        '''
-        f = '[MClient] mclient.App.update_columns'
-        if not ARTICLES.is_parallel():
-            CONFIG.new['columns']['num'] = COL_WIDTH.term_num
-        gi.objs.get_panel().opt_col.set(COL_WIDTH.term_num)
-        collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
-        mes = _('Set the number of columns to {} ({} in total)')
-        mes = mes.format(COL_WIDTH.term_num, collimit)
-        Message(f, mes).show_info()
+    def set_ui_colnum(self):
+        gi.objs.get_panel().opt_col.set(CONFIG.new['columns']['num'])
     
     def auto_swap(self):
         f = '[MClient] mclient.App.auto_swap'
@@ -782,6 +752,7 @@ class App:
         SUGGEST.close()
         timer = Timer(f)
         timer.start()
+        COL_WIDTH.reset()
 
         if search or url:
             artid = ARTICLES.find(search, url)
@@ -819,9 +790,7 @@ class App:
         blocks = Wrap(blocks).run()
         blocks = Phsubj(blocks).run()
         
-        COL_WIDTH.reset()
-        COL_WIDTH.run()
-        self.update_columns()
+        self.set_ui_colnum()
         TABLE.reset(blocks)
         
         #REQUEST.text = lg.com.get_text(cells)
@@ -1102,7 +1071,7 @@ class App:
         gi.objs.panel.ent_src.widget.sig_right_arrow.connect(self.go_right)
         gi.objs.panel.opt_lg1.widget.activated.connect(self.go_search)
         gi.objs.panel.opt_lg2.widget.activated.connect(self.go_search)
-        gi.objs.panel.opt_col.set_action(self.set_columns)
+        gi.objs.panel.opt_col.set_action(self.change_col_no)
         
         self.symbols.gui.table.clicked.connect(self.paste_symbol)
         self.symbols.gui.table.sig_space.connect(self.paste_symbol)

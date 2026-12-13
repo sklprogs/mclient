@@ -13,7 +13,7 @@ from config import CONFIG
 from format import Block as fmBlock
 from subjects import SUBJECTS
 from articles import ARTICLES
-from columns import COL_WIDTH
+from columns import COL_WIDTH, FIXED_COLNUM
 
 
 class Phrases:
@@ -401,19 +401,15 @@ class Wrap:
         row = []
         self.rowno += 1
         self.colno = 0
-        for column in COL_WIDTH.columns[:COL_WIDTH.fixed_num]:
+        for column in COL_WIDTH.columns[:FIXED_COLNUM]:
             row.append(self._create_block(block, column, Empty))
         return row
     
     def wrap(self):
         f = '[MClient] view.Wrap.wrap'
-        if COL_WIDTH.term_num == 0:
-            rep.empty(f)
+        if CONFIG.new['columns']['num'] < 0:
+            rep.wrong_input(f, CONFIG.new['columns']['num'])
             return
-        elif COL_WIDTH.term_num < 0:
-            rep.wrong_input(f, COL_WIDTH.term_num)
-            return
-        collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
         new_blocks = []
         source = dic = subj = wform = speech = transc = ''
         cellno = 0
@@ -433,7 +429,7 @@ class Wrap:
                 transc = block.transc
             elif block.cellno != cellno:
                 cellno = block.cellno
-                if self.colno + 1 >= collimit:
+                if self.colno + 1 >= COL_WIDTH.get_collimit():
                     new_blocks += self._create_row(block, True)
                 else:
                     self.colno += 1

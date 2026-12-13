@@ -5,6 +5,7 @@ from skl_shared.localize import _
 from skl_shared.message.controller import rep, Message
 from skl_shared.logic import Text
 from config import CONFIG
+from columns import FIXED_COLNUM
 
 
 class Table:
@@ -19,10 +20,6 @@ class Table:
     def set_values(self):
         self.rownum = 0
         self.colnum = 0
-        ''' This is a constant value and should be manually changed only when
-            new fixed types are introduced.
-        '''
-        self.fixed_num = 6
         self.blocks = self.non_empty = []
         self.up = []
         self.down = []
@@ -243,7 +240,7 @@ class Table:
             rep.empty(f)
             return
         for block in self.non_empty:
-            if block.rowno == self.block.rowno and block.colno >= self.fixed_num:
+            if block.rowno == self.block.rowno and block.colno >= FIXED_COLNUM:
                 self.block = block
                 return
     

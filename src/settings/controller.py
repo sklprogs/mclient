@@ -101,10 +101,10 @@ class Save:
         col_num = Input(f, col_num).get_integer()
         if not 0 < col_num <= 10:
             self._report_wrong_range(f, 1, 10)
-            col_num = 5
+            col_num = CONFIG.new['columns']['num']
             SETTINGS.gui.ent_num.reset()
             SETTINGS.gui.ent_num.insert(col_num)
-        CONFIG.new['columns']['num'] = col_num
+        COL_WIDTH.set_term_num(col_num)
     
     def save_term_col_width(self):
         f = '[MClient] settings.controller.Save.save_term_col_width'

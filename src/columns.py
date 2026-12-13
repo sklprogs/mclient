@@ -8,6 +8,10 @@ from config import CONFIG
 from articles import ARTICLES
 from instance import Column as iColumn
 
+''' This is a constant value and should be changed only when new fixed types are
+    introduced (or if blocks with empty text are no longer allowed). '''
+FIXED_COLNUM = 6
+
 
 class AllTypes:
     
@@ -35,7 +39,6 @@ class Column(iColumn):
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fixed_num = 6
     
     def set_type(self):
         f = '[MClient] columns.Column.set_type'
@@ -55,7 +58,7 @@ class Column(iColumn):
         if not CONFIG.Success:
             rep.cancel(f)
             return
-        if self.no < self.fixed_num:
+        if self.no < FIXED_COLNUM:
             self._set_fixed_width()
         else:
             self.width = CONFIG.new['columns']['terms']['width']
@@ -66,7 +69,7 @@ class Column(iColumn):
             rep.cancel(f)
             return
         self.no = no
-        if self.no < self.fixed_num:
+        if self.no < FIXED_COLNUM:
             self.set_type()
         self.set_width()
 
@@ -80,45 +83,33 @@ class Columns:
     '''
     def __init__(self):
         self.Success = CONFIG.Success
-        self.reset()
-    
-    def reset(self):
-        self.term_num = 0
-        self.fixed_num = 6
         self.min_width = 1
         self.columns = []
     
-    def run(self):
-        self.set_term_num()
+    def reset(self):
         self.set_columns()
     
-    def get_col_num(self):
-        ''' A subject from the 'Phrases' section usually has an 'original +
-            translation' structure, so we need to switch off sorting terms and
-            ensure that the number of columns is divisible by 2.
-        '''
-        f = '[MClient] columns.Columns.get_col_num'
-        if not self.Success:
-            rep.cancel(f)
-            return 2
-        if not ARTICLES.is_parallel() or CONFIG.new['columns']['num'] % 2 == 0:
-            return CONFIG.new['columns']['num']
-        if CONFIG.new['columns']['num'] > 2:
-            return CONFIG.new['columns']['num'] - 1
-        return 2
+    def get_collimit(self):
+        return FIXED_COLNUM + CONFIG.new['columns']['num']
     
-    def set_term_num(self):
+    def set_term_num(self, num):
         f = '[MClient] columns.Columns.set_term_num'
-        self.term_num = self.get_col_num()
-        mes = _('Number of term columns: {}').format(self.term_num)
-        Message(f, mes).show_debug()
+        if not 0 < num < 11:
+            rep.wrong_input(f, num)
+            return
+        CONFIG.new['columns']['num'] = num
+        mes = _('Set the number of term columns to {}').format(CONFIG.new['columns']['num'])
+        Message(f, mes).show_info()
     
     def set_columns(self):
         f = '[MClient] columns.Columns.set_columns'
         if not self.Success:
             rep.cancel(f)
             return
-        for i in range(self.fixed_num + self.term_num):
+        self.columns = []
+        mes = _('Create {} columns').format(self.get_collimit())
+        Message(f, mes).show_info()
+        for i in range(self.get_collimit()):
             column = Column()
             column.add(i)
             self.columns.append(column)
@@ -150,10 +141,8 @@ class Columns:
         if not self.Success:
             rep.cancel(f)
             return []
-        return [column.type for column in self.columns \
-               if column.no < self.fixed_num]
+        return [column.type for column in self.columns if column.no < FIXED_COLNUM]
 
 
 ALL_TYPES = AllTypes()
 COL_WIDTH = Columns()
-COL_WIDTH.run()
