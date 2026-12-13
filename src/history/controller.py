@@ -44,6 +44,9 @@ class History:
         # Must be done only after setting a model
         self.gui.history.selectionModel().selectionChanged.connect(self.change_row)
     
+    def clear(self):
+        self.model.clear()
+    
     def _go_row(self, rowno):
         self.gui.clear_selection()
         index_ = self.model.index(rowno, 0)

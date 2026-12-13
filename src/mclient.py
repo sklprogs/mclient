@@ -473,6 +473,7 @@ class App:
     def clear_history(self):
         ARTICLES.reset()
         REQUEST.reset()
+        self.history.clear()
         self.solve_screen()
     
     def go_back(self):
