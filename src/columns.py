@@ -84,7 +84,10 @@ class Columns:
     def __init__(self):
         self.Success = CONFIG.Success
         self.min_width = 1
-        self.columns = []
+        ''' We need to create empty columns at start so that we would not get
+            IndexError from columns.Columns.get_width when opening settings
+            at welcome screen. '''
+        self.reset()
     
     def reset(self):
         self.set_columns()
