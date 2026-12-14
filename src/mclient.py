@@ -100,16 +100,13 @@ class UpdateUI:
     def update_block(self):
         f = '[MClient] mclient.UpdateUI.update_block'
         blocks = ARTICLES.get_blocks()
-        cells = 0
+        blcount = 0
         subj = []
-        cellnos = []
         for block in blocks:
-            if block.Block and not block.cellno in cellnos:
-                cells += 1
-                cellnos.append(block.cellno)
-                if block.type in ('subj', 'phsubj') and block.text \
-                and not block.text in subj:
-                    subj.append(block.text)
+            if (block.Ignore or block.Block) and block.text:
+                blcount += 1
+                if not block.subj in subj:
+                    subj.append(block.subj)
         mes = [_('Subject blocking')]
         if CONFIG.new['BlockSubjects'] and subj:
             gi.objs.get_panel().btn_blk.activate()
@@ -121,8 +118,8 @@ class UpdateUI:
         else:
             mes.append(_('Status: OFF'))
             BLOCK.gui.cbx_pri.disable()
-        if cells:
-            sub = _('Blocked {} subjects ({} cells)').format(len(subj), cells)
+        if blcount:
+            sub = _('Blocked {} blocks in {} subjects').format(blcount, len(subj))
         else:
             sub = _('Nothing was blocked')
         mes.append(sub)
