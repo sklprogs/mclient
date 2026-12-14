@@ -2,6 +2,8 @@
 alphabetize terms (?), get cell duplicates
 
 all:
+- F2 should work in popups too
+- Ctrl+Shift+Del in history window should work too
 - Bind Home and End to popup
 - Implement selecting blocks upon mouse hovering and copying them in a popup.
 - (as an option) Delete stress in blocks like здр'авствуйте, прив'ет. Do not

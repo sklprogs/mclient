@@ -1,2 +1,3 @@
 - Scroll a cell which has many blocks and is not fully visible:
   mdic: "set": вделывать, вправить...
+- Multiple blocks to delete: mdic: sexual cell

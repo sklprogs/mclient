@@ -1,4 +1,5 @@
 all:
+- mdic: cell -> absolute cell: Page Up is very slow
 - [blocks] Traceback (most recent call last):
   File "/home/pete/bin/mclient/src/mclient.py", line 906, in quit
     self.thread.end()
