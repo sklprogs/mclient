@@ -253,6 +253,8 @@ class Subjects(Create):
         super().__init__(*args, **kwargs)
     
     def get_priority(self, subject):
+        if not CONFIG.new['PrioritizeSubjects']:
+            return -1
         for isubj in self.subjects:
             if subject in (isubj.subj, isubj.subjf):
                 return isubj.subjpr
@@ -304,9 +306,10 @@ class Subjects(Create):
             subjects must be collected beforehand. 'IT' will be shown as not
             prioritized if the article has only 'IT, tech.'.
         '''
-        for isubj in self.subjects:
-            if subject in (isubj.subj, isubj.subjf):
-                return isubj.prior_index > -1
+        if CONFIG.new['PrioritizeSubjects']:
+            for isubj in self.subjects:
+                if subject in (isubj.subj, isubj.subjf):
+                    return isubj.prior_index > -1
 
 
 SUBJECTS = Subjects()
