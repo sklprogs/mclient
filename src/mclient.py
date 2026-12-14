@@ -127,14 +127,15 @@ class UpdateUI:
         gi.objs.panel.btn_blk.set_hint()
     
     def update_go_next(self):
+        # Update the button to go to the next article
         if ARTICLES.is_last():
             gi.objs.get_panel().btn_nxt.inactivate()
         else:
             gi.objs.get_panel().btn_nxt.activate()
     
     def update_go_prev(self):
-        # Update the button to move to the previous article
-        if ARTICLES.get_len():
+        # Update the button to go to the previous article
+        if ARTICLES.id > 0:
             gi.objs.get_panel().btn_prv.activate()
         else:
             gi.objs.get_panel().btn_prv.inactivate()
