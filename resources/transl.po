@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MClient\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:46+0300\n"
-"PO-Revision-Date: 2026-12-13 21:49+0300\n"
+"POT-Creation-Date: 2026-12-14 22:00+0300\n"
+"PO-Revision-Date: 2026-12-14 22:02+0300\n"
 "Last-Translator: Peter Sklyar <skl.progs@gmail.com>\n"
 "Language-Team: ru <petersklyar@gmail.com>\n"
 "Language: ru_RU\n"
@@ -513,23 +513,23 @@ msgstr "Вставить предыдущий запрос"
 msgid "Capture Ctrl-c-c and Ctrl-Ins-Ins"
 msgstr "Перехватывать Ctrl-c-c и Ctrl-Ins-Ins"
 
-#: mclient/src/history/controller.py:99
+#: mclient/src/history/controller.py:102
 msgid "History"
 msgstr "История"
 
-#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:125
+#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:130
 msgid "#"
 msgstr "№"
 
-#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:125
+#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:130
 msgid "Source language"
 msgstr "Исходный язык"
 
-#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:125
+#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:130
 msgid "Target language"
 msgstr "Конечный язык"
 
-#: mclient/src/history/gui.py:20 mclient/src/history/gui.py:126
+#: mclient/src/history/gui.py:20 mclient/src/history/gui.py:131
 msgid "Request"
 msgstr "Запрос"
 
@@ -537,29 +537,29 @@ msgstr "Запрос"
 msgid "Header"
 msgstr "Заголовок"
 
-#: mclient/src/history/gui.py:44
+#: mclient/src/history/gui.py:47
 msgid "List out of bounds at row #{}, column #{}!"
 msgstr "Выход за границы массива, ряд №{}, столбец №{}!"
 
-#: mclient/src/history/gui.py:127 mclient/src/history/gui.py:128
-#: mclient/src/history/gui.py:129
+#: mclient/src/history/gui.py:132 mclient/src/history/gui.py:133
+#: mclient/src/history/gui.py:134
 msgid "Russian"
 msgstr "Русский"
 
-#: mclient/src/history/gui.py:127 mclient/src/history/gui.py:128
-#: mclient/src/history/gui.py:129
+#: mclient/src/history/gui.py:132 mclient/src/history/gui.py:133
+#: mclient/src/history/gui.py:134
 msgid "English"
 msgstr "Английский"
 
-#: mclient/src/history/gui.py:135
+#: mclient/src/history/gui.py:140
 msgid "Arabic"
 msgstr "Арабский"
 
-#: mclient/src/history/gui.py:135
+#: mclient/src/history/gui.py:140
 msgid "French"
 msgstr "Французский"
 
-#: mclient/src/history/gui.py:135
+#: mclient/src/history/gui.py:140
 msgid "test"
 msgstr "тест"
 
@@ -571,11 +571,11 @@ msgstr "не работает"
 msgid "Print"
 msgstr "Печать"
 
-#: mclient/src/logic.py:84 mclient/src/mclient.py:811
+#: mclient/src/logic.py:84 mclient/src/mclient.py:807
 msgid "Nothing has been found."
 msgstr "Ничего не найдено."
 
-#: mclient/src/logic.py:89 mclient/src/mclient.py:807
+#: mclient/src/logic.py:89 mclient/src/mclient.py:803
 msgid "Nothing has been found (skipped subjects: {})."
 msgstr "Ничего не найдено (игнорировано тематик: {})."
 
@@ -596,12 +596,12 @@ msgid "Sort terms by alphabet"
 msgstr "Сортировка терминов по алфавиту"
 
 #: mclient/src/mclient.py:53 mclient/src/mclient.py:69 mclient/src/mclient.py:86
-#: mclient/src/mclient.py:119
+#: mclient/src/mclient.py:116
 msgid "Status: ON"
 msgstr "Состояние: ВКЛ"
 
 #: mclient/src/mclient.py:55 mclient/src/mclient.py:72 mclient/src/mclient.py:89
-#: mclient/src/mclient.py:122
+#: mclient/src/mclient.py:119
 msgid "Status: OFF"
 msgstr "Состояние: ВЫКЛ"
 
@@ -621,56 +621,56 @@ msgstr "{} тематик упорядочено по приоритету"
 msgid "Nothing to prioritize"
 msgstr "Приоритизация не требуется"
 
-#: mclient/src/mclient.py:113
+#: mclient/src/mclient.py:110
 msgid "Subject blocking"
 msgstr "Блокировка тематик"
 
-#: mclient/src/mclient.py:125
-msgid "Blocked {} subjects ({} cells)"
-msgstr "Заблокировано {} тематик ({} ячеек)"
+#: mclient/src/mclient.py:122
+msgid "Blocked {} blocks in {} subjects"
+msgstr "Заблокировано {} блоков в {} тематиках"
 
-#: mclient/src/mclient.py:127
+#: mclient/src/mclient.py:124
 msgid "Nothing was blocked"
 msgstr "Ничего не заблокировано"
 
-#: mclient/src/mclient.py:267
+#: mclient/src/mclient.py:264
 msgid "No suggestions are available!"
 msgstr "Нет доступных вариантов!"
 
-#: mclient/src/mclient.py:374 mclient/src/mclient.py:696
+#: mclient/src/mclient.py:371 mclient/src/mclient.py:692
 msgid "Open link: {}"
 msgstr "Открывается ссылка: {}"
 
-#: mclient/src/mclient.py:389
+#: mclient/src/mclient.py:386
 msgid "Status: {}"
 msgstr "Состояние: {}"
 
-#: mclient/src/mclient.py:427
+#: mclient/src/mclient.py:424
 msgid "what is \"{}\"?"
 msgstr "что такое \"{}\"?"
 
-#: mclient/src/mclient.py:535
+#: mclient/src/mclient.py:532
 msgid "A value of this field should be within the range of {}-{}!"
 msgstr "Значение этого поля должно быть в диапазоне {}-{}!"
 
-#: mclient/src/mclient.py:552
+#: mclient/src/mclient.py:549
 msgid "Table width: {}"
 msgstr "Ширина таблицы: {}"
 
-#: mclient/src/mclient.py:554
+#: mclient/src/mclient.py:551
 msgid "Term column width: {}"
 msgstr "Ширина столбца с терминами: {}"
 
-#: mclient/src/mclient.py:636 mclient/src/mclient.py:643
-#: mclient/src/mclient.py:649 mclient/src/mclient.py:655
+#: mclient/src/mclient.py:632 mclient/src/mclient.py:639
+#: mclient/src/mclient.py:645 mclient/src/mclient.py:651
 msgid "Set language: {}"
 msgstr "Установка языка: \"{}\""
 
-#: mclient/src/mclient.py:779
+#: mclient/src/mclient.py:775
 msgid "Load article No. {} from memory"
 msgstr "Загрузка статьи №{} из памяти"
 
-#: mclient/src/mclient.py:1120
+#: mclient/src/mclient.py:1117
 msgid "Invalid configuration!"
 msgstr "Некорректная конфигурация!"
 
@@ -14907,6 +14907,9 @@ msgstr ""
 "\n"
 "Подробности: {}"
 
+#~ msgid "Blocked {} subjects ({} cells)"
+#~ msgstr "Заблокировано {} тематик ({} ячеек)"
+
 #~ msgid "Number of term columns: {}"
 #~ msgstr "Число столбцов с терминами: {}"
 
@@ -15125,9 +15128,6 @@ msgstr ""
 
 #~ msgid "Adjust columns by width"
 #~ msgstr "Выровнять столбцы по ширине"
-
-#~ msgid "Skipped {} terms in {} subjects"
-#~ msgstr "Опущено {} терминов в {} тематиках"
 
 #~ msgid "Debug table:"
 #~ msgstr "Таблица для отладки:"
