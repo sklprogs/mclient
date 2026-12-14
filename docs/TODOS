@@ -2,6 +2,9 @@
 alphabetize terms (?), get cell duplicates
 
 all:
+- Panel buttons should not be disabled depending on logic
+- Enable panel buttons at welcome screen
+- Improve suggesting column widths
 - F2 should work in popups too
 - Ctrl+Shift+Del in history window should work too
 - Bind Home and End to popup

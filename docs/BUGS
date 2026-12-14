@@ -1,4 +1,7 @@
 all:
+- mdic, hello, MClient mode: Fix sorting: do not take into account sources
+  if mode does not cover them (e.g., "амер." subjects should be put together)
+  them
 - mdic: cell -> absolute cell: Page Up is very slow
 - [blocks] Traceback (most recent call last):
   File "/home/pete/bin/mclient/src/mclient.py", line 906, in quit
