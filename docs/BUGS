@@ -1,4 +1,6 @@
 all:
+- mdic, hello, MClient mode: When going down through first column, "smb" is
+changed to Phrases at the end.
 - mdic, hello, MClient mode: Fix sorting: do not take into account sources
   if mode does not cover them (e.g., "амер." subjects should be put together)
   them
