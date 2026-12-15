@@ -110,7 +110,6 @@ class Phrases:
             block.wform = self.wform
             block.speechpr = self.speechpr
             block.transc = self.transc
-            #block.subj = block.subjf = self.phname
             block.cellno = self.cellno + block.cellno - start
             
     def run(self):
@@ -261,55 +260,21 @@ class View:
 
 
 
-class Phsubj:
-    # Fixed blocks are inserted at 'View.Wrap', so do this afterwards
-    def __init__(self, blocks, phurl=''):
-        self.phname = _('Phrases')
-        self.blocks = blocks
-        self.phurl = phurl
-    
-    def _get_last_subj(self, i):
-        for block in self.blocks[:i][::-1]:
-            if block.type == 'subj' and block.text:
-                return block
-    
-    def _get_first_phrase(self):
-        for i in range(len(self.blocks)):
-            if self.blocks[i].type == 'phrase' and self.blocks[i].text:
-                return i
-    
-    def set(self):
-        f = '[MClient] view.Phsubj.set'
-        i = self._get_first_phrase()
-        if i is None:
-            rep.lazy(f)
-            return
-        phsubj = self._get_last_subj(i)
-        if not phsubj:
-            rep.lazy(f)
-            return
-        mes = _('Reassign block (row #{}, column #{}, cellno: {}, no: {}, subj: "{}", text: "{}")')
-        mes = mes.format(phsubj.rowno, phsubj.colno, phsubj.cellno, phsubj.no
-                        ,phsubj.subj, phsubj.text)
-        Message(f, mes).show_debug()
-        phsubj.type = 'phsubj'
-        phsubj.subj = _('phr.')
-        phsubj.text = phsubj.subjf = self.phname
-        #TODO: Implement
-        phsubj.url = self.phurl
-    
-    def run(self):
-        self.set()
-        return self.blocks
-
-
-
 class Wrap:
     
     def __init__(self, blocks):
         self.blocks = blocks
         self.rowno = -1
         self.colno = 0
+        self.first_fixed = ''
+        self.HasPhsubj = False
+    
+    def set_first_fixed(self):
+        types = COL_WIDTH.get_fixed_types()
+        for type_ in types:
+            if type_:
+                self.first_fixed = type_
+                return
     
     def _set_text_by_type(self, block, column):
         f = '[MClient] view.Wrap._set_text_by_type'
@@ -350,9 +315,17 @@ class Wrap:
         block.Delete = True
         if Empty:
             block.text = ''
+            block.type = column.type
+        elif block.type == 'phrase' and column.type == self.first_fixed:
+            if self.HasPhsubj:
+                block.text = ''
+            else:
+                self.HasPhsubj = True
+                block.text = _('Phrases')
+                block.type = 'phsubj'
         else:
             block = self._set_text_by_type(block, column)
-        block.type = column.type
+            block.type = column.type
         block.no = block.no - 1 + float(f'.{column.no + 1}')
         block.cellno = block.cellno - 1 + float(f'.{column.no + 1}')
         block.rowno = self.rowno
@@ -467,6 +440,7 @@ class Wrap:
         self.blocks = [fmBlock(block).run() for block in self.blocks]
     
     def run(self):
+        self.set_first_fixed()
         self.wrap()
         self.clear_single_source()
         self.clear_duplicates()
