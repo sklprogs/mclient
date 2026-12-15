@@ -154,43 +154,6 @@ class View:
         else:
             self.blocks.sort(key=lambda b: (b.col1, b.col2, b.col3, b.col4, b.col5, b.col6, b.cellno, b.no))
     
-    def debug(self, maxrow=35):
-        f = '[MClient] view.View.debug'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        headers = (_('ROW #'), _('CELL #'), _('TEXT'), _('TYPES'), 'URL', 'COL1'
-                  ,'COL2', 'COL3', 'COL4', 'COL5', 'COL6')
-        rowno = []
-        no = []
-        text = []
-        types = []
-        url = []
-        col1 = []
-        col2 = []
-        col3 = []
-        col4 = []
-        col5 = []
-        col6 = []
-        for cell in self.cells:
-            rowno.append(cell.rowno)
-            no.append(cell.no)
-            text.append(cell.text)
-            url.append(cell.url)
-            col1.append(cell.col1)
-            col2.append(cell.col2)
-            col3.append(cell.col3)
-            col4.append(cell.col4)
-            col5.append(cell.col5)
-            col6.append(cell.col6)
-            cell_types = []
-            for block in cell.blocks:
-                cell_types.append(block.type)
-            types.append(', '.join(cell_types))
-        iterable = [rowno, no, text, types, url, col1, col2, col3, col4, col5
-                   ,col6]
-        return Table(headers=headers, iterable=iterable, maxrow=maxrow).run()
-    
     def fill_cols(self):
         f = '[MClient] view.View.fill_cols'
         if not self.Success:
