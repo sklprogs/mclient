@@ -17,7 +17,7 @@ from table.controller import TABLE
 import logic as lg
 from logic import REQUEST
 import gui as gi
-from view import View, Wrap, Phrases, Phsubj
+from view import View, Wrap, Phrases
 from prior_block.controller import BLOCK, PRIOR
 from settings.controller import SETTINGS, SAVE_SETTINGS
 from suggest.controller import SUGGEST
@@ -785,7 +785,6 @@ class App:
         blocks = Phrases(blocks).run()
         blocks = View(blocks).run()
         blocks = Wrap(blocks).run()
-        blocks = Phsubj(blocks).run()
         
         self.set_ui_colnum()
         TABLE.reset(blocks)
