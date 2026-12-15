@@ -88,6 +88,43 @@ def debug_cells(f, blocks, maxrow=23, maxrows=0):
     return f'{f}:\n{mes}'
 
 
+def debug_cols(f, blocks, maxrow=23, maxrows=0):
+    if not f:
+        f = '[MClient] tests.sources.debug_cols'
+    headers = (_('ROW #'), _('COL #'), _('CELL #'), _('TEXT'), _('TYPES'), 'URL'
+              ,'COL1', 'COL2', 'COL3', 'COL4', 'COL5', 'COL6')
+    rowno = []
+    colno = []
+    cellno = []
+    text = []
+    types = []
+    url = []
+    col1 = []
+    col2 = []
+    col3 = []
+    col4 = []
+    col5 = []
+    col6 = []
+    for block in blocks:
+        rowno.append(block.rowno)
+        colno.append(block.colno)
+        cellno.append(block.cellno)
+        text.append(block.text)
+        types.append(block.type)
+        url.append(block.url)
+        col1.append(block.col1)
+        col2.append(block.col2)
+        col3.append(block.col3)
+        col4.append(block.col4)
+        col5.append(block.col5)
+        col6.append(block.col6)
+    iterable = [rowno, colno, cellno, text, types, url, col1, col2, col3, col4
+               ,col5, col6]
+    return Table(headers=headers, iterable=iterable, maxrow=maxrow
+                ,maxrows=maxrows).run()
+
+
+
 class WrapTable:
     
     def __init__(self):
@@ -178,6 +215,7 @@ class Wrap:
         iwrap = cWrap(blocks)
         blocks = iwrap.run()
         blocks = Phsubj(blocks).run()
+        #return debug_cols(f, blocks)
         return debug_cells(f, blocks)
         #WRAP_TABLE.reset(f, blocks)
         #return WRAP_TABLE.run()
