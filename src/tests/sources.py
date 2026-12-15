@@ -199,7 +199,7 @@ class Wrap:
     
     def _run(self, f, cSource, url=''):
         from cells import Elems as cElems, Cells as cCells
-        from view import View as cView, Wrap as cWrap, Phrases, Phsubj
+        from view import View as cView, Wrap as cWrap, Phrases
         from subjects import SUBJECTS
         if url:
             blocks = cSource().request(SEARCH, url)
@@ -214,9 +214,8 @@ class Wrap:
         blocks = cView(blocks).run()
         iwrap = cWrap(blocks)
         blocks = iwrap.run()
-        blocks = Phsubj(blocks).run()
-        #return debug_cols(f, blocks)
         return debug_cells(f, blocks)
+        #return debug_cols(f, blocks)
         #WRAP_TABLE.reset(f, blocks)
         #return WRAP_TABLE.run()
     
