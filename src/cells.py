@@ -226,7 +226,23 @@ class Elems:
             for cell_block in cell:
                 cell_block.term = term
     
+    def set_cellno(self):
+        # Identical CELLNO through different sources caused bugs
+        cellno = 0
+        cellnos = [0]
+        i = 1
+        while i < len(self.blocks):
+            if self.blocks[i].cellno == self.blocks[i-1].cellno:
+                cellnos.append(cellno)
+            else:
+                cellno += 1
+                cellnos.append(cellno)
+            i += 1
+        for i in range(len(self.blocks)):
+            self.blocks[i].cellno = cellnos[i]
+    
     def run(self):
+        self.set_cellno()
         self.set_phurl()
         self.remove_phsubj()
         self.remove_numbering()
