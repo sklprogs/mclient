@@ -23,12 +23,12 @@ class Articles:
         f = '[MClient] articles.Articles.get_phurl'
         if not self.articles['ids']:
             rep.empty(f)
-            return []
+            return ''
         try:
             return self.articles['ids'][self.id]['phurl']
         except KeyError:
             rep.wrong_input(f)
-        return []
+        return ''
     
     def get_prioritized(self):
         f = '[MClient] articles.Articles.get_prioritized'
