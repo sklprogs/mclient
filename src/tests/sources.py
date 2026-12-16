@@ -219,6 +219,11 @@ class Wrap:
         #WRAP_TABLE.reset(f, blocks)
         #return WRAP_TABLE.run()
     
+    def run_all(self):
+        f = '[MClient] tests.sources.Wrap.run_all'
+        from manager import Sources as cSource
+        return self._run(f, cSource, URL)
+    
     def run_mdic(self):
         f = '[MClient] tests.sources.Wrap.run_mdic'
         from sources.mdic.run import Source as cSource
