@@ -6,6 +6,7 @@ from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtGui import QShortcut, QKeySequence
 
 from skl_shared.localize import _
+from skl_shared.graphics.root.controller import ROOT
 from skl_shared.graphics.entry.controller import Entry
 from skl_shared.graphics.button.controller import Button
 from skl_shared.graphics.checkbox.controller import CheckBox
@@ -23,10 +24,13 @@ class Search(QWidget):
         self.sig_close.emit()
         return super().closeEvent(event)
     
+    def centralize(self):
+        self.move(ROOT.get_root().primaryScreen().geometry().center() - self.rect().center())
+    
     def clear(self):
         self.ent_src.clear()
     
-    def set_title(self, title=_('Search:')):
+    def set_title(self, title=_('Search')):
         self.setWindowTitle(title)
     
     def add_widgets(self):

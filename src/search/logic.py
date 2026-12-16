@@ -3,97 +3,109 @@
 
 from skl_shared.localize import _
 from skl_shared.message.controller import rep, Message
+from skl_shared.logic import Text
 
-from table.logic import Table as lgTable
+from config import CONFIG
+from table.controller import TABLE
 
 
-class Search(lgTable):
+class Search:
     
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self):
+        self.set_values()
     
     def check(self):
         f = '[MClient] search.logic.Search.check'
-        if not self.plain or not self.pattern.strip():
+        if not TABLE.logic.non_empty or not TABLE.logic.check_block() \
+        or not Text(self.pattern).delete_line_breaks():
             self.Success = False
             rep.empty(f)
     
-    def lower(self):
-        f = '[MClient] search.logic.Search.lower'
+    def reset(self, pattern, Case=False):
+        self.set_values()
+        self.pattern = pattern
+        self.Case = Case
+        self.check()
+    
+    def set_values(self):
+        self.Success = True
+        self.Case = False
+        self.pattern = ''
+    
+    def _search_sensitive_block(self, blocks):
+        for block in blocks:
+            if self.pattern in block.text:
+                return block
+    
+    def _search_sensitive_cell(self, blocks):
+        cellno = TABLE.logic.block.cellno
+        for block in blocks:
+            if cellno == block.cellno:
+                continue
+            cellno = block.cellno
+            if self.pattern in block.cell_text:
+                return block
+    
+    def _search_insensitive_block(self, blocks):
+        for block in blocks:
+            if self.pattern.lower() in block.text.lower():
+                return block
+    
+    def _search_insensitive_cell(self, blocks):
+        cellno = TABLE.logic.block.cellno
+        for block in blocks:
+            if cellno == block.cellno:
+                continue
+            cellno = block.cellno
+            if self.pattern.lower() in block.cell_text.lower():
+                return block
+    
+    def _search(self, blocks):
+        if self.Case:
+            if CONFIG.new['BlockMode']:
+                return self._search_sensitive_block(blocks)
+            else:
+                return self._search_sensitive_cell(blocks)
+        else:
+            if CONFIG.new['BlockMode']:
+                return self._search_insensitive_block(blocks)
+            else:
+                return self._search_insensitive_cell(blocks)
+    
+    def search_start(self):
+        f = '[MClient] search.logic.Search.search_start'
         if not self.Success:
             rep.cancel(f)
             return
-        if not self.Case:
-            self.pattern = self.pattern.lower()
-            plain = []
-            for row in self.plain:
-                row = [item.lower() for item in row]
-                plain.append(row)
-            self.plain = plain
+        return self._search(TABLE.logic.non_empty)
     
-    def reset(self, plain, pattern, rowno, colno, Case=False):
-        self.set_values()
-        self.plain = plain
-        self.pattern = pattern
-        self.rowno = rowno
-        self.colno = colno
-        self.Case = Case
-        self.check()
-        self.set_size()
-        self.lower()
-    
-    def set_values(self):
-        self.plain = []
-        self.Success = True
-        self.Case = False
-        self.rownum = 0
-        self.colnum = 0
-        self.rowno = 0
-        self.colno = 0
-        self.pattern = ''
-    
-    def _has_pattern(self):
-        for rowno in range(self.rownum):
-            for colno in range(self.colnum):
-                if self.pattern in self.plain[rowno][colno]:
-                    return True
+    def search_end(self):
+        f = '[MClient] search.logic.Search.search_end'
+        if not self.Success:
+            rep.cancel(f)
+            return
+        return self._search(TABLE.logic.non_empty[::-1])
     
     def search_next(self):
         f = '[MClient] search.logic.Search.search_next'
         if not self.Success:
             rep.cancel(f)
-            return(self.rowno, self.colno)
-        # Avoid infinite recursion
-        if not self._has_pattern():
-            return(self.rowno, self.colno)
-        rowno, colno = self.get_next_col(self.rowno, self.colno)
-        mes = _('Row #{}. Column #{}: "{}"')
-        mes = mes.format(rowno, colno, self.plain[rowno][colno])
-        Message(f, mes).show_debug()
-        return(rowno, colno)
+            return
+        try:
+            pos = TABLE.logic.non_empty.index(TABLE.logic.block)
+        except ValueError:
+            rep.wrong_input(f)
+            return
+        return self._search(TABLE.logic.non_empty[pos+1:])
     
     def search_prev(self):
         f = '[MClient] search.logic.Search.search_prev'
         if not self.Success:
             rep.cancel(f)
-            return(self.rowno, self.colno)
-        # Avoid infinite recursion
-        if not self._has_pattern():
-            return(self.rowno, self.colno)
-        rowno, colno = self.get_prev_col(self.rowno, self.colno)
-        mes = _('Row #{}. Column #{}. Text: "{}"')
-        mes = mes.format(rowno, colno, self.plain[rowno][colno])
-        Message(f, mes).show_debug()
-        return(rowno, colno)
-    
-    def _get_next_col(self, rowno, colno):
-        while colno + 1 < self.colnum:
-            colno += 1
-            if self.pattern in self.plain[rowno][colno]:
-                return(rowno, colno)
-    
-    def _get_prev_col(self, rowno, colno):
-        while colno > 0:
-            colno -= 1
-            if self.pattern in self.plain[rowno][colno]:
-                return(rowno, colno)
+            return
+        try:
+            pos = TABLE.logic.non_empty.index(TABLE.logic.block)
+        except ValueError:
+            rep.wrong_input(f)
+            return
+        return self._search(TABLE.logic.non_empty[:pos-1][::-1])

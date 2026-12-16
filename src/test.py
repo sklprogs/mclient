@@ -16,6 +16,7 @@ from tests.sources import Get
 from tests.sources import Tags
 from tests.sources import Elems
 from tests.sources import View
+from tests.sources import Wrap
 from tests.sources import Prioritize
 from tests.sources import Source
 from tests.sources import Suggest
@@ -32,7 +33,6 @@ if __name__ == '__main__':
     #mes = Speech().run_all()
     #mes = com.get_all_subjects()
     #mes = Subjects().run()
-    #mes = Prioritize().run_multitrancom()
     #mes = CleanUp().run_dsl()
     #mes = Get().run_local()
     #mes = Get().run_dsl()
@@ -63,12 +63,17 @@ if __name__ == '__main__':
     #mes = Elems().run_multitrandem()
     #mes = Elems().run_multitrancom()
     #mes = Prioritize().run_all()
+    #mes = Prioritize().run_mdic()
+    #mes = Prioritize().run_multitrancom()
     #mes = View().run_all()
     #mes = View().run_dsl()
     #mes = View().run_stardict()
     #mes = View().run_multitrancom()
     #mes = View().run_multitrandem()
+    #mes = View().run_mdic()
+    mes = Wrap().run_all()
     #mes = Wrap().run_multitrancom()
+    #mes = Wrap().run_mdic()
     #mes = Source().run_all()
     #mes = Source().run_dsl()
     #mes = Source().run_fora()
@@ -84,7 +89,7 @@ if __name__ == '__main__':
     # Fora - OK
     # MDIC - OK
     #mes = Suggest().run_multitrancom()
-    mes = Suggest().run_multitrandem()
+    #mes = Suggest().run_multitrandem()
     #mes = Suggest().run_stardict()
     #mes = Suggest().run_dsl()
     #mes = Suggest().run_fora()

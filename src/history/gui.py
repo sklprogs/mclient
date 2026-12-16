@@ -31,7 +31,10 @@ class TableModel(QAbstractTableModel):
         return len(self.items)
 
     def columnCount(self, parent):
-        return len(self.items[0])
+        try:
+            return len(self.items[0])
+        except IndexError:
+            return 0
 
     def data(self, index, role):
         f = '[MClient] history.gui.TableModel.data'
@@ -56,6 +59,11 @@ class TableModel(QAbstractTableModel):
             return QVariant()
         if orientation == Qt.Orientation.Horizontal:
             return QVariant(self.get_header(column))
+    
+    def clear(self):
+        self.beginResetModel()
+        self.items = []
+        self.endResetModel()
 
 
 
@@ -86,9 +94,6 @@ class History(QWidget):
     
     def set_model(self, model):
         self.history.setModel(model)
-    
-    def reset(self):
-        self.history.clear()
     
     def closeEvent(self, event):
         self.sig_close.emit()

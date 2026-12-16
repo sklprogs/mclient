@@ -11,12 +11,14 @@ import skl_shared.temp_file as temp_file
 from skl_shared.text_file import Read, Write
 from skl_shared.launch import Launch
 from skl_shared.paths import PDIR, Home
+from skl_shared.list import List
 
 from config import CONFIG, PRODUCT_LOW
 from manager import SOURCES
 from articles import ARTICLES
-from table.controller import Table
+from table.controller import TABLE
 from columns import COL_WIDTH
+from instance import is_block_fixed
 
 
 class App:
@@ -29,12 +31,10 @@ class App:
     
     def print(self):
         f = '[MClient] logic.App.print'
-        # Can be an empty list
-        cells = ARTICLES.get_table()
         #TODO: elaborate
         skipped = []
         #skipped = com.get_skipped_terms()
-        code = HTM(cells, skipped).run()
+        code = HTM(skipped).run()
         if not code:
             rep.empty(f)
             return
@@ -50,14 +50,11 @@ class App:
 
 class HTM:
 
-    def __init__(self, cells, skipped=0):
-        ''' - Takes ~0.01s for 'set' on AMD E-300.
-            - 'collimit' includes fixed blocks.
-        '''
+    def __init__(self, skipped=0):
+        # Takes ~0.01s for 'set' on AMD E-300
         self.code = ['<html><body><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">']
         self.landscape = ''
         self.skipped = 0
-        self.cells = cells
         self.skipped = skipped
         
     def set_landscape(self):
@@ -95,38 +92,47 @@ class HTM:
         self.code.append('</h1>')
     
     def _create_article(self):
+        rowno = colno = -1
         self.code.append('<table>')
-        for row in self.cells:
-            self.code.append('<tr>')
-            for cell in row:
-                if cell.fixed_block:
-                    #sub = '<td align="center" valign="top" width="{}">'
+        for block in TABLE.logic.blocks:
+            if block.Ignore or block.Block:
+                continue
+            if (block.colno != colno or block.rowno != rowno) \
+            and block.colno > 0:
+                self.code.append('</td>')
+            elif block.rowno != rowno and block.rowno > 0:
+                self.code.append('</td></tr>')
+            if block.rowno != rowno:
+                colno = block.colno
+                rowno = block.rowno
+                self.code.append('<tr><td>')
+            elif block.colno != colno:
+                colno = block.colno
+                rowno = block.rowno
+                if is_block_fixed(block):
                     self.code.append('<td align="center" valign="top">')
                 else:
                     self.code.append('<td valign="top">')
-                self.code.append(cell.code)
-                self.code.append('</td>')
-            self.code.append('</tr>')
+            self.code.append(block.code)
+        if TABLE.logic.blocks:
+            self.code.append('</td></tr>')
         self.code.append('</table>')
     
     def create(self):
         self.add_landscape()
-        if self.cells:
+        if TABLE.logic.blocks:
             self._create_article()
         elif self.skipped:
             self._create_skipped()
         else:
             self._create_not_found()
-        self.code.append('</div>')
-        self.code.append('</meta></body></html>')
+        self.code.append('</div></meta></body></html>')
 
 
 
 class CurRequest:
 
     def __init__(self):
-        self.cols = ('source', 'dic', 'subj', 'wform', 'transc', 'speech')
-        self.collimit = len(self.cols)
         ''' Toggling blacklisting should not depend on a number of blocked
             subjects (otherwise, it is not clear how blacklisting should be
             toggled).
@@ -136,19 +142,11 @@ class CurRequest:
         '''
         self.reset()
     
-    def set_col_limit(self):
-        f = '[MClient] logic.CurRequest.set_col_limit'
-        if not CONFIG.Success:
-            rep.cancel(f)
-            return
-        self.collimit = CONFIG.new['columns']['num'] + len(self.cols)
-    
     def reset(self):
         self.htm = ''
         self.text = ''
         self.search = ''
         self.url = ''
-        self.set_col_limit()
 
 
 
@@ -156,13 +154,6 @@ class Commands:
     
     def __init__(self):
         self.use_unverified()
-    
-    def get_text(self, cells):
-        f = '[MClient] logic.Commands.get_text'
-        if not cells:
-            rep.empty(f)
-            return ''
-        return '\n'.join([cell.plain for cell in cells])
     
     def fix_colors(self, colors):
         ''' We need HTML code both in cells and output to be saved. Qt requires
@@ -205,18 +196,6 @@ class Commands:
             if not Message(f, mes, True).show_question():
                 Confirmed = False
         return Confirmed
-    
-    def export_style(self):
-        f = '[MClient] logic.Commands.export_style'
-        ''' Do not use 'gettext' to name internal types - this will make
-            the program ~0.6s slower.
-        '''
-        types = COL_WIDTH.get_fixed_types()
-        if not types:
-            rep.lazy(f)
-            return
-        REQUEST.cols = tuple(types)
-        #TODO: Should we change REQUEST.collimit here?
         
     def use_unverified(self):
         f = '[MClient] logic.Commands.use_unverified'
@@ -230,101 +209,6 @@ class Commands:
             mes = _('Unable to use unverified certificates!')
             Message(f, mes).show_warning()
 
-
-
-class Search(Table):
-    
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-    
-    def check(self):
-        f = '[MClient] logic.Search.check'
-        if not self.plain or not self.pattern.strip():
-            self.Success = False
-            rep.empty(f)
-    
-    def lower(self):
-        f = '[MClient] logic.Search.lower'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        if not self.Case:
-            self.pattern = self.pattern.lower()
-            plain = []
-            for row in self.plain:
-                row = [item.lower() for item in row]
-                plain.append(row)
-            self.plain = plain
-    
-    def reset(self, plain, pattern, rowno, colno, Case=False):
-        self.set_values()
-        self.plain = plain
-        self.pattern = pattern
-        self.rowno = rowno
-        self.colno = colno
-        self.Case = Case
-        self.check()
-        self.set_size()
-        self.lower()
-    
-    def set_values(self):
-        ''' This procedure is still reused in table.controller.Table inherited
-            by the current class, so do not delete it.
-        '''
-        self.plain = []
-        self.Success = True
-        self.Case = False
-        self.rownum = 0
-        self.colnum = 0
-        self.rowno = 0
-        self.colno = 0
-        self.pattern = ''
-    
-    def _has_pattern(self):
-        for rowno in range(self.rownum):
-            for colno in range(self.colnum):
-                if self.pattern in self.plain[rowno][colno]:
-                    return True
-    
-    def search_next(self):
-        f = '[MClient] logic.Search.search_next'
-        if not self.Success:
-            rep.cancel(f)
-            return(self.rowno, self.colno)
-        # Avoid infinite recursion
-        if not self._has_pattern():
-            return(self.rowno, self.colno)
-        rowno, colno = self.get_next_col(self.rowno, self.colno)
-        mes = _('Row #{}. Column #{}: "{}"')
-        mes = mes.format(rowno, colno, self.plain[rowno][colno])
-        Message(f, mes).show_debug()
-        return(rowno, colno)
-    
-    def search_prev(self):
-        f = '[MClient] logic.Search.search_prev'
-        if not self.Success:
-            rep.cancel(f)
-            return(self.rowno, self.colno)
-        # Avoid infinite recursion
-        if not self._has_pattern():
-            return(self.rowno, self.colno)
-        rowno, colno = self.get_prev_col(self.rowno, self.colno)
-        mes = _('Row #{}. Column #{}. Text: "{}"')
-        mes = mes.format(rowno, colno, self.plain[rowno][colno])
-        Message(f, mes).show_debug()
-        return(rowno, colno)
-    
-    def _get_next_col(self, rowno, colno):
-        while colno + 1 < self.colnum:
-            colno += 1
-            if self.pattern in self.plain[rowno][colno]:
-                return(rowno, colno)
-    
-    def _get_prev_col(self, rowno, colno):
-        while colno > 0:
-            colno -= 1
-            if self.pattern in self.plain[rowno][colno]:
-                return(rowno, colno)
 
 
 com = Commands()

@@ -2,10 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MClient\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 22:15+0300\n"
-"PO-Revision-Date: 2026-04-18 22:16+0300\n"
+"POT-Creation-Date: 2026-12-16 20:59+0300\n"
+"PO-Revision-Date: 2026-12-16 21:03+0300\n"
 "Last-Translator: Peter Sklyar <skl.progs@gmail.com>\n"
-"Language-Team: ru <skl.progs@gmail.com>\n"
+"Language-Team: ru <petersklyar@gmail.com>\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -171,7 +171,7 @@ msgstr "Настройки"
 msgid "Paste a special symbol"
 msgstr "Вставить специальный символ"
 
-#: mclient/src/_translations.py:50 mclient/src/welcome/logic.py:66
+#: mclient/src/_translations.py:50
 msgid "Main hotkeys"
 msgstr "Основные сочетания клавиш"
 
@@ -179,29 +179,19 @@ msgstr "Основные сочетания клавиш"
 msgid "General"
 msgstr "Общая лексика"
 
-#: mclient/src/_translations.py:52 mclient/src/settings/gui.py:34
-#: mclient/src/settings/gui.py:279 mclient/src/settings/gui.py:303
-#: mclient/src/sources/multitrancom/elems.py:644
-#: mclient/src/sources/multitrancom/run.py:26 mclient/src/tests/sources.py:1054
-#: mclient/src/tests/sources.py:1107 mclient/src/tests/sources.py:1145
+#: mclient/src/_translations.py:52
 msgid "Multitran"
 msgstr "Мультитран"
 
-#: mclient/src/_translations.py:53 mclient/src/settings/gui.py:36
-#: mclient/src/settings/gui.py:85 mclient/src/settings/gui.py:86
-#: mclient/src/settings/gui.py:87 mclient/src/settings/gui.py:472
-#: mclient/src/settings/gui.py:538 mclient/src/sources/multitrandem/get.py:1839
+#: mclient/src/_translations.py:53
 msgid "Abbreviation"
 msgstr "Сокращение"
 
-#: mclient/src/_translations.py:54 mclient/src/sources/multitrandem/get.py:1840
+#: mclient/src/_translations.py:54
 msgid "abbr."
 msgstr "сокр."
 
-#: mclient/src/_translations.py:55 mclient/src/settings/gui.py:36
-#: mclient/src/settings/gui.py:71 mclient/src/settings/gui.py:72
-#: mclient/src/settings/gui.py:73 mclient/src/settings/gui.py:471
-#: mclient/src/settings/gui.py:535 mclient/src/sources/multitrandem/get.py:1895
+#: mclient/src/_translations.py:55
 msgid "Adjective"
 msgstr "Прилагательное"
 
@@ -209,18 +199,15 @@ msgstr "Прилагательное"
 msgid "adj."
 msgstr "прил."
 
-#: mclient/src/_translations.py:57 mclient/src/settings/gui.py:37
-#: mclient/src/settings/gui.py:99 mclient/src/settings/gui.py:100
-#: mclient/src/settings/gui.py:101 mclient/src/settings/gui.py:473
-#: mclient/src/settings/gui.py:541 mclient/src/sources/multitrandem/get.py:1843
+#: mclient/src/_translations.py:57
 msgid "Adverb"
 msgstr "Наречие"
 
-#: mclient/src/_translations.py:58 mclient/src/sources/multitrandem/get.py:1844
+#: mclient/src/_translations.py:58
 msgid "adv."
 msgstr "нареч."
 
-#: mclient/src/_translations.py:59 mclient/src/sources/multitrandem/get.py:1858
+#: mclient/src/_translations.py:59
 msgid "Article"
 msgstr "Статья"
 
@@ -228,7 +215,7 @@ msgstr "Статья"
 msgid "en"
 msgstr "en"
 
-#: mclient/src/_translations.py:61 mclient/src/sources/multitrandem/get.py:1853
+#: mclient/src/_translations.py:61
 msgid "Conjunction"
 msgstr "Союз"
 
@@ -236,7 +223,7 @@ msgstr "Союз"
 msgid "cj."
 msgstr "союз"
 
-#: mclient/src/_translations.py:63 mclient/src/sources/multitrandem/get.py:1848
+#: mclient/src/_translations.py:63
 msgid "Interjection"
 msgstr "Междометие"
 
@@ -244,14 +231,11 @@ msgstr "Междометие"
 msgid "int."
 msgstr "межд."
 
-#: mclient/src/_translations.py:65 mclient/src/settings/gui.py:36
-#: mclient/src/settings/gui.py:43 mclient/src/settings/gui.py:44
-#: mclient/src/settings/gui.py:45 mclient/src/settings/gui.py:469
-#: mclient/src/settings/gui.py:530 mclient/src/sources/multitrandem/get.py:1899
+#: mclient/src/_translations.py:65
 msgid "Noun"
 msgstr "Существительное"
 
-#: mclient/src/_translations.py:66 mclient/src/sources/multitrandem/get.py:1900
+#: mclient/src/_translations.py:66
 msgid "n"
 msgstr "сущ."
 
@@ -263,7 +247,7 @@ msgstr "Числительное"
 msgid "num. adj."
 msgstr "числ."
 
-#: mclient/src/_translations.py:69 mclient/src/sources/multitrandem/get.py:1882
+#: mclient/src/_translations.py:69
 msgid "Particle"
 msgstr "Частица"
 
@@ -275,14 +259,11 @@ msgstr "част."
 msgid "Participle"
 msgstr "Причастие"
 
-#: mclient/src/_translations.py:72 mclient/src/sources/multitrandem/get.py:1883
+#: mclient/src/_translations.py:72
 msgid "part."
 msgstr "част."
 
-#: mclient/src/_translations.py:73 mclient/src/settings/gui.py:37
-#: mclient/src/settings/gui.py:113 mclient/src/settings/gui.py:114
-#: mclient/src/settings/gui.py:115 mclient/src/settings/gui.py:474
-#: mclient/src/settings/gui.py:544 mclient/src/sources/multitrandem/get.py:1872
+#: mclient/src/_translations.py:73
 msgid "Preposition"
 msgstr "Предлог"
 
@@ -290,10 +271,7 @@ msgstr "Предлог"
 msgid "prp."
 msgstr "предл."
 
-#: mclient/src/_translations.py:75 mclient/src/settings/gui.py:37
-#: mclient/src/settings/gui.py:127 mclient/src/settings/gui.py:128
-#: mclient/src/settings/gui.py:129 mclient/src/settings/gui.py:475
-#: mclient/src/settings/gui.py:547 mclient/src/sources/multitrandem/get.py:1891
+#: mclient/src/_translations.py:75
 msgid "Pronoun"
 msgstr "Местоимение"
 
@@ -309,18 +287,15 @@ msgstr "Суффикс"
 msgid "suf."
 msgstr "суф."
 
-#: mclient/src/_translations.py:79 mclient/src/settings/gui.py:36
-#: mclient/src/settings/gui.py:57 mclient/src/settings/gui.py:58
-#: mclient/src/settings/gui.py:59 mclient/src/settings/gui.py:470
-#: mclient/src/settings/gui.py:532 mclient/src/sources/multitrandem/get.py:1903
+#: mclient/src/_translations.py:79
 msgid "Verb"
 msgstr "Глагол"
 
-#: mclient/src/_translations.py:80 mclient/src/sources/multitrandem/get.py:1904
+#: mclient/src/_translations.py:80
 msgid "v"
 msgstr "глаг."
 
-#: mclient/src/about/gui.py:46 mclient/src/third_parties/controller.py:27
+#: mclient/src/about/gui.py:46
 msgid "Third parties"
 msgstr "Третьи стороны"
 
@@ -369,205 +344,72 @@ msgid ""
 "me."
 msgstr "Любые вопросы, пожелания и пр. излагайте по электронной почте."
 
-#: mclient/src/articles.py:130 mclient/src/block_mode.py:31
-#: mclient/src/block_mode.py:111 mclient/src/mclient.py:322
-#: mclient/src/sources/multitrancom/pairs.py:2788
-#: mclient/src/sources/multitrancom/pairs.py:2802
-#: mclient/src/sources/multitrandem/elems.py:60
-#: mclient/src/sources/multitrandem/get.py:116
-#: mclient/src/sources/multitrandem/get.py:153
-#: mclient/src/sources/multitrandem/get.py:197
-#: mclient/src/sources/multitrandem/get.py:245
-#: mclient/src/sources/multitrandem/get.py:1443
-#: mclient/src/sources/multitrandem/get.py:1720
-#: mclient/src/sources/multitrandem/tests.py:191
-#: skl_shared/src/graphics/font/logic.py:62 skl_shared/src/list.py:34
-#: skl_shared/src/logic.py:493 skl_shared/src/logic.py:611
-#: skl_shared/src/message/controller.py:31 skl_shared/src/paths.py:27
-#: skl_shared/src/paths.py:416
+#: mclient/src/articles.py:88
 msgid "Wrong input data: \"{}\"!"
 msgstr "Недопустимые входные данные: \"{}\"!"
 
-#: mclient/src/block_mode.py:67
-msgid "Disable block mode"
-msgstr "Отключение блочного режима"
-
-#: mclient/src/block_mode.py:78
-msgid "Enable block mode"
-msgstr "Включение блочного режима"
-
-#: mclient/src/block_mode.py:90
-msgid "Row #{}. Column #{}"
-msgstr "Строка №{}. Столбец №{}"
-
-#: mclient/src/block_mode.py:99 mclient/src/sources/multitrancom/pairs.py:2856
-#: mclient/src/sources/multitrandem/get.py:674
-#: mclient/src/sources/multitrandem/get.py:690
-#: mclient/src/sources/multitrandem/get.py:1104
-#: mclient/src/sources/multitrandem/tags.py:169
-#: mclient/src/sources/multitrandem/tests.py:138
-#: mclient/src/sources/multitrandem/utils.py:798
-#: mclient/src/sources/multitrandem/utils.py:854
-#: mclient/src/sources/multitrandem/utils.py:1041
-#: mclient/src/sources/multitrandem/utils.py:1204
-#: mclient/src/sources/multitrandem/utils.py:1317
-#: skl_shared/src/message/controller.py:33
-msgid "Wrong input data!"
-msgstr "Недопустимые входные данные!"
-
-#: mclient/src/cells.py:44 mclient/src/cells.py:204
-#: mclient/src/sources/dsl/tags.py:216
-#: mclient/src/sources/fora/stardict0/elems.py:182
-#: mclient/src/sources/fora/stardict0/elems.py:203
-#: mclient/src/sources/multitrancom/elems.py:480
-#: mclient/src/sources/multitrancom/tags.py:305
-#: mclient/src/sources/stardict/elems.py:230
-#: mclient/src/sources/stardict/tags.py:206 mclient/src/view.py:522
-#: mclient/src/view.py:830
-msgid "CELL #"
-msgstr "ЯЧЕЙКА №"
-
-#: mclient/src/cells.py:44 mclient/src/cells.py:204
-#: mclient/src/sources/fora/stardict0/elems.py:182
-#: mclient/src/sources/fora/stardict0/elems.py:204
-#: mclient/src/sources/multitrancom/elems.py:480
-#: mclient/src/sources/stardict/elems.py:230 mclient/src/view.py:522
-msgid "TYPES"
-msgstr "ТИПЫ"
-
-#: mclient/src/cells.py:44 mclient/src/cells.py:204
-#: mclient/src/sources/dsl/tags.py:215 mclient/src/sources/dsl/tags.py:301
-#: mclient/src/sources/fora/stardict0/elems.py:182
-#: mclient/src/sources/fora/stardict0/elems.py:204
-#: mclient/src/sources/multitrancom/elems.py:480
-#: mclient/src/sources/multitrancom/tags.py:304
-#: mclient/src/sources/multitrancom/tags.py:371
-#: mclient/src/sources/stardict/elems.py:230
-#: mclient/src/sources/stardict/tags.py:205
-#: mclient/src/sources/stardict/tags.py:293 mclient/src/view.py:345
-#: mclient/src/view.py:522 mclient/src/view.py:830
-msgid "TEXT"
-msgstr "ТЕКСТ"
-
-#: mclient/src/cells.py:204 mclient/src/sources/fora/stardict0/elems.py:203
-#: mclient/src/view.py:522 mclient/src/view.py:830
-msgid "ROW #"
-msgstr "СТРОКА №"
-
-#: mclient/src/columns.py:15 mclient/src/settings/gui.py:31
-#: mclient/src/settings/gui.py:143 mclient/src/settings/gui.py:144
-#: mclient/src/settings/gui.py:145 mclient/src/settings/gui.py:234
-#: mclient/src/settings/gui.py:290
+#: mclient/src/columns.py:19
 msgid "Sources"
 msgstr "Источники"
 
-#: mclient/src/columns.py:15 mclient/src/settings/gui.py:31
-#: mclient/src/settings/gui.py:159 mclient/src/settings/gui.py:160
-#: mclient/src/settings/gui.py:161 mclient/src/settings/gui.py:235
-#: mclient/src/settings/gui.py:291
+#: mclient/src/columns.py:19
 msgid "Dictionaries"
 msgstr "Словари"
 
-#: mclient/src/columns.py:16 mclient/src/settings/gui.py:31
-#: mclient/src/settings/gui.py:175 mclient/src/settings/gui.py:176
-#: mclient/src/settings/gui.py:177 mclient/src/settings/gui.py:236
-#: mclient/src/settings/gui.py:244 mclient/src/settings/gui.py:255
-#: mclient/src/settings/gui.py:263 mclient/src/settings/gui.py:292
-#: mclient/src/settings/gui.py:299 mclient/src/settings/gui.py:309
-#: mclient/src/settings/gui.py:316 mclient/src/settings/gui.py:463
-#: mclient/src/settings/gui.py:513
+#: mclient/src/columns.py:20
 msgid "Subjects"
 msgstr "Тематики"
 
-#: mclient/src/columns.py:16 mclient/src/settings/gui.py:32
-#: mclient/src/settings/gui.py:191 mclient/src/settings/gui.py:192
-#: mclient/src/settings/gui.py:193 mclient/src/settings/gui.py:237
-#: mclient/src/settings/gui.py:245 mclient/src/settings/gui.py:252
-#: mclient/src/settings/gui.py:261 mclient/src/settings/gui.py:269
-#: mclient/src/settings/gui.py:293 mclient/src/settings/gui.py:300
-#: mclient/src/settings/gui.py:306 mclient/src/settings/gui.py:314
-#: mclient/src/settings/gui.py:321 mclient/src/settings/gui.py:464
-#: mclient/src/settings/gui.py:515
+#: mclient/src/columns.py:20
 msgid "Word forms"
 msgstr "Словоформы"
 
-#: mclient/src/columns.py:17 mclient/src/settings/gui.py:33
-#: mclient/src/settings/gui.py:207 mclient/src/settings/gui.py:208
-#: mclient/src/settings/gui.py:209 mclient/src/settings/gui.py:239
-#: mclient/src/settings/gui.py:247 mclient/src/settings/gui.py:254
-#: mclient/src/settings/gui.py:260 mclient/src/settings/gui.py:268
-#: mclient/src/settings/gui.py:295 mclient/src/settings/gui.py:302
-#: mclient/src/settings/gui.py:308 mclient/src/settings/gui.py:313
-#: mclient/src/settings/gui.py:320 mclient/src/settings/gui.py:465
-#: mclient/src/settings/gui.py:521
+#: mclient/src/columns.py:21
 msgid "Parts of speech"
 msgstr "Части речи"
 
-#: mclient/src/columns.py:18 mclient/src/settings/gui.py:32
-#: mclient/src/settings/gui.py:223 mclient/src/settings/gui.py:224
-#: mclient/src/settings/gui.py:225 mclient/src/settings/gui.py:238
-#: mclient/src/settings/gui.py:246 mclient/src/settings/gui.py:253
-#: mclient/src/settings/gui.py:262 mclient/src/settings/gui.py:294
-#: mclient/src/settings/gui.py:301 mclient/src/settings/gui.py:307
-#: mclient/src/settings/gui.py:315 mclient/src/settings/gui.py:466
-#: mclient/src/settings/gui.py:518
+#: mclient/src/columns.py:22
 msgid "Transcriptions"
 msgstr "Транскрипции"
 
-#: mclient/src/columns.py:18 mclient/src/columns.py:24 mclient/src/columns.py:141
-#: mclient/src/columns.py:146 mclient/src/settings/gui.py:33
-#: mclient/src/settings/gui.py:139 mclient/src/settings/gui.py:155
-#: mclient/src/settings/gui.py:171 mclient/src/settings/gui.py:187
-#: mclient/src/settings/gui.py:203 mclient/src/settings/gui.py:219
-#: mclient/src/settings/gui.py:242 mclient/src/settings/gui.py:243
-#: mclient/src/settings/gui.py:250 mclient/src/settings/gui.py:251
-#: mclient/src/settings/gui.py:258 mclient/src/settings/gui.py:259
-#: mclient/src/settings/gui.py:266 mclient/src/settings/gui.py:267
-#: mclient/src/settings/gui.py:270 mclient/src/settings/gui.py:271
-#: mclient/src/settings/gui.py:297 mclient/src/settings/gui.py:298
-#: mclient/src/settings/gui.py:304 mclient/src/settings/gui.py:305
-#: mclient/src/settings/gui.py:311 mclient/src/settings/gui.py:312
-#: mclient/src/settings/gui.py:318 mclient/src/settings/gui.py:319
-#: mclient/src/settings/gui.py:322 mclient/src/settings/gui.py:323
-#: mclient/src/settings/gui.py:467 mclient/src/settings/gui.py:468
-#: mclient/src/settings/gui.py:524 mclient/src/settings/gui.py:527
+#: mclient/src/columns.py:22 mclient/src/columns.py:28 mclient/src/columns.py:135
+#: mclient/src/columns.py:140
 msgid "Do not set"
 msgstr "Не задано"
 
-#: mclient/src/columns.py:113
-msgid "Number of term columns: {}"
-msgstr "Число столбцов с терминами: {}"
+#: mclient/src/columns.py:104
+msgid "Set the number of term columns to {}"
+msgstr "Задать число столбцов с терминами: {}"
 
-#: mclient/src/config.py:66 skl_shared/src/config.py:317
+#: mclient/src/columns.py:113
+msgid "Create {} columns"
+msgstr "Создать {} столбцов"
+
+#: mclient/src/config.py:66
 msgid "Update default configuration"
 msgstr "Обновление конфигурации по умолчанию"
 
-#: mclient/src/config.py:69 skl_shared/src/config.py:320
+#: mclient/src/config.py:69
 msgid "Use default configuration"
 msgstr "Используется конфигурация по умолчанию"
 
-#: mclient/src/convert.py:16 mclient/src/mclient.py:941
-#: mclient/src/sources/multitrandem/utils.py:943
-#: mclient/src/sources/multitrandem/utils.py:1400 mclient/src/test.py:139
+#: mclient/src/convert.py:16
 msgid "Goodbye!"
 msgstr "До свидания!"
 
-#: mclient/src/converters/dsl/dump.py:37 mclient/src/sources/dsl/get.py:521
-#: mclient/src/sources/stardict/get.py:445
+#: mclient/src/converters/dsl/dump.py:37
 msgid "{} offline dictionaries are available"
 msgstr "Доступно {} локальных словарей"
 
-#: mclient/src/converters/dsl/dump.py:51 mclient/src/sources/fora/get.py:595
-#: mclient/src/sources/stardict/get.py:346
+#: mclient/src/converters/dsl/dump.py:51
 msgid "Dictionary #{} ({}) has been dumped"
 msgstr "Словарь №{} ({}) был экспортирован"
 
 #: mclient/src/converters/dsl/dump.py:67 mclient/src/converters/dsl/dump.py:68
-#: mclient/src/sources/dsl/get.py:112 mclient/src/sources/dsl/get.py:113
 msgid "Any"
 msgstr "Любой"
 
-#: mclient/src/converters/dsl/dump.py:69 mclient/src/sources/dsl/get.py:117
+#: mclient/src/converters/dsl/dump.py:69
 msgid "Untitled dictionary"
 msgstr "Безымянный словарь"
 
@@ -620,9 +462,6 @@ msgid "The operation has failed! Time wasted: {}"
 msgstr "Операция завершилась неудачно! Потрачено впустую {}"
 
 #: mclient/src/converters/mdic.py:203 mclient/src/converters/mdic.py:576
-#: mclient/src/sources/multitrandem/utils.py:743
-#: mclient/src/sources/multitrandem/utils.py:1143
-#: mclient/src/sources/multitrandem/utils.py:1147
 msgid "Write \"{}\""
 msgstr "Запись \"{}\""
 
@@ -670,33 +509,27 @@ msgstr "Вставить текущий запрос"
 msgid "Paste previous request"
 msgstr "Вставить предыдущий запрос"
 
-#: mclient/src/gui.py:396 mclient/src/mclient.py:66
+#: mclient/src/gui.py:396
 msgid "Capture Ctrl-c-c and Ctrl-Ins-Ins"
 msgstr "Перехватывать Ctrl-c-c и Ctrl-Ins-Ins"
 
-#: mclient/src/history/controller.py:99
+#: mclient/src/history/controller.py:102
 msgid "History"
 msgstr "История"
 
-#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:125
-#: mclient/src/sources/dsl/tags.py:215 mclient/src/sources/dsl/tags.py:301
-#: mclient/src/sources/multitrancom/tags.py:304
-#: mclient/src/sources/multitrancom/tags.py:371
-#: mclient/src/sources/stardict/tags.py:205
-#: mclient/src/sources/stardict/tags.py:293 mclient/src/view.py:345
-#: skl_shared/src/test.py:728
+#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:130
 msgid "#"
 msgstr "№"
 
-#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:125
+#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:130
 msgid "Source language"
 msgstr "Исходный язык"
 
-#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:125
+#: mclient/src/history/gui.py:19 mclient/src/history/gui.py:130
 msgid "Target language"
 msgstr "Конечный язык"
 
-#: mclient/src/history/gui.py:20 mclient/src/history/gui.py:126
+#: mclient/src/history/gui.py:20 mclient/src/history/gui.py:131
 msgid "Request"
 msgstr "Запрос"
 
@@ -704,526 +537,57 @@ msgstr "Запрос"
 msgid "Header"
 msgstr "Заголовок"
 
-#: mclient/src/history/gui.py:44 mclient/src/save/gui.py:39
-#: mclient/src/symbols/gui.py:33 mclient/src/table/gui.py:39
+#: mclient/src/history/gui.py:47
 msgid "List out of bounds at row #{}, column #{}!"
 msgstr "Выход за границы массива, ряд №{}, столбец №{}!"
 
-#: mclient/src/history/gui.py:127 mclient/src/history/gui.py:128
-#: mclient/src/history/gui.py:129 mclient/src/mclient.py:656
-#: mclient/src/mclient.py:660 mclient/src/sources/multitrancom/pairs.py:18
-#: mclient/src/sources/multitrancom/pairs.py:57
-#: mclient/src/sources/multitrancom/pairs.py:108
-#: mclient/src/sources/multitrancom/pairs.py:147
-#: mclient/src/sources/multitrancom/pairs.py:189
-#: mclient/src/sources/multitrancom/pairs.py:234
-#: mclient/src/sources/multitrancom/pairs.py:267
-#: mclient/src/sources/multitrancom/pairs.py:324
-#: mclient/src/sources/multitrancom/pairs.py:356
-#: mclient/src/sources/multitrancom/pairs.py:387
-#: mclient/src/sources/multitrancom/pairs.py:417
-#: mclient/src/sources/multitrancom/pairs.py:455
-#: mclient/src/sources/multitrancom/pairs.py:508
-#: mclient/src/sources/multitrancom/pairs.py:541
-#: mclient/src/sources/multitrancom/pairs.py:569
-#: mclient/src/sources/multitrancom/pairs.py:608
-#: mclient/src/sources/multitrancom/pairs.py:672
-#: mclient/src/sources/multitrancom/pairs.py:702
-#: mclient/src/sources/multitrancom/pairs.py:740
-#: mclient/src/sources/multitrancom/pairs.py:773
-#: mclient/src/sources/multitrancom/pairs.py:806
-#: mclient/src/sources/multitrancom/pairs.py:838
-#: mclient/src/sources/multitrancom/pairs.py:866
-#: mclient/src/sources/multitrancom/pairs.py:918
-#: mclient/src/sources/multitrancom/pairs.py:959
-#: mclient/src/sources/multitrancom/pairs.py:977
-#: mclient/src/sources/multitrancom/pairs.py:1009
-#: mclient/src/sources/multitrancom/pairs.py:1072
-#: mclient/src/sources/multitrancom/pairs.py:1103
-#: mclient/src/sources/multitrancom/pairs.py:1139
-#: mclient/src/sources/multitrancom/pairs.py:1169
-#: mclient/src/sources/multitrancom/pairs.py:1177
-#: mclient/src/sources/multitrancom/pairs.py:1181
-#: mclient/src/sources/multitrancom/pairs.py:1189
-#: mclient/src/sources/multitrancom/pairs.py:1197
-#: mclient/src/sources/multitrancom/pairs.py:1201
-#: mclient/src/sources/multitrancom/pairs.py:1217
-#: mclient/src/sources/multitrancom/pairs.py:1221
-#: mclient/src/sources/multitrancom/pairs.py:1253
-#: mclient/src/sources/multitrancom/pairs.py:1257
-#: mclient/src/sources/multitrancom/pairs.py:1281
-#: mclient/src/sources/multitrancom/pairs.py:1297
-#: mclient/src/sources/multitrancom/pairs.py:1317
-#: mclient/src/sources/multitrancom/pairs.py:1325
-#: mclient/src/sources/multitrancom/pairs.py:1337
-#: mclient/src/sources/multitrancom/pairs.py:1353
-#: mclient/src/sources/multitrancom/pairs.py:1365
-#: mclient/src/sources/multitrancom/pairs.py:1373
-#: mclient/src/sources/multitrancom/pairs.py:1385
-#: mclient/src/sources/multitrancom/pairs.py:1389
-#: mclient/src/sources/multitrancom/pairs.py:1401
-#: mclient/src/sources/multitrancom/pairs.py:1413
-#: mclient/src/sources/multitrancom/pairs.py:1417
-#: mclient/src/sources/multitrancom/pairs.py:1421
-#: mclient/src/sources/multitrancom/pairs.py:1429
-#: mclient/src/sources/multitrancom/pairs.py:1465
-#: mclient/src/sources/multitrancom/pairs.py:1477
-#: mclient/src/sources/multitrancom/pairs.py:1509
-#: mclient/src/sources/multitrancom/pairs.py:1521
-#: mclient/src/sources/multitrancom/pairs.py:1549
-#: mclient/src/sources/multitrancom/pairs.py:1553
-#: mclient/src/sources/multitrancom/pairs.py:1573
-#: mclient/src/sources/multitrancom/pairs.py:1577
-#: mclient/src/sources/multitrancom/pairs.py:1625
-#: mclient/src/sources/multitrancom/pairs.py:1641
-#: mclient/src/sources/multitrancom/pairs.py:1645
-#: mclient/src/sources/multitrancom/pairs.py:1649
-#: mclient/src/sources/multitrancom/pairs.py:1669
-#: mclient/src/sources/multitrancom/pairs.py:1685
-#: mclient/src/sources/multitrancom/pairs.py:1725
-#: mclient/src/sources/multitrancom/pairs.py:1733
-#: mclient/src/sources/multitrancom/pairs.py:1757
-#: mclient/src/sources/multitrancom/pairs.py:1761
-#: mclient/src/sources/multitrancom/pairs.py:1765
-#: mclient/src/sources/multitrancom/pairs.py:1785
-#: mclient/src/sources/multitrancom/pairs.py:1793
-#: mclient/src/sources/multitrancom/pairs.py:1801
-#: mclient/src/sources/multitrancom/pairs.py:1897
-#: mclient/src/sources/multitrancom/pairs.py:1909
-#: mclient/src/sources/multitrancom/pairs.py:1945
-#: mclient/src/sources/multitrancom/pairs.py:1969
-#: mclient/src/sources/multitrancom/pairs.py:1973
-#: mclient/src/sources/multitrancom/pairs.py:2005
-#: mclient/src/sources/multitrancom/pairs.py:2009
-#: mclient/src/sources/multitrancom/pairs.py:2093
-#: mclient/src/sources/multitrancom/pairs.py:2097
-#: mclient/src/sources/multitrancom/pairs.py:2117
-#: mclient/src/sources/multitrancom/pairs.py:2121
-#: mclient/src/sources/multitrancom/pairs.py:2129
-#: mclient/src/sources/multitrancom/pairs.py:2133
-#: mclient/src/sources/multitrancom/pairs.py:2161
-#: mclient/src/sources/multitrancom/pairs.py:2165
-#: mclient/src/sources/multitrancom/pairs.py:2169
-#: mclient/src/sources/multitrancom/pairs.py:2179
-#: mclient/src/sources/multitrancom/pairs.py:2232
-#: mclient/src/sources/multitrancom/pairs.py:2260
-#: mclient/src/sources/multitrancom/pairs.py:2272
-#: mclient/src/sources/multitrancom/pairs.py:2280
-#: mclient/src/sources/multitrancom/pairs.py:2284
-#: mclient/src/sources/multitrancom/pairs.py:2296
-#: mclient/src/sources/multitrancom/pairs.py:2344
-#: mclient/src/sources/multitrancom/pairs.py:2356
-#: mclient/src/sources/multitrancom/pairs.py:2360
-#: mclient/src/sources/multitrancom/pairs.py:2388
-#: mclient/src/sources/multitrancom/pairs.py:2424
-#: mclient/src/sources/multitrancom/pairs.py:2432
-#: mclient/src/sources/multitrancom/pairs.py:2452
-#: mclient/src/sources/multitrancom/pairs.py:2460
-#: mclient/src/sources/multitrancom/pairs.py:2464
-#: mclient/src/sources/multitrancom/pairs.py:2468
-#: mclient/src/sources/multitrancom/pairs.py:2476
-#: mclient/src/sources/multitrancom/pairs.py:2524
-#: mclient/src/sources/multitrancom/pairs.py:2532
-#: mclient/src/sources/multitrancom/pairs.py:2536
-#: mclient/src/sources/multitrancom/pairs.py:2548
-#: mclient/src/sources/multitrancom/pairs.py:2552
-#: mclient/src/sources/multitrancom/pairs.py:2556
-#: mclient/src/sources/multitrancom/pairs.py:2560
-#: mclient/src/sources/multitrancom/pairs.py:2578
-#: mclient/src/sources/multitrancom/pairs.py:2635
-#: mclient/src/sources/multitrancom/pairs.py:2650
-#: mclient/src/sources/multitrancom/pairs.py:2654
-#: mclient/src/sources/multitrancom/pairs.py:2658
-#: mclient/src/sources/multitrancom/pairs.py:2674
-#: mclient/src/sources/multitrancom/pairs.py:2708
-#: mclient/src/sources/multitrandem/get.py:33 mclient/src/tests/sources.py:907
-#: mclient/src/tests/sources.py:908 mclient/src/tests/sources.py:909
-#: mclient/src/tests/sources.py:910 mclient/src/tests/sources.py:911
-#: mclient/src/tests/sources.py:917 mclient/src/tests/sources.py:919
-#: mclient/src/tests/sources.py:923
+#: mclient/src/history/gui.py:132 mclient/src/history/gui.py:133
+#: mclient/src/history/gui.py:134
 msgid "Russian"
 msgstr "Русский"
 
-#: mclient/src/history/gui.py:127 mclient/src/history/gui.py:128
-#: mclient/src/history/gui.py:129 mclient/src/sources/multitrancom/pairs.py:52
-#: mclient/src/sources/multitrancom/pairs.py:88
-#: mclient/src/sources/multitrancom/pairs.py:132
-#: mclient/src/sources/multitrancom/pairs.py:173
-#: mclient/src/sources/multitrancom/pairs.py:219
-#: mclient/src/sources/multitrancom/pairs.py:252
-#: mclient/src/sources/multitrancom/pairs.py:309
-#: mclient/src/sources/multitrancom/pairs.py:367
-#: mclient/src/sources/multitrancom/pairs.py:408
-#: mclient/src/sources/multitrancom/pairs.py:440
-#: mclient/src/sources/multitrancom/pairs.py:493
-#: mclient/src/sources/multitrancom/pairs.py:526
-#: mclient/src/sources/multitrancom/pairs.py:560
-#: mclient/src/sources/multitrancom/pairs.py:588
-#: mclient/src/sources/multitrancom/pairs.py:652
-#: mclient/src/sources/multitrancom/pairs.py:724
-#: mclient/src/sources/multitrancom/pairs.py:757
-#: mclient/src/sources/multitrancom/pairs.py:790
-#: mclient/src/sources/multitrancom/pairs.py:857
-#: mclient/src/sources/multitrancom/pairs.py:898
-#: mclient/src/sources/multitrancom/pairs.py:939
-#: mclient/src/sources/multitrancom/pairs.py:977
-#: mclient/src/sources/multitrancom/pairs.py:1009
-#: mclient/src/sources/multitrancom/pairs.py:1043
-#: mclient/src/sources/multitrancom/pairs.py:1094
-#: mclient/src/sources/multitrancom/pairs.py:1119
-#: mclient/src/sources/multitrancom/pairs.py:1169
-#: mclient/src/sources/multitrancom/pairs.py:1177
-#: mclient/src/sources/multitrancom/pairs.py:1181
-#: mclient/src/sources/multitrancom/pairs.py:1189
-#: mclient/src/sources/multitrancom/pairs.py:1197
-#: mclient/src/sources/multitrancom/pairs.py:1201
-#: mclient/src/sources/multitrancom/pairs.py:1217
-#: mclient/src/sources/multitrancom/pairs.py:1221
-#: mclient/src/sources/multitrancom/pairs.py:1253
-#: mclient/src/sources/multitrancom/pairs.py:1257
-#: mclient/src/sources/multitrancom/pairs.py:1281
-#: mclient/src/sources/multitrancom/pairs.py:1297
-#: mclient/src/sources/multitrancom/pairs.py:1317
-#: mclient/src/sources/multitrancom/pairs.py:1325
-#: mclient/src/sources/multitrancom/pairs.py:1337
-#: mclient/src/sources/multitrancom/pairs.py:1353
-#: mclient/src/sources/multitrancom/pairs.py:1365
-#: mclient/src/sources/multitrancom/pairs.py:1373
-#: mclient/src/sources/multitrancom/pairs.py:1385
-#: mclient/src/sources/multitrancom/pairs.py:1401
-#: mclient/src/sources/multitrancom/pairs.py:1413
-#: mclient/src/sources/multitrancom/pairs.py:1417
-#: mclient/src/sources/multitrancom/pairs.py:1421
-#: mclient/src/sources/multitrancom/pairs.py:1429
-#: mclient/src/sources/multitrancom/pairs.py:1477
-#: mclient/src/sources/multitrancom/pairs.py:1509
-#: mclient/src/sources/multitrancom/pairs.py:1521
-#: mclient/src/sources/multitrancom/pairs.py:1549
-#: mclient/src/sources/multitrancom/pairs.py:1553
-#: mclient/src/sources/multitrancom/pairs.py:1573
-#: mclient/src/sources/multitrancom/pairs.py:1577
-#: mclient/src/sources/multitrancom/pairs.py:1625
-#: mclient/src/sources/multitrancom/pairs.py:1641
-#: mclient/src/sources/multitrancom/pairs.py:1645
-#: mclient/src/sources/multitrancom/pairs.py:1649
-#: mclient/src/sources/multitrancom/pairs.py:1669
-#: mclient/src/sources/multitrancom/pairs.py:1685
-#: mclient/src/sources/multitrancom/pairs.py:1725
-#: mclient/src/sources/multitrancom/pairs.py:1733
-#: mclient/src/sources/multitrancom/pairs.py:1757
-#: mclient/src/sources/multitrancom/pairs.py:1761
-#: mclient/src/sources/multitrancom/pairs.py:1765
-#: mclient/src/sources/multitrancom/pairs.py:1785
-#: mclient/src/sources/multitrancom/pairs.py:1793
-#: mclient/src/sources/multitrancom/pairs.py:1801
-#: mclient/src/sources/multitrancom/pairs.py:1945
-#: mclient/src/sources/multitrancom/pairs.py:1969
-#: mclient/src/sources/multitrancom/pairs.py:1973
-#: mclient/src/sources/multitrancom/pairs.py:2005
-#: mclient/src/sources/multitrancom/pairs.py:2009
-#: mclient/src/sources/multitrancom/pairs.py:2093
-#: mclient/src/sources/multitrancom/pairs.py:2097
-#: mclient/src/sources/multitrancom/pairs.py:2117
-#: mclient/src/sources/multitrancom/pairs.py:2121
-#: mclient/src/sources/multitrancom/pairs.py:2129
-#: mclient/src/sources/multitrancom/pairs.py:2133
-#: mclient/src/sources/multitrancom/pairs.py:2161
-#: mclient/src/sources/multitrancom/pairs.py:2165
-#: mclient/src/sources/multitrancom/pairs.py:2169
-#: mclient/src/sources/multitrancom/pairs.py:2190
-#: mclient/src/sources/multitrancom/pairs.py:2232
-#: mclient/src/sources/multitrancom/pairs.py:2260
-#: mclient/src/sources/multitrancom/pairs.py:2272
-#: mclient/src/sources/multitrancom/pairs.py:2280
-#: mclient/src/sources/multitrancom/pairs.py:2284
-#: mclient/src/sources/multitrancom/pairs.py:2296
-#: mclient/src/sources/multitrancom/pairs.py:2344
-#: mclient/src/sources/multitrancom/pairs.py:2356
-#: mclient/src/sources/multitrancom/pairs.py:2360
-#: mclient/src/sources/multitrancom/pairs.py:2388
-#: mclient/src/sources/multitrancom/pairs.py:2424
-#: mclient/src/sources/multitrancom/pairs.py:2432
-#: mclient/src/sources/multitrancom/pairs.py:2460
-#: mclient/src/sources/multitrancom/pairs.py:2464
-#: mclient/src/sources/multitrancom/pairs.py:2468
-#: mclient/src/sources/multitrancom/pairs.py:2476
-#: mclient/src/sources/multitrancom/pairs.py:2524
-#: mclient/src/sources/multitrancom/pairs.py:2532
-#: mclient/src/sources/multitrancom/pairs.py:2536
-#: mclient/src/sources/multitrancom/pairs.py:2548
-#: mclient/src/sources/multitrancom/pairs.py:2552
-#: mclient/src/sources/multitrancom/pairs.py:2556
-#: mclient/src/sources/multitrancom/pairs.py:2560
-#: mclient/src/sources/multitrancom/pairs.py:2578
-#: mclient/src/sources/multitrancom/pairs.py:2620
-#: mclient/src/sources/multitrancom/pairs.py:2650
-#: mclient/src/sources/multitrancom/pairs.py:2654
-#: mclient/src/sources/multitrancom/pairs.py:2674
-#: mclient/src/sources/multitrancom/pairs.py:2692
-#: mclient/src/sources/multitrandem/get.py:33 mclient/src/tests/sources.py:907
-#: mclient/src/tests/sources.py:908 mclient/src/tests/sources.py:909
-#: mclient/src/tests/sources.py:910 mclient/src/tests/sources.py:911
-#: mclient/src/tests/sources.py:917 mclient/src/tests/sources.py:919
-#: mclient/src/tests/sources.py:923
+#: mclient/src/history/gui.py:132 mclient/src/history/gui.py:133
+#: mclient/src/history/gui.py:134
 msgid "English"
 msgstr "Английский"
 
-#: mclient/src/history/gui.py:135 mclient/src/sources/multitrancom/pairs.py:50
-#: mclient/src/sources/multitrancom/pairs.py:82
-#: mclient/src/sources/multitrancom/pairs.py:126
-#: mclient/src/sources/multitrancom/pairs.py:165
-#: mclient/src/sources/multitrancom/pairs.py:213
-#: mclient/src/sources/multitrancom/pairs.py:246
-#: mclient/src/sources/multitrancom/pairs.py:303
-#: mclient/src/sources/multitrancom/pairs.py:361
-#: mclient/src/sources/multitrancom/pairs.py:434
-#: mclient/src/sources/multitrancom/pairs.py:487
-#: mclient/src/sources/multitrancom/pairs.py:520
-#: mclient/src/sources/multitrancom/pairs.py:582
-#: mclient/src/sources/multitrancom/pairs.py:646
-#: mclient/src/sources/multitrancom/pairs.py:719
-#: mclient/src/sources/multitrancom/pairs.py:752
-#: mclient/src/sources/multitrancom/pairs.py:785
-#: mclient/src/sources/multitrancom/pairs.py:891
-#: mclient/src/sources/multitrancom/pairs.py:932
-#: mclient/src/sources/multitrancom/pairs.py:977
-#: mclient/src/sources/multitrancom/pairs.py:1009
-#: mclient/src/sources/multitrancom/pairs.py:1046
-#: mclient/src/sources/multitrancom/pairs.py:1113
-#: mclient/src/sources/multitrancom/pairs.py:1177
-#: mclient/src/sources/multitrancom/pairs.py:1181
-#: mclient/src/sources/multitrancom/pairs.py:1189
-#: mclient/src/sources/multitrancom/pairs.py:1217
-#: mclient/src/sources/multitrancom/pairs.py:1253
-#: mclient/src/sources/multitrancom/pairs.py:1257
-#: mclient/src/sources/multitrancom/pairs.py:1281
-#: mclient/src/sources/multitrancom/pairs.py:1297
-#: mclient/src/sources/multitrancom/pairs.py:1317
-#: mclient/src/sources/multitrancom/pairs.py:1325
-#: mclient/src/sources/multitrancom/pairs.py:1337
-#: mclient/src/sources/multitrancom/pairs.py:1353
-#: mclient/src/sources/multitrancom/pairs.py:1365
-#: mclient/src/sources/multitrancom/pairs.py:1373
-#: mclient/src/sources/multitrancom/pairs.py:1385
-#: mclient/src/sources/multitrancom/pairs.py:1401
-#: mclient/src/sources/multitrancom/pairs.py:1413
-#: mclient/src/sources/multitrancom/pairs.py:1417
-#: mclient/src/sources/multitrancom/pairs.py:1421
-#: mclient/src/sources/multitrancom/pairs.py:1429
-#: mclient/src/sources/multitrancom/pairs.py:1477
-#: mclient/src/sources/multitrancom/pairs.py:1509
-#: mclient/src/sources/multitrancom/pairs.py:1521
-#: mclient/src/sources/multitrancom/pairs.py:1549
-#: mclient/src/sources/multitrancom/pairs.py:1553
-#: mclient/src/sources/multitrancom/pairs.py:1573
-#: mclient/src/sources/multitrancom/pairs.py:1577
-#: mclient/src/sources/multitrancom/pairs.py:1641
-#: mclient/src/sources/multitrancom/pairs.py:1649
-#: mclient/src/sources/multitrancom/pairs.py:1669
-#: mclient/src/sources/multitrancom/pairs.py:1725
-#: mclient/src/sources/multitrancom/pairs.py:1733
-#: mclient/src/sources/multitrancom/pairs.py:1757
-#: mclient/src/sources/multitrancom/pairs.py:1761
-#: mclient/src/sources/multitrancom/pairs.py:1765
-#: mclient/src/sources/multitrancom/pairs.py:1793
-#: mclient/src/sources/multitrancom/pairs.py:1801
-#: mclient/src/sources/multitrancom/pairs.py:1945
-#: mclient/src/sources/multitrancom/pairs.py:1969
-#: mclient/src/sources/multitrancom/pairs.py:1973
-#: mclient/src/sources/multitrancom/pairs.py:2009
-#: mclient/src/sources/multitrancom/pairs.py:2093
-#: mclient/src/sources/multitrancom/pairs.py:2097
-#: mclient/src/sources/multitrancom/pairs.py:2117
-#: mclient/src/sources/multitrancom/pairs.py:2121
-#: mclient/src/sources/multitrancom/pairs.py:2129
-#: mclient/src/sources/multitrancom/pairs.py:2133
-#: mclient/src/sources/multitrancom/pairs.py:2161
-#: mclient/src/sources/multitrancom/pairs.py:2182
-#: mclient/src/sources/multitrancom/pairs.py:2280
-#: mclient/src/sources/multitrancom/pairs.py:2284
-#: mclient/src/sources/multitrancom/pairs.py:2296
-#: mclient/src/sources/multitrancom/pairs.py:2344
-#: mclient/src/sources/multitrancom/pairs.py:2356
-#: mclient/src/sources/multitrancom/pairs.py:2360
-#: mclient/src/sources/multitrancom/pairs.py:2388
-#: mclient/src/sources/multitrancom/pairs.py:2424
-#: mclient/src/sources/multitrancom/pairs.py:2432
-#: mclient/src/sources/multitrancom/pairs.py:2460
-#: mclient/src/sources/multitrancom/pairs.py:2464
-#: mclient/src/sources/multitrancom/pairs.py:2468
-#: mclient/src/sources/multitrancom/pairs.py:2476
-#: mclient/src/sources/multitrancom/pairs.py:2524
-#: mclient/src/sources/multitrancom/pairs.py:2532
-#: mclient/src/sources/multitrancom/pairs.py:2536
-#: mclient/src/sources/multitrancom/pairs.py:2548
-#: mclient/src/sources/multitrancom/pairs.py:2556
-#: mclient/src/sources/multitrancom/pairs.py:2560
-#: mclient/src/sources/multitrancom/pairs.py:2578
-#: mclient/src/sources/multitrancom/pairs.py:2614
-#: mclient/src/sources/multitrancom/pairs.py:2650
-#: mclient/src/sources/multitrancom/pairs.py:2654
-#: mclient/src/sources/multitrancom/pairs.py:2674
-#: mclient/src/sources/multitrancom/pairs.py:2686
+#: mclient/src/history/gui.py:140
 msgid "Arabic"
 msgstr "Арабский"
 
-#: mclient/src/history/gui.py:135 mclient/src/sources/multitrancom/pairs.py:53
-#: mclient/src/sources/multitrancom/pairs.py:90
-#: mclient/src/sources/multitrancom/pairs.py:133
-#: mclient/src/sources/multitrancom/pairs.py:174
-#: mclient/src/sources/multitrancom/pairs.py:220
-#: mclient/src/sources/multitrancom/pairs.py:253
-#: mclient/src/sources/multitrancom/pairs.py:310
-#: mclient/src/sources/multitrancom/pairs.py:369
-#: mclient/src/sources/multitrancom/pairs.py:409
-#: mclient/src/sources/multitrancom/pairs.py:441
-#: mclient/src/sources/multitrancom/pairs.py:494
-#: mclient/src/sources/multitrancom/pairs.py:527
-#: mclient/src/sources/multitrancom/pairs.py:561
-#: mclient/src/sources/multitrancom/pairs.py:590
-#: mclient/src/sources/multitrancom/pairs.py:654
-#: mclient/src/sources/multitrancom/pairs.py:725
-#: mclient/src/sources/multitrancom/pairs.py:759
-#: mclient/src/sources/multitrancom/pairs.py:792
-#: mclient/src/sources/multitrancom/pairs.py:858
-#: mclient/src/sources/multitrancom/pairs.py:900
-#: mclient/src/sources/multitrancom/pairs.py:941
-#: mclient/src/sources/multitrancom/pairs.py:977
-#: mclient/src/sources/multitrancom/pairs.py:1009
-#: mclient/src/sources/multitrancom/pairs.py:1054
-#: mclient/src/sources/multitrancom/pairs.py:1095
-#: mclient/src/sources/multitrancom/pairs.py:1121
-#: mclient/src/sources/multitrancom/pairs.py:1169
-#: mclient/src/sources/multitrancom/pairs.py:1177
-#: mclient/src/sources/multitrancom/pairs.py:1181
-#: mclient/src/sources/multitrancom/pairs.py:1187
-#: mclient/src/sources/multitrancom/pairs.py:1197
-#: mclient/src/sources/multitrancom/pairs.py:1201
-#: mclient/src/sources/multitrancom/pairs.py:1217
-#: mclient/src/sources/multitrancom/pairs.py:1221
-#: mclient/src/sources/multitrancom/pairs.py:1253
-#: mclient/src/sources/multitrancom/pairs.py:1257
-#: mclient/src/sources/multitrancom/pairs.py:1281
-#: mclient/src/sources/multitrancom/pairs.py:1297
-#: mclient/src/sources/multitrancom/pairs.py:1317
-#: mclient/src/sources/multitrancom/pairs.py:1325
-#: mclient/src/sources/multitrancom/pairs.py:1337
-#: mclient/src/sources/multitrancom/pairs.py:1353
-#: mclient/src/sources/multitrancom/pairs.py:1365
-#: mclient/src/sources/multitrancom/pairs.py:1373
-#: mclient/src/sources/multitrancom/pairs.py:1385
-#: mclient/src/sources/multitrancom/pairs.py:1401
-#: mclient/src/sources/multitrancom/pairs.py:1413
-#: mclient/src/sources/multitrancom/pairs.py:1417
-#: mclient/src/sources/multitrancom/pairs.py:1421
-#: mclient/src/sources/multitrancom/pairs.py:1429
-#: mclient/src/sources/multitrancom/pairs.py:1477
-#: mclient/src/sources/multitrancom/pairs.py:1509
-#: mclient/src/sources/multitrancom/pairs.py:1521
-#: mclient/src/sources/multitrancom/pairs.py:1549
-#: mclient/src/sources/multitrancom/pairs.py:1553
-#: mclient/src/sources/multitrancom/pairs.py:1573
-#: mclient/src/sources/multitrancom/pairs.py:1577
-#: mclient/src/sources/multitrancom/pairs.py:1625
-#: mclient/src/sources/multitrancom/pairs.py:1641
-#: mclient/src/sources/multitrancom/pairs.py:1645
-#: mclient/src/sources/multitrancom/pairs.py:1649
-#: mclient/src/sources/multitrancom/pairs.py:1669
-#: mclient/src/sources/multitrancom/pairs.py:1685
-#: mclient/src/sources/multitrancom/pairs.py:1725
-#: mclient/src/sources/multitrancom/pairs.py:1733
-#: mclient/src/sources/multitrancom/pairs.py:1757
-#: mclient/src/sources/multitrancom/pairs.py:1761
-#: mclient/src/sources/multitrancom/pairs.py:1765
-#: mclient/src/sources/multitrancom/pairs.py:1785
-#: mclient/src/sources/multitrancom/pairs.py:1793
-#: mclient/src/sources/multitrancom/pairs.py:1801
-#: mclient/src/sources/multitrancom/pairs.py:1945
-#: mclient/src/sources/multitrancom/pairs.py:1969
-#: mclient/src/sources/multitrancom/pairs.py:1973
-#: mclient/src/sources/multitrancom/pairs.py:2005
-#: mclient/src/sources/multitrancom/pairs.py:2009
-#: mclient/src/sources/multitrancom/pairs.py:2093
-#: mclient/src/sources/multitrancom/pairs.py:2097
-#: mclient/src/sources/multitrancom/pairs.py:2117
-#: mclient/src/sources/multitrancom/pairs.py:2121
-#: mclient/src/sources/multitrancom/pairs.py:2129
-#: mclient/src/sources/multitrancom/pairs.py:2133
-#: mclient/src/sources/multitrancom/pairs.py:2161
-#: mclient/src/sources/multitrancom/pairs.py:2165
-#: mclient/src/sources/multitrancom/pairs.py:2169
-#: mclient/src/sources/multitrancom/pairs.py:2192
-#: mclient/src/sources/multitrancom/pairs.py:2232
-#: mclient/src/sources/multitrancom/pairs.py:2260
-#: mclient/src/sources/multitrancom/pairs.py:2272
-#: mclient/src/sources/multitrancom/pairs.py:2280
-#: mclient/src/sources/multitrancom/pairs.py:2284
-#: mclient/src/sources/multitrancom/pairs.py:2296
-#: mclient/src/sources/multitrancom/pairs.py:2344
-#: mclient/src/sources/multitrancom/pairs.py:2356
-#: mclient/src/sources/multitrancom/pairs.py:2360
-#: mclient/src/sources/multitrancom/pairs.py:2388
-#: mclient/src/sources/multitrancom/pairs.py:2424
-#: mclient/src/sources/multitrancom/pairs.py:2432
-#: mclient/src/sources/multitrancom/pairs.py:2460
-#: mclient/src/sources/multitrancom/pairs.py:2464
-#: mclient/src/sources/multitrancom/pairs.py:2468
-#: mclient/src/sources/multitrancom/pairs.py:2476
-#: mclient/src/sources/multitrancom/pairs.py:2524
-#: mclient/src/sources/multitrancom/pairs.py:2532
-#: mclient/src/sources/multitrancom/pairs.py:2536
-#: mclient/src/sources/multitrancom/pairs.py:2548
-#: mclient/src/sources/multitrancom/pairs.py:2552
-#: mclient/src/sources/multitrancom/pairs.py:2556
-#: mclient/src/sources/multitrancom/pairs.py:2560
-#: mclient/src/sources/multitrancom/pairs.py:2578
-#: mclient/src/sources/multitrancom/pairs.py:2621
-#: mclient/src/sources/multitrancom/pairs.py:2650
-#: mclient/src/sources/multitrancom/pairs.py:2654
-#: mclient/src/sources/multitrancom/pairs.py:2674
-#: mclient/src/sources/multitrancom/pairs.py:2693
-#: mclient/src/sources/multitrandem/get.py:34 mclient/src/tests/sources.py:921
+#: mclient/src/history/gui.py:140
 msgid "French"
 msgstr "Французский"
 
-#: mclient/src/history/gui.py:135
+#: mclient/src/history/gui.py:140
 msgid "test"
 msgstr "тест"
 
-#: mclient/src/instance.py:105
+#: mclient/src/instance.py:103
 msgid "not running"
 msgstr "не работает"
 
-#: mclient/src/logic.py:74
+#: mclient/src/logic.py:71
 msgid "Print"
 msgstr "Печать"
 
-#: mclient/src/logic.py:87 mclient/src/mclient.py:868
+#: mclient/src/logic.py:84 mclient/src/mclient.py:813
 msgid "Nothing has been found."
 msgstr "Ничего не найдено."
 
-#: mclient/src/logic.py:92 mclient/src/mclient.py:864
+#: mclient/src/logic.py:89 mclient/src/mclient.py:809
 msgid "Nothing has been found (skipped subjects: {})."
 msgstr "Ничего не найдено (игнорировано тематик: {})."
 
-#: mclient/src/logic.py:203
+#: mclient/src/logic.py:194
 msgid "The request is long ({} symbols). Do you really want to send it?"
 msgstr "Запрос длинный ({} символов). Отправить?"
 
-#: mclient/src/logic.py:230 skl_shared/src/get_url.py:39
+#: mclient/src/logic.py:209
 msgid "Unable to use unverified certificates!"
 msgstr "Не удается использовать неподтвержденные сертификаты!"
 
-#: mclient/src/logic.py:298 mclient/src/search/logic.py:70
-msgid "Row #{}. Column #{}: \"{}\""
-msgstr "Строка №{}, столбец №{}: \"{}\""
-
-#: mclient/src/logic.py:312 mclient/src/search/logic.py:84
-msgid "Row #{}. Column #{}. Text: \"{}\""
-msgstr "Строка №{}, столбец №{}. Текст: \"{}\""
-
-#: mclient/src/manager.py:108 mclient/src/table/logic.py:46
-#: mclient/src/view.py:75 mclient/src/view.py:720
+#: mclient/src/manager.py:108
 msgid "Phrases"
 msgstr "Фразы"
 
@@ -1231,12 +595,12 @@ msgstr "Фразы"
 msgid "Sort terms by alphabet"
 msgstr "Сортировка терминов по алфавиту"
 
-#: mclient/src/mclient.py:53 mclient/src/mclient.py:69 mclient/src/mclient.py:85
-#: mclient/src/mclient.py:120
+#: mclient/src/mclient.py:53 mclient/src/mclient.py:69 mclient/src/mclient.py:86
+#: mclient/src/mclient.py:121
 msgid "Status: ON"
 msgstr "Состояние: ВКЛ"
 
-#: mclient/src/mclient.py:55 mclient/src/mclient.py:72 mclient/src/mclient.py:88
+#: mclient/src/mclient.py:55 mclient/src/mclient.py:72 mclient/src/mclient.py:89
 #: mclient/src/mclient.py:124
 msgid "Status: OFF"
 msgstr "Состояние: ВЫКЛ"
@@ -1249,72 +613,84 @@ msgstr "Эта страница не поддерживается"
 msgid "Subject prioritization"
 msgstr "Приоритизация тематик"
 
-#: mclient/src/mclient.py:91
+#: mclient/src/mclient.py:93
 msgid "{} subjects were prioritized"
-msgstr "{} тематик упорядочено по приоритету"
+msgstr "Приоритизировано {} тематик"
 
-#: mclient/src/mclient.py:94
+#: mclient/src/mclient.py:96
+msgid "{} subjects can be prioritized"
+msgstr "Можно приоритизировать {} тематик"
+
+#: mclient/src/mclient.py:99
 msgid "Nothing to prioritize"
-msgstr "Приоритизация не требуется"
+msgstr "Приоритизировать нечего"
 
-#: mclient/src/mclient.py:114
+#: mclient/src/mclient.py:115
 msgid "Subject blocking"
 msgstr "Блокировка тематик"
 
-#: mclient/src/mclient.py:121
-msgid "Blocked {} subjects ({} cells)"
-msgstr "Заблокировано {} тематик ({} ячеек)"
+#: mclient/src/mclient.py:128
+msgid "{} blocks in {} subjects were blocked"
+msgstr "Заблокировано {} блоков в {} тематиках"
 
-#: mclient/src/mclient.py:125
-msgid "Nothing was blocked"
+#: mclient/src/mclient.py:131
+msgid "{} blocks in {} subjects can be blocked"
+msgstr "Можно заблокировать {} блоков в {} тематиках"
+
+#: mclient/src/mclient.py:134
+msgid "Nothing to block"
 msgstr "Ничего не заблокировано"
 
-#: mclient/src/mclient.py:276
+#: mclient/src/mclient.py:275
 msgid "No suggestions are available!"
 msgstr "Нет доступных вариантов!"
 
-#: mclient/src/mclient.py:402 mclient/src/mclient.py:765
+#: mclient/src/mclient.py:378 mclient/src/mclient.py:699
 msgid "Open link: {}"
 msgstr "Открывается ссылка: {}"
 
-#: mclient/src/mclient.py:417
+#: mclient/src/mclient.py:393
 msgid "Status: {}"
 msgstr "Состояние: {}"
 
-#: mclient/src/mclient.py:455
+#: mclient/src/mclient.py:431
 msgid "what is \"{}\"?"
 msgstr "что такое \"{}\"?"
 
-#: mclient/src/mclient.py:572 mclient/src/settings/controller.py:94
+#: mclient/src/mclient.py:539
 msgid "A value of this field should be within the range of {}-{}!"
 msgstr "Значение этого поля должно быть в диапазоне {}-{}!"
 
-#: mclient/src/mclient.py:589
+#: mclient/src/mclient.py:556
 msgid "Table width: {}"
 msgstr "Ширина таблицы: {}"
 
-#: mclient/src/mclient.py:591
+#: mclient/src/mclient.py:558
 msgid "Term column width: {}"
 msgstr "Ширина столбца с терминами: {}"
 
-#: mclient/src/mclient.py:631 mclient/src/mclient.py:644
-msgid "Set the number of columns to {} ({} in total)"
-msgstr "Задать число столбцов: {} (всего {})"
-
-#: mclient/src/mclient.py:699 mclient/src/mclient.py:706
-#: mclient/src/mclient.py:712 mclient/src/mclient.py:718
+#: mclient/src/mclient.py:639 mclient/src/mclient.py:646
+#: mclient/src/mclient.py:652 mclient/src/mclient.py:658
 msgid "Set language: {}"
 msgstr "Установка языка: \"{}\""
 
-#: mclient/src/mclient.py:825
+#: mclient/src/mclient.py:782
 msgid "Load article No. {} from memory"
 msgstr "Загрузка статьи №{} из памяти"
 
-#: mclient/src/mclient.py:1154
+#: mclient/src/mclient.py:1123
 msgid "Invalid configuration!"
 msgstr "Некорректная конфигурация!"
 
-#: mclient/src/popup/controller.py:84
+#: mclient/src/popup/controller.py:82
+msgid "Disable popup mode"
+msgstr "Отключение всплывающих окон"
+
+#: mclient/src/popup/controller.py:89
+msgid "Enable popup mode"
+msgstr "Включение всплывающих окон"
+
+#: mclient/src/popup/controller.py:97
 msgid "Full cell text"
 msgstr "Весь текст ячейки"
 
@@ -1359,10 +735,7 @@ msgid "From the article"
 msgstr "Из статьи"
 
 #: mclient/src/prior_block/controller.py:199
-#: mclient/src/prior_block/controller.py:251 mclient/src/save/controller.py:188
-#: mclient/src/settings/gui.py:327 mclient/src/view.py:480
-#: skl_shared/src/graphics/option_menu/controller.py:65
-#: skl_shared/src/text_file.py:146
+#: mclient/src/prior_block/controller.py:251 mclient/src/save/controller.py:159
 msgid ""
 "An unknown mode \"{}\"!\n"
 "\n"
@@ -1381,7 +754,7 @@ msgstr "Режим: \"{}\""
 msgid "Unexpected type: {}"
 msgstr "Неожиданный тип: {}"
 
-#: mclient/src/prior_block/gui.py:141 mclient/src/settings/gui.py:696
+#: mclient/src/prior_block/gui.py:141
 msgid "Reset"
 msgstr "Сброс"
 
@@ -1393,7 +766,7 @@ msgstr "Отказаться от изменений и перезагрузит
 msgid "Enable"
 msgstr "Задействовать"
 
-#: mclient/src/prior_block/gui.py:146 mclient/src/settings/gui.py:699
+#: mclient/src/prior_block/gui.py:146
 msgid "Apply"
 msgstr "Применить"
 
@@ -1417,166 +790,162 @@ msgstr "Номер строки изменен: {} → {}"
 msgid "Save article"
 msgstr "Сохранение статьи"
 
-#: mclient/src/save/controller.py:181 mclient/src/save/gui.py:20
+#: mclient/src/save/controller.py:152 mclient/src/save/gui.py:20
 msgid "Save as web-page (*.htm)"
 msgstr "Сохранить как веб-страницу (*.htm)"
 
-#: mclient/src/save/controller.py:183 mclient/src/save/gui.py:21
+#: mclient/src/save/controller.py:154 mclient/src/save/gui.py:21
 msgid "Save as plain text in UTF-8 (*.txt)"
 msgstr "Сохранить как обычный текст в кодировке UTF-8 (*.txt)"
 
-#: mclient/src/save/controller.py:185 mclient/src/save/gui.py:22
+#: mclient/src/save/controller.py:156 mclient/src/save/gui.py:22
 msgid "Copy article to clipboard"
 msgstr "Скопировать статью в буфер обмена"
 
-#: mclient/src/save/controller.py:198 skl_shared/src/test.py:451
+#: mclient/src/save/controller.py:169
 msgid "Web-pages (*.htm, *.html)"
 msgstr "Веб-страницы (*.htm, *.html)"
 
-#: mclient/src/save/controller.py:219
+#: mclient/src/save/controller.py:188
 msgid "Plain text (*.txt)"
 msgstr "Обычный текст (*.txt)"
 
-#: mclient/src/search/controller.py:54
-msgid "The end has been reached. Searching from the start."
-msgstr "Достигнут конец. Поиск производится с начала."
-
-#: mclient/src/search/controller.py:57 mclient/src/search/controller.py:68
-#: mclient/src/sources/mdic/get.py:162
-#: mclient/src/sources/multitrandem/utils.py:273
-#: mclient/src/sources/multitrandem/utils.py:594
-#: mclient/src/sources/multitrandem/utils.py:599
-#: mclient/src/sources/multitrandem/utils.py:614
-#: mclient/src/sources/multitrandem/utils.py:624
-#: mclient/src/sources/multitrandem/utils.py:633
-#: mclient/src/sources/multitrandem/utils.py:668
+#: mclient/src/search/controller.py:72 mclient/src/search/controller.py:90
 msgid "No matches!"
 msgstr "Совпадений нет!"
 
-#: mclient/src/search/controller.py:65
+#: mclient/src/search/controller.py:77
+msgid "The end has been reached. Searching from the start."
+msgstr "Достигнут конец. Поиск производится с начала."
+
+#: mclient/src/search/controller.py:95
 msgid "The start has been reached. Searching from the end."
 msgstr "Достигнуто начало. Поиск производится с конца."
 
-#: mclient/src/search/gui.py:29
-msgid "Search:"
-msgstr "Поиск:"
+#: mclient/src/search/gui.py:33
+msgid "Search"
+msgstr "Поиск"
 
-#: mclient/src/search/gui.py:35
+#: mclient/src/search/gui.py:39
 msgid "Case-sensitive"
 msgstr "С учетом регистра"
 
-#: mclient/src/search/gui.py:36
+#: mclient/src/search/gui.py:40
 msgid "Close"
 msgstr "Закрыть"
 
-#: mclient/src/search/gui.py:37
+#: mclient/src/search/gui.py:41
 msgid "Clear"
 msgstr "Очистить"
 
-#: mclient/src/search/gui.py:38
+#: mclient/src/search/gui.py:42
 msgid "Back"
 msgstr "Назад"
 
-#: mclient/src/search/gui.py:39
+#: mclient/src/search/gui.py:43
 msgid "Forward"
 msgstr "Вперед"
 
-#: mclient/src/settings/controller.py:154
+#: mclient/src/settings/controller.py:158
 msgid "Settings"
 msgstr "Настройки"
 
-#: mclient/src/settings/gui.py:34 mclient/src/settings/gui.py:275
-#: mclient/src/settings/gui.py:289
+#: mclient/src/settings/gui.py:35 mclient/src/settings/gui.py:285
+#: mclient/src/settings/gui.py:301
 msgid "Full"
 msgstr "Полный"
 
-#: mclient/src/settings/gui.py:35 mclient/src/settings/gui.py:281
-#: mclient/src/settings/gui.py:310
+#: mclient/src/settings/gui.py:36 mclient/src/settings/gui.py:291
+#: mclient/src/settings/gui.py:322
 msgid "Cut to the chase"
 msgstr "Прямо к делу"
 
-#: mclient/src/settings/gui.py:35 mclient/src/settings/gui.py:283
-#: mclient/src/settings/gui.py:317
+#: mclient/src/settings/gui.py:36 mclient/src/settings/gui.py:293
+#: mclient/src/settings/gui.py:329
 msgid "Clearness"
 msgstr "Ясность"
 
-#: mclient/src/settings/gui.py:35 mclient/src/settings/gui.py:285
-#: mclient/src/settings/gui.py:324
+#: mclient/src/settings/gui.py:36 mclient/src/settings/gui.py:295
+#: mclient/src/settings/gui.py:336
+msgid "Smart tool"
+msgstr "Smart tool"
+
+#: mclient/src/settings/gui.py:37 mclient/src/settings/gui.py:297
+#: mclient/src/settings/gui.py:343
 msgid "Custom"
 msgstr "Особый"
 
-#: mclient/src/settings/gui.py:50 mclient/src/settings/gui.py:64
-#: mclient/src/settings/gui.py:78 mclient/src/settings/gui.py:92
-#: mclient/src/settings/gui.py:106 mclient/src/settings/gui.py:120
-#: mclient/src/settings/gui.py:134 mclient/src/settings/gui.py:150
-#: mclient/src/settings/gui.py:166 mclient/src/settings/gui.py:182
-#: mclient/src/settings/gui.py:198 mclient/src/settings/gui.py:214
-#: mclient/src/settings/gui.py:230 skl_shared/src/message/controller.py:37
-#: skl_shared/src/paths.py:242 skl_shared/src/text_file.py:31
+#: mclient/src/settings/gui.py:52 mclient/src/settings/gui.py:66
+#: mclient/src/settings/gui.py:80 mclient/src/settings/gui.py:94
+#: mclient/src/settings/gui.py:108 mclient/src/settings/gui.py:122
+#: mclient/src/settings/gui.py:136 mclient/src/settings/gui.py:152
+#: mclient/src/settings/gui.py:168 mclient/src/settings/gui.py:184
+#: mclient/src/settings/gui.py:200 mclient/src/settings/gui.py:216
+#: mclient/src/settings/gui.py:232
 msgid "Empty input is not allowed!"
 msgstr "Пустые входные данные не допускаются!"
 
-#: mclient/src/settings/gui.py:493
+#: mclient/src/settings/gui.py:491
 msgid "Style:"
 msgstr "Стиль:"
 
-#: mclient/src/settings/gui.py:494
+#: mclient/src/settings/gui.py:492
 msgid "Column {}:"
 msgstr "Столбец {}:"
 
-#: mclient/src/settings/gui.py:501
+#: mclient/src/settings/gui.py:499
 msgid "Part of speech {}:"
 msgstr "Часть речи {}:"
 
-#: mclient/src/settings/gui.py:571
+#: mclient/src/settings/gui.py:569
 msgid "Order cells"
 msgstr "Упорядочить ячейки"
 
-#: mclient/src/settings/gui.py:572
+#: mclient/src/settings/gui.py:570
 msgid "Shorten subject titles"
 msgstr "Сокращать названия тематик"
 
-#: mclient/src/settings/gui.py:573
+#: mclient/src/settings/gui.py:571
 msgid "Shorten parts of speech"
 msgstr "Сокращать части речи"
 
-#: mclient/src/settings/gui.py:574
+#: mclient/src/settings/gui.py:572
 msgid "Show user names"
 msgstr "Показывать имена пользователей"
 
-#: mclient/src/settings/gui.py:575
+#: mclient/src/settings/gui.py:573
 msgid "Iconify the program window after copying"
 msgstr "Свернуть окно программы после копирования"
 
-#: mclient/src/settings/gui.py:576
+#: mclient/src/settings/gui.py:574
 msgid "Autoswap Russian and the other language if appropriate"
 msgstr "Поменять местами русский и другой язык, если это целесообразно"
 
-#: mclient/src/settings/gui.py:577
+#: mclient/src/settings/gui.py:575
 msgid "Show a phrase count"
 msgstr "Показывать счетчик фраз"
 
-#: mclient/src/settings/gui.py:578
+#: mclient/src/settings/gui.py:576
 msgid "Resize rows to contents"
 msgstr "Задать высоту строк по содержимому"
 
-#: mclient/src/settings/gui.py:588
+#: mclient/src/settings/gui.py:586
 msgid "Preferred number of columns:"
 msgstr "Предпочтительное число столбцов:"
 
-#: mclient/src/settings/gui.py:590
+#: mclient/src/settings/gui.py:588
 msgid "Term column width:"
 msgstr "Ширина с терминами:"
 
-#: mclient/src/settings/gui.py:592
+#: mclient/src/settings/gui.py:590
 msgid "Suggest"
 msgstr "Предложить"
 
-#: mclient/src/settings/gui.py:697
+#: mclient/src/settings/gui.py:695
 msgid "Restore recommended settings"
 msgstr "Восстановить рекомендуемые настройки"
 
-#: mclient/src/settings/gui.py:700
+#: mclient/src/settings/gui.py:698
 msgid "Apply current settings and reload the article"
 msgstr "Применить текущие настройки и перезагрузить статью"
 
@@ -1585,8 +954,6 @@ msgid "{} phrases"
 msgstr "{} фраз"
 
 #: mclient/src/sources/dsl/elems.py:211 mclient/src/sources/dsl/tags.py:221
-#: mclient/src/sources/multitrancom/tags.py:310
-#: mclient/src/sources/stardict/tags.py:211
 msgid "Blocks:"
 msgstr "Блоки:"
 
@@ -1599,8 +966,6 @@ msgid "Search: \"{}\""
 msgstr "Поиск: \"{}\""
 
 #: mclient/src/sources/dsl/get.py:35 mclient/src/sources/dsl/tags.py:275
-#: mclient/src/sources/multitrancom/tags.py:345
-#: mclient/src/sources/stardict/tags.py:267
 msgid "Code:"
 msgstr "Код:"
 
@@ -1628,18 +993,11 @@ msgstr "Нет совпадений для \"{}\" в \"{}\""
 msgid "Dictionary \"{}\" ({}) has {} records"
 msgstr "В словаре \"{}\" ({}) {} записей"
 
-#: mclient/src/sources/dsl/get.py:290 mclient/src/sources/stardict/get.py:560
+#: mclient/src/sources/dsl/get.py:290
 msgid "Load \"{}\""
 msgstr "Загрузка \"{}\""
 
 #: mclient/src/sources/dsl/get.py:298
-#: mclient/src/sources/multitrandem/utils.py:694
-#: mclient/src/sources/multitrandem/utils.py:748
-#: mclient/src/sources/multitrandem/utils.py:780
-#: mclient/src/sources/multitrandem/utils.py:1065
-#: mclient/src/sources/multitrandem/utils.py:1152
-#: mclient/src/sources/multitrandem/utils.py:1186
-#: skl_shared/src/message/controller.py:20
 msgid ""
 "Operation has failed!\n"
 "\n"
@@ -1654,64 +1012,50 @@ msgid "Index has {} entries"
 msgstr "{} вхождений в индексе"
 
 #: mclient/src/sources/dsl/tags.py:78 mclient/src/sources/dsl/tags.py:83
-#: mclient/src/sources/multitrancom/tags.py:99
-#: mclient/src/sources/multitrancom/tags.py:104
-#: mclient/src/sources/stardict/tags.py:69
-#: mclient/src/sources/stardict/tags.py:74
 msgid "Pattern \"{}\" is not a tag!"
 msgstr "Образец \"{}\" тегом не является!"
 
 #: mclient/src/sources/dsl/tags.py:215 mclient/src/sources/dsl/tags.py:301
-#: mclient/src/sources/multitrancom/tags.py:304
-#: mclient/src/sources/multitrancom/tags.py:371
-#: mclient/src/sources/stardict/tags.py:205
-#: mclient/src/sources/stardict/tags.py:293 mclient/src/view.py:345
 msgid "TYPE"
 msgstr "ТИП"
 
+#: mclient/src/sources/dsl/tags.py:215 mclient/src/sources/dsl/tags.py:301
+#: mclient/src/sources/fora/stardict0/elems.py:182
+#: mclient/src/sources/fora/stardict0/elems.py:204
+msgid "TEXT"
+msgstr "ТЕКСТ"
+
+#: mclient/src/sources/dsl/tags.py:216
+#: mclient/src/sources/fora/stardict0/elems.py:182
+#: mclient/src/sources/fora/stardict0/elems.py:203
+msgid "CELL #"
+msgstr "ЯЧЕЙКА №"
+
 #: mclient/src/sources/dsl/tags.py:281
-#: mclient/src/sources/multitrancom/tags.py:351
-#: mclient/src/sources/stardict/tags.py:273
 msgid "Fragments:"
 msgstr "Фрагменты:"
 
 #: mclient/src/sources/dsl/tags.py:301
-#: mclient/src/sources/multitrancom/tags.py:371
-#: mclient/src/sources/stardict/tags.py:293
 msgid "CLOSING"
 msgstr "ЗАКРЫВАЮЩИЙ"
 
 #: mclient/src/sources/dsl/tags.py:301
-#: mclient/src/sources/multitrancom/tags.py:371
-#: mclient/src/sources/stardict/tags.py:293
 msgid "NAME"
 msgstr "НАЗВАНИЕ"
 
 #: mclient/src/sources/dsl/tags.py:302
-#: mclient/src/sources/multitrancom/tags.py:372
-#: mclient/src/sources/stardict/tags.py:294
 msgid "OPEN"
 msgstr "ОТКРЫТЫЕ"
 
 #: mclient/src/sources/dsl/tags.py:302
-#: mclient/src/sources/multitrancom/tags.py:372
-#: mclient/src/sources/stardict/tags.py:294
 msgid "CELL"
 msgstr "ЯЧЕЙКА"
 
 #: mclient/src/sources/dsl/tags.py:307
-#: mclient/src/sources/multitrancom/tags.py:377
-#: mclient/src/sources/stardict/tags.py:299
 msgid "Tags:"
 msgstr "Теги:"
 
 #: mclient/src/sources/fora/get.py:101
-#: mclient/src/sources/multitrandem/get.py:505
-#: mclient/src/sources/multitrandem/get.py:642
-#: mclient/src/sources/multitrandem/get.py:1523
-#: skl_shared/src/graphics/font/controller.py:23
-#: skl_shared/src/message/controller.py:56 skl_shared/src/pretty_html.py:22
-#: skl_shared/src/temp_file.py:18
 msgid ""
 "Third-party module has failed!\n"
 "\n"
@@ -1725,64 +1069,70 @@ msgstr ""
 msgid "File {} has an invalid structure!"
 msgstr "Файл {} имеет некорректную структуру!"
 
-#: mclient/src/sources/fora/get.py:266
+#: mclient/src/sources/fora/get.py:267
 msgid "Fora Dictionary"
 msgstr "Словарь Fora"
 
-#: mclient/src/sources/fora/get.py:281
+#: mclient/src/sources/fora/get.py:282
 msgid "Dictionary \"{}\" has an unknown format \"{}\"!"
 msgstr "Словарь \"{}\": неизвестный формат \"{}\"!"
 
-#: mclient/src/sources/fora/get.py:303
+#: mclient/src/sources/fora/get.py:304
 msgid "Unable to process \"{}\"! Details: {}"
 msgstr "Не удается обработать \"{}\"! Подробности: {}"
 
-#: mclient/src/sources/fora/get.py:331
-#: mclient/src/sources/multitrandem/tests.py:39
-#: mclient/src/sources/multitrandem/tests.py:60
-#: mclient/src/sources/multitrandem/utils.py:460
+#: mclient/src/sources/fora/get.py:332
 msgid "File: \"{}\""
 msgstr "Файл: \"{}\""
 
-#: mclient/src/sources/fora/get.py:333
+#: mclient/src/sources/fora/get.py:334
 msgid "Dictionary name: \"{}\""
 msgstr "Название словаря: \"{}\""
 
-#: mclient/src/sources/fora/get.py:335 mclient/src/tests/sources.py:536
+#: mclient/src/sources/fora/get.py:336
 msgid "Format: \"{}\""
 msgstr "Формат: \"{}\""
 
-#: mclient/src/sources/fora/get.py:337
+#: mclient/src/sources/fora/get.py:338
 msgid "Source language: \"{}\""
 msgstr "Исходный язык: \"{}\""
 
-#: mclient/src/sources/fora/get.py:339
+#: mclient/src/sources/fora/get.py:340
 msgid "Target language: \"{}\""
 msgstr "Конечный язык: \"{}\""
 
-#: mclient/src/sources/fora/get.py:497
+#: mclient/src/sources/fora/get.py:498
 msgid "Names:"
 msgstr "Названия:"
 
-#: mclient/src/sources/fora/get.py:512
+#: mclient/src/sources/fora/get.py:513
 msgid "Languages: {}"
 msgstr "Языки: {}"
 
-#: mclient/src/sources/fora/get.py:515
+#: mclient/src/sources/fora/get.py:516
 msgid "Formats: {}"
 msgstr "Форматы: {}"
 
-#: mclient/src/sources/fora/get.py:519
+#: mclient/src/sources/fora/get.py:520
 msgid "Files with errors:"
 msgstr "Файлы с ошибками:"
 
-#: mclient/src/sources/fora/get.py:573
+#: mclient/src/sources/fora/get.py:575
 msgid "\"{}\": {} matches in {} Fora dictionaries"
 msgstr "\"{}\": {} совпадений в {} словарях Fora"
 
 #: mclient/src/sources/fora/run.py:106
 msgid "Format \"{}\" is not supported!"
 msgstr "Формат \"{}\" не поддерживается!"
+
+#: mclient/src/sources/fora/stardict0/elems.py:182
+#: mclient/src/sources/fora/stardict0/elems.py:204
+msgid "TYPES"
+msgstr "ТИПЫ"
+
+#: mclient/src/sources/fora/stardict0/elems.py:203
+msgid "ROW #"
+msgstr "СТРОКА №"
 
 #: mclient/src/sources/mdic/get.py:166
 msgid "Pattern: \"{}\". Position: {}. Length: {}"
@@ -1800,34 +1150,38 @@ msgstr "Начальный фрагмент: \"{}\""
 msgid "End fragment: \"{}\""
 msgstr "Конечный фрагмент: \"{}\""
 
-#: mclient/src/sources/multitrancom/elems.py:184
+#: mclient/src/sources/multitrancom/elems.py:194
 msgid "thes."
 msgstr "тез."
 
-#: mclient/src/sources/multitrancom/elems.py:185
+#: mclient/src/sources/multitrancom/elems.py:195
 msgid "Thesaurus"
 msgstr "Тезаурус"
 
-#: mclient/src/sources/multitrancom/elems.py:249
+#: mclient/src/sources/multitrancom/elems.py:259
 msgid "Separate words"
 msgstr "Отдельные слова"
 
-#: mclient/src/sources/multitrancom/elems.py:250
+#: mclient/src/sources/multitrancom/elems.py:260
 msgid "sep. words"
 msgstr "отд. слова"
 
-#: mclient/src/sources/multitrancom/elems.py:352
+#: mclient/src/sources/multitrancom/elems.py:362
 msgid "Unexpected block type: \"{}\"!"
 msgstr "Неожиданный тип блока: \"{}\"!"
 
-#: mclient/src/sources/multitrancom/elems.py:391
-#: mclient/src/sources/multitrancom/elems.py:404
+#: mclient/src/sources/multitrancom/elems.py:401
+#: mclient/src/sources/multitrancom/elems.py:414
 msgid "Block #{}. Text: \"{}\". URL: {}"
 msgstr "Блок №{}. Текст: \"{}\". URL: {}"
 
-#: mclient/src/sources/multitrancom/elems.py:433
+#: mclient/src/sources/multitrancom/elems.py:443
 msgid "Block #{}. Type: \"{}\". Text: \"{}\". URL: \"{}\""
 msgstr "Блок №{}. Тип: \"{}\". Текст: \"{}\". URL: \"{}\""
+
+#: mclient/src/sources/multitrancom/elems.py:590
+msgid "See also"
+msgstr "См. также"
 
 #: mclient/src/sources/multitrancom/get.py:149
 msgid ""
@@ -1843,7 +1197,7 @@ msgstr ""
 msgid "Get online: \"{}\""
 msgstr "Поиск онлайн: \"{}\""
 
-#: mclient/src/sources/multitrancom/get.py:170 skl_shared/src/get_url.py:54
+#: mclient/src/sources/multitrancom/get.py:170
 msgid "[OK]: \"{}\""
 msgstr "[Успешно]: \"{}\""
 
@@ -6866,7 +6220,6 @@ msgstr "Чешский"
 #: mclient/src/sources/multitrancom/pairs.py:2548
 #: mclient/src/sources/multitrancom/pairs.py:2552
 #: mclient/src/sources/multitrancom/pairs.py:2650
-#: mclient/src/tests/sources.py:921
 msgid "Esperanto"
 msgstr "Эсперанто"
 
@@ -14032,6 +13385,20 @@ msgstr "{} элементов удалено"
 msgid "Unsupported pairs:"
 msgstr "Неподдерживаемые пары:"
 
+#: mclient/src/sources/multitrancom/pairs.py:2856
+#: mclient/src/sources/multitrandem/get.py:674
+#: mclient/src/sources/multitrandem/get.py:690
+#: mclient/src/sources/multitrandem/get.py:1104
+#: mclient/src/sources/multitrandem/tags.py:169
+#: mclient/src/sources/multitrandem/tests.py:138
+#: mclient/src/sources/multitrandem/utils.py:798
+#: mclient/src/sources/multitrandem/utils.py:854
+#: mclient/src/sources/multitrandem/utils.py:1041
+#: mclient/src/sources/multitrandem/utils.py:1204
+#: mclient/src/sources/multitrandem/utils.py:1317
+msgid "Wrong input data!"
+msgstr "Недопустимые входные данные!"
+
 #: mclient/src/sources/multitrancom/utils/subjects.py:113
 msgid "Copy \"var subjects\" section to clipboard for language \"{}\""
 msgstr "Скопируйте в буфер обмена раздел \"var subjects\" для языка \"{}\""
@@ -14044,13 +13411,11 @@ msgstr "Скопируйте в буфер обмена раздел \"var Major
 msgid "Local MT"
 msgstr "Локальный МТ"
 
-#: mclient/src/sources/multitrandem/get.py:107 skl_shared/src/test.py:291
-#: skl_shared/src/test.py:303
+#: mclient/src/sources/multitrandem/get.py:107
 msgid "Yes"
 msgstr "Да"
 
-#: mclient/src/sources/multitrandem/get.py:109 skl_shared/src/test.py:293
-#: skl_shared/src/test.py:305
+#: mclient/src/sources/multitrandem/get.py:109
 msgid "No"
 msgstr "Нет"
 
@@ -14060,7 +13425,6 @@ msgstr "№: {}; Образец: \"{}\"; Совпадение: {}"
 
 #: mclient/src/sources/multitrandem/get.py:127
 #: mclient/src/sources/multitrandem/get.py:271
-#: skl_shared/src/message/controller.py:43
 msgid "Empty output is not allowed!"
 msgstr "Пустые выходные данные не допускаются!"
 
@@ -14074,7 +13438,6 @@ msgstr "Пустые выходные данные не допускаются!"
 #: mclient/src/sources/multitrandem/utils.py:448
 #: mclient/src/sources/multitrandem/utils.py:726
 #: mclient/src/sources/multitrandem/utils.py:1134
-#: skl_shared/src/message/controller.py:60 skl_shared/src/table.py:104
 msgid "The condition \"{}\" is not observed!"
 msgstr "Условие \"{}\" не выполнено!"
 
@@ -14326,8 +13689,7 @@ msgstr "Неуспешно: {}"
 msgid "Warning: this step will be skipped!"
 msgstr "Предупреждение: данный шаг будет пропущен!"
 
-#: mclient/src/sources/multitrandem/utils.py:122 mclient/src/tests/sources.py:532
-#: mclient/src/tests/sources.py:585
+#: mclient/src/sources/multitrandem/utils.py:122
 msgid "Pattern: \"{}\""
 msgstr "Образец: \"{}\""
 
@@ -14348,8 +13710,7 @@ msgid "Restore the damaged file?"
 msgstr "Восстановить поврежденный файл?"
 
 #: mclient/src/sources/multitrandem/utils.py:163
-#: mclient/src/sources/multitrandem/utils.py:735 skl_shared/src/paths.py:328
-#: skl_shared/src/paths.py:373 skl_shared/src/text_file.py:190
+#: mclient/src/sources/multitrandem/utils.py:735
 msgid "Operation has been canceled by the user."
 msgstr "Операция отменена пользователем."
 
@@ -14365,7 +13726,6 @@ msgid "UNKNOWN"
 msgstr "НЕИЗВЕСТНО"
 
 #: mclient/src/sources/multitrandem/utils.py:529
-#: skl_shared/src/message/controller.py:40
 msgid "Not implemented yet!"
 msgstr "Еще не реализовано!"
 
@@ -14519,23 +13879,23 @@ msgstr "Части: {}"
 msgid "Minimal index: {}"
 msgstr "Наименьший индекс: {}"
 
-#: mclient/src/subjects.py:145
+#: mclient/src/subjects.py:152
 msgid "Pairs:"
 msgstr "Пары:"
 
-#: mclient/src/subjects.py:148
+#: mclient/src/subjects.py:155
 msgid "Loaded prioritized subjects:"
 msgstr "Загруженные приоритетные тематики:"
 
-#: mclient/src/subjects.py:152
+#: mclient/src/subjects.py:159
 msgid "Loaded blocked subjects:"
 msgstr "Загруженные блокируемые тематики:"
 
-#: mclient/src/subjects.py:156
+#: mclient/src/subjects.py:163
 msgid "Sort by short subjects:"
 msgstr "Сортировать по сокращенным тематикам:"
 
-#: mclient/src/subjects.py:174
+#: mclient/src/subjects.py:181
 msgid "BLOCKED"
 msgstr "ЗАБЛОКИРОВАНО"
 
@@ -14543,35 +13903,32 @@ msgstr "ЗАБЛОКИРОВАНО"
 msgid "Paste symbols"
 msgstr "Вставка символов"
 
-#: mclient/src/table/controller.py:215
-msgid "No cell is selected!"
-msgstr "Нет выбранных ячеек!"
+#: mclient/src/table/controller.py:33
+msgid "Disable block mode"
+msgstr "Отключение блочного режима"
 
-#: mclient/src/table/controller.py:345
-msgid "Number of cells: {}"
-msgstr "Число ячеек: {}"
+#: mclient/src/table/controller.py:35
+msgid "Enable block mode"
+msgstr "Включение блочного режима"
 
-#: mclient/src/table/controller.py:347
-msgid "Number of long cells: {}"
-msgstr "Число длинных ячеек: {}"
+#: mclient/src/table/controller.py:199 mclient/src/table/controller.py:204
+msgid "Page: {}. Minimal row no: {}. Maximal row no: {}"
+msgstr ""
+"Страница: {}. Минимальный номер строки: {}. Максимальный номер строки: {}"
 
-#: mclient/src/table/controller.py:360
+#: mclient/src/table/controller.py:308
+msgid "Set column #{} to width {}"
+msgstr "Привести столбец №{} к ширине {}"
+
+#: mclient/src/table/controller.py:383
 msgid "Window height: {}"
 msgstr "Высота окна: {}"
 
-#: mclient/src/table/gui.py:95
+#: mclient/src/table/gui.py:137
 msgid "Index must be set externally!"
 msgstr "Индекс должен быть задан извне!"
 
-#: mclient/src/table/logic.py:75
-msgid "Columns with no text: {}"
-msgstr "Столбцы без текста: {}"
-
-#: mclient/src/table/logic.py:78
-msgid "All columns have texts"
-msgstr "Текст есть во всех столбцах"
-
-#: mclient/src/table/logic.py:227
+#: mclient/src/table/logic.py:159
 msgid "Table size: {}×{}"
 msgstr "Размеры таблицы: {}×{}"
 
@@ -14583,79 +13940,95 @@ msgstr "\"{}\": позиция: {}, длина: {}"
 msgid "All dictionaries have been dumped"
 msgstr "Все словари экспортированы"
 
-#: mclient/src/tests/sources.py:419
+#: mclient/src/tests/sources.py:45
+msgid "ROW"
+msgstr "СТРОКА"
+
+#: mclient/src/tests/sources.py:45
+msgid "COL"
+msgstr "СТОЛБЕЦ"
+
+#: mclient/src/tests/sources.py:45
+msgid "BLOCK"
+msgstr "БЛОК"
+
+#: mclient/src/tests/sources.py:94
+msgid "COL #"
+msgstr "СТОЛБЕЦ №"
+
+#: mclient/src/tests/sources.py:578
 msgid "Phrase \"{}\" is blocked"
 msgstr "Фраза \"{}\" блокируется"
 
-#: mclient/src/tests/sources.py:421
+#: mclient/src/tests/sources.py:580
 msgid "Phrase \"{}\" is NOT blocked"
 msgstr "Фраза \"{}\" НЕ блокируется"
 
-#: mclient/src/tests/sources.py:427
+#: mclient/src/tests/sources.py:586
 msgid "Phrase \"{}\" is prioritized"
 msgstr "Фраза \"{}\" имеет приоритет"
 
-#: mclient/src/tests/sources.py:429
+#: mclient/src/tests/sources.py:588
 msgid "Phrase \"{}\" is NOT prioritized"
 msgstr "Фраза \"{}\" НЕ имеет приоритета"
 
-#: mclient/src/tests/sources.py:435
+#: mclient/src/tests/sources.py:594
 msgid "Subject \"{}\" is blocked"
 msgstr "Тематика \"{}\" блокируется"
 
-#: mclient/src/tests/sources.py:437
+#: mclient/src/tests/sources.py:596
 msgid "Subject \"{}\" is NOT blocked"
 msgstr "Тематика \"{}\" НЕ блокируется"
 
-#: mclient/src/tests/sources.py:443
+#: mclient/src/tests/sources.py:602
 msgid "Subject \"{}\" is prioritized"
 msgstr "Тематика \"{}\" имеет приоритет"
 
-#: mclient/src/tests/sources.py:445
+#: mclient/src/tests/sources.py:604
 msgid "Subject \"{}\" is NOT prioritized"
 msgstr "Тематика \"{}\" НЕ имеет приоритета"
 
-#: mclient/src/tests/sources.py:534 mclient/src/tests/sources.py:587
+#: mclient/src/tests/sources.py:693 mclient/src/tests/sources.py:746
 msgid "Dictionary: \"{}\""
 msgstr "Словарь: \"{}\""
 
-#: mclient/src/tests/sources.py:538 mclient/src/tests/sources.py:589
+#: mclient/src/tests/sources.py:697 mclient/src/tests/sources.py:748
 msgid "Article:"
 msgstr "Статья:"
 
-#: mclient/src/tests/sources.py:798
+#: mclient/src/tests/sources.py:959
 msgid "Prioritized subjects:"
 msgstr "Приоритетные тематики"
 
-#: mclient/src/tests/sources.py:803
+#: mclient/src/tests/sources.py:964
 msgid "Subject: \"{}\""
 msgstr "Тематика: \"{}\""
 
-#: mclient/src/tests/sources.py:806
+#: mclient/src/tests/sources.py:967
 msgid "Highest priority (ascending order): {}"
 msgstr "Самый высокий приоритет (упорядоченность по возрастанию): {}"
 
-#: mclient/src/tests/sources.py:809
+#: mclient/src/tests/sources.py:970
 msgid "Details:"
 msgstr "Подробности:"
 
-#: mclient/src/tests/sources.py:816
+#: mclient/src/tests/sources.py:977
 msgid "SUBJECT"
 msgstr "ТЕМАТИКА"
 
-#: mclient/src/tests/sources.py:816
+#: mclient/src/tests/sources.py:977
 msgid "PRIORITY"
 msgstr "ПРИОРИТЕТ"
 
-#: mclient/src/tests/sources.py:839
+#: mclient/src/tests/sources.py:1000
 msgid "SHORT"
 msgstr "КОРОТКО"
 
-#: mclient/src/tests/sources.py:839
+#: mclient/src/tests/sources.py:1000
 msgid "FULL"
 msgstr "ПОЛНАЯ"
 
-#: mclient/src/tests/sources.py:993
+#: mclient/src/tests/sources.py:1154
 msgid ""
 "The following pairs are not supported:\n"
 "{}"
@@ -14663,19 +14036,19 @@ msgstr ""
 "Следующие пары не поддерживаются:\n"
 "{}"
 
-#: mclient/src/tests/sources.py:1057
+#: mclient/src/tests/sources.py:1218
 msgid "Source: \"{}\"; pair: \"{}\"; search: \"{}\""
 msgstr "Источник: \"{}\"; пара: \"{}\"; запрос: \"{}\""
 
-#: mclient/src/tests/sources.py:1100
+#: mclient/src/tests/sources.py:1261
 msgid "Source: {}; timeout: {}"
 msgstr "Источник: {}; таймаут: {}"
 
-#: mclient/src/tests/sources.py:1106 mclient/src/tests/sources.py:1113
+#: mclient/src/tests/sources.py:1267 mclient/src/tests/sources.py:1274
 msgid "Offline"
 msgstr "Оффлайн"
 
-#: mclient/src/tests/sources.py:1116 mclient/src/tests/sources.py:1121
+#: mclient/src/tests/sources.py:1277 mclient/src/tests/sources.py:1282
 msgid "Source: {}; accessibility: {}"
 msgstr "Источник: {}; доступность: {}"
 
@@ -14690,18 +14063,6 @@ msgstr "Несовпадение в сокращенном виде"
 #: mclient/src/third_parties/logic.py:14
 msgid "On MClient"
 msgstr "По поводу MClient"
-
-#: mclient/src/view.py:290
-msgid "Omitted cells: {}"
-msgstr "Опущенные ячейки: {}"
-
-#: mclient/src/view.py:830
-msgid "COLUMN #"
-msgstr "СТОЛБЕЦ №"
-
-#: mclient/src/view.py:830
-msgid "CODE"
-msgstr "КОД"
 
 #: mclient/src/welcome/controller.py:52
 msgid "Offline dictionaries loaded: "
@@ -14877,11 +14238,11 @@ msgstr "Суббота"
 msgid "Sunday"
 msgstr "Воскресенье"
 
-#: skl_shared/src/_translations.py:36 skl_shared/src/time.py:134
+#: skl_shared/src/_translations.py:36
 msgid "Mon"
 msgstr "Пон"
 
-#: skl_shared/src/_translations.py:37 skl_shared/src/time.py:136
+#: skl_shared/src/_translations.py:37
 msgid "Tue"
 msgstr "Втр"
 
@@ -14889,27 +14250,27 @@ msgstr "Втр"
 msgid "Wed"
 msgstr "Срд"
 
-#: skl_shared/src/_translations.py:39 skl_shared/src/time.py:138
+#: skl_shared/src/_translations.py:39
 msgid "Thu"
 msgstr "Чтв"
 
-#: skl_shared/src/_translations.py:40 skl_shared/src/time.py:140
+#: skl_shared/src/_translations.py:40
 msgid "Fri"
 msgstr "Птн"
 
-#: skl_shared/src/_translations.py:41 skl_shared/src/time.py:142
+#: skl_shared/src/_translations.py:41
 msgid "Sat"
 msgstr "Сбт"
 
-#: skl_shared/src/_translations.py:42 skl_shared/src/time.py:144
+#: skl_shared/src/_translations.py:42
 msgid "Sun"
 msgstr "Вск"
 
-#: skl_shared/src/_translations.py:43 skl_shared/src/time.py:135
+#: skl_shared/src/_translations.py:43
 msgid "Mo"
 msgstr "Пн"
 
-#: skl_shared/src/_translations.py:44 skl_shared/src/time.py:137
+#: skl_shared/src/_translations.py:44
 msgid "Tu"
 msgstr "Вт"
 
@@ -14917,19 +14278,19 @@ msgstr "Вт"
 msgid "We"
 msgstr "Ср"
 
-#: skl_shared/src/_translations.py:46 skl_shared/src/time.py:139
+#: skl_shared/src/_translations.py:46
 msgid "Th"
 msgstr "Чт"
 
-#: skl_shared/src/_translations.py:47 skl_shared/src/time.py:141
+#: skl_shared/src/_translations.py:47
 msgid "Fr"
 msgstr "Пт"
 
-#: skl_shared/src/_translations.py:48 skl_shared/src/time.py:143
+#: skl_shared/src/_translations.py:48
 msgid "Sa"
 msgstr "Сб"
 
-#: skl_shared/src/_translations.py:49 skl_shared/src/time.py:145
+#: skl_shared/src/_translations.py:49
 msgid "Su"
 msgstr "Вс"
 
@@ -15023,8 +14384,7 @@ msgstr "Чтение стандартного вывода не поддержи
 msgid "Custom arguments: \"{}\""
 msgstr "Дополнительные параметры: \"{}\""
 
-#: skl_shared/src/launch.py:70 skl_shared/src/online.py:184
-#: skl_shared/src/online.py:204
+#: skl_shared/src/launch.py:70
 msgid "Failed to run \"{}\"!"
 msgstr "Не удалось запустить \"{}\"!"
 
@@ -15152,8 +14512,7 @@ msgstr "{} совпадений"
 
 #: skl_shared/src/message/controller.py:69
 #: skl_shared/src/message/controller.py:93
-#: skl_shared/src/message/controller.py:140 skl_shared/src/test.py:252
-#: skl_shared/src/test.py:258
+#: skl_shared/src/message/controller.py:140
 msgid "INFO"
 msgstr "ИНФОРМАЦИЯ"
 
@@ -15165,23 +14524,19 @@ msgstr "Неизвестная процедура"
 msgid "Code block: {}"
 msgstr "Блок кода: {}"
 
-#: skl_shared/src/message/controller.py:124 skl_shared/src/test.py:240
-#: skl_shared/src/test.py:246
+#: skl_shared/src/message/controller.py:124
 msgid "DEBUG"
 msgstr "ОТЛАДКА"
 
-#: skl_shared/src/message/controller.py:132 skl_shared/src/test.py:276
-#: skl_shared/src/test.py:282
+#: skl_shared/src/message/controller.py:132
 msgid "ERROR"
 msgstr "ОШИБКА"
 
-#: skl_shared/src/message/controller.py:148 skl_shared/src/test.py:264
-#: skl_shared/src/test.py:270
+#: skl_shared/src/message/controller.py:148
 msgid "WARNING"
 msgstr "ПРЕДУПРЕЖДЕНИЕ"
 
-#: skl_shared/src/message/controller.py:156 skl_shared/src/test.py:288
-#: skl_shared/src/test.py:300
+#: skl_shared/src/message/controller.py:156
 msgid "QUESTION"
 msgstr "ВОПРОС"
 
@@ -15397,16 +14752,16 @@ msgstr "Вставленный текст: \"{}\""
 #: skl_shared/src/test.py:546 skl_shared/src/test.py:552
 #: skl_shared/src/test.py:599 skl_shared/src/test.py:606
 #: skl_shared/src/test.py:657 skl_shared/src/test.py:663
-#: skl_shared/src/test.py:799 skl_shared/src/test.py:805
-#: skl_shared/src/test.py:811 skl_shared/src/test.py:836
-#: skl_shared/src/test.py:844 skl_shared/src/test.py:867
-#: skl_shared/src/test.py:899 skl_shared/src/test.py:906
-#: skl_shared/src/test.py:911 skl_shared/src/test.py:916
-#: skl_shared/src/test.py:921 skl_shared/src/test.py:926
-#: skl_shared/src/test.py:933 skl_shared/src/test.py:958
-#: skl_shared/src/test.py:983 skl_shared/src/test.py:989
-#: skl_shared/src/test.py:1001 skl_shared/src/test.py:1013
-#: skl_shared/src/test.py:1026
+#: skl_shared/src/test.py:810 skl_shared/src/test.py:816
+#: skl_shared/src/test.py:822 skl_shared/src/test.py:847
+#: skl_shared/src/test.py:855 skl_shared/src/test.py:878
+#: skl_shared/src/test.py:910 skl_shared/src/test.py:917
+#: skl_shared/src/test.py:922 skl_shared/src/test.py:927
+#: skl_shared/src/test.py:932 skl_shared/src/test.py:937
+#: skl_shared/src/test.py:944 skl_shared/src/test.py:969
+#: skl_shared/src/test.py:994 skl_shared/src/test.py:1000
+#: skl_shared/src/test.py:1012 skl_shared/src/test.py:1024
+#: skl_shared/src/test.py:1037
 msgid "Start {}"
 msgstr "Запуск {}"
 
@@ -15442,83 +14797,83 @@ msgstr "Тело сообщения"
 msgid "FILE"
 msgstr "ФАЙЛ"
 
-#: skl_shared/src/test.py:785
+#: skl_shared/src/test.py:796
 msgid "Full path: {}"
 msgstr "Полный путь: {}"
 
-#: skl_shared/src/test.py:788
+#: skl_shared/src/test.py:799
 msgid "Directory: {}"
 msgstr "Каталог: {}"
 
-#: skl_shared/src/test.py:791
+#: skl_shared/src/test.py:802
 msgid "File name: {}"
 msgstr "Имя файла: {}"
 
-#: skl_shared/src/test.py:794
+#: skl_shared/src/test.py:805
 msgid "File name without extension: {}"
 msgstr "Имя файла без расширения: {}"
 
-#: skl_shared/src/test.py:927
+#: skl_shared/src/test.py:938
 msgid "Please answer No here."
 msgstr "Пожалуйста, ответьте тут Нет."
 
-#: skl_shared/src/test.py:934
+#: skl_shared/src/test.py:945
 msgid "Please answer Yes here."
 msgstr "Пожалуйста, ответьте тут Да."
 
-#: skl_shared/src/test.py:1039
+#: skl_shared/src/test.py:1050
 msgid "Copy {}"
 msgstr "Копирование {}"
 
-#: skl_shared/src/test.py:1071
+#: skl_shared/src/test.py:1082
 msgid "Pattern: {}"
 msgstr "Образец: {}"
 
-#: skl_shared/src/test.py:1073
+#: skl_shared/src/test.py:1084
 msgid "Timestamp: {}"
 msgstr "Метка времени: {}"
 
-#: skl_shared/src/test.py:1075
+#: skl_shared/src/test.py:1086
 msgid "Date: {}"
 msgstr "Дата: {}"
 
-#: skl_shared/src/test.py:1077
+#: skl_shared/src/test.py:1088
 msgid "Year: {}"
 msgstr "Год: {}"
 
-#: skl_shared/src/test.py:1079
+#: skl_shared/src/test.py:1090
 msgid "Localized month name: {}"
 msgstr "Локализованное название месяца: {}"
 
-#: skl_shared/src/test.py:1081
+#: skl_shared/src/test.py:1092
 msgid "Month name (genitive): {}"
 msgstr "Название месяца (родительный падеж): {}"
 
-#: skl_shared/src/test.py:1083
+#: skl_shared/src/test.py:1094
 msgid "Localized month abbreviation: {}"
 msgstr "Локализованная аббревиатура месяца: {}"
 
-#: skl_shared/src/test.py:1085
+#: skl_shared/src/test.py:1096
 msgid "Day number: {}"
 msgstr "Номер дня: {}"
 
-#: skl_shared/src/test.py:1087
+#: skl_shared/src/test.py:1098
 msgid "Localized day name: {}"
 msgstr "Локализованное название дня: {}"
 
-#: skl_shared/src/test.py:1089
+#: skl_shared/src/test.py:1100
 msgid "Localized three-letter day abbreviation: {}"
 msgstr "Локализованная 3х-буквенная аббревиатура дня: {}"
 
-#: skl_shared/src/test.py:1091
+#: skl_shared/src/test.py:1102
 msgid "Localized two-letter day abbreviation: {}"
 msgstr "Локализованная 2х-буквенная аббревиатура дня: {}"
 
-#: skl_shared/src/test.py:1093
+#: skl_shared/src/test.py:1104
 msgid "Long date (genitive): {}"
 msgstr "Полная дата (родительный падеж): {}"
 
-#: skl_shared/src/test.py:1098 skl_shared/src/test.py:1102
+#: skl_shared/src/test.py:1109 skl_shared/src/test.py:1113
 msgid "Set days delta to {}"
 msgstr "Установка разницы в днях в {}"
 
@@ -15556,6 +14911,58 @@ msgstr ""
 "Заданные параметры времени неверны или не поддерживаются.\n"
 "\n"
 "Подробности: {}"
+
+#~ msgid ""
+#~ "Reassign block (row #{}, column #{}, cellno: {}, no: {}, subj: \"{}\", "
+#~ "text: \"{}\")"
+#~ msgstr ""
+#~ "Переназначение блока (строка №{}, столбец №{}, номер ячейки: {}, номер "
+#~ "блока: {}, тематика: \"{}\", текст: \"{}\")"
+
+#~ msgid "phr."
+#~ msgstr "фр."
+
+#~ msgid "Blocked {} subjects ({} cells)"
+#~ msgstr "Заблокировано {} тематик ({} ячеек)"
+
+#~ msgid "Number of term columns: {}"
+#~ msgstr "Число столбцов с терминами: {}"
+
+#~ msgid "Set the number of columns to {} ({} in total)"
+#~ msgstr "Задать число столбцов: {} (всего {})"
+
+#~ msgid "Row #{}. Column #{}: \"{}\""
+#~ msgstr "Строка №{}, столбец №{}: \"{}\""
+
+#~ msgid "Row #{}. Column #{}. Text: \"{}\""
+#~ msgstr "Строка №{}, столбец №{}. Текст: \"{}\""
+
+#~ msgid "No cell is selected!"
+#~ msgstr "Нет выбранных ячеек!"
+
+#~ msgid "Row #{}. Column #{}"
+#~ msgstr "Строка №{}. Столбец №{}"
+
+#~ msgid "Number of cells: {}"
+#~ msgstr "Число ячеек: {}"
+
+#~ msgid "Number of long cells: {}"
+#~ msgstr "Число длинных ячеек: {}"
+
+#~ msgid "Columns with no text: {}"
+#~ msgstr "Столбцы без текста: {}"
+
+#~ msgid "All columns have texts"
+#~ msgstr "Текст есть во всех столбцах"
+
+#~ msgid "COLUMN #"
+#~ msgstr "СТОЛБЕЦ №"
+
+#~ msgid "CODE"
+#~ msgstr "КОД"
+
+#~ msgid "Omitted cells: {}"
+#~ msgstr "Опущенные ячейки: {}"
 
 #~ msgid ""
 #~ "Sort by each column (if it is set, except for transcription) and order "
@@ -15736,9 +15143,6 @@ msgstr ""
 
 #~ msgid "Adjust columns by width"
 #~ msgstr "Выровнять столбцы по ширине"
-
-#~ msgid "Skipped {} terms in {} subjects"
-#~ msgstr "Опущено {} терминов в {} тематиках"
 
 #~ msgid "Debug table:"
 #~ msgstr "Таблица для отладки:"
@@ -16290,9 +15694,6 @@ msgstr ""
 #~ msgid "This block does not contain a URL!"
 #~ msgstr "Этот блок не содержит URL!"
 
-#~ msgid "Set the number of columns to {}"
-#~ msgstr "Задать число столбцов: {}"
-
 #~ msgid "No subjects have been provided for blacklisting!"
 #~ msgstr "Список блокируемых тематик пуст!"
 
@@ -16317,9 +15718,6 @@ msgstr ""
 #~ msgid "COLUMN WIDTH (%)"
 #~ msgstr "ШИРИНА СТОЛБЦА (%)"
 
-#~ msgid "COLOR"
-#~ msgstr "ЦВЕТ"
-
 #~ msgid "FAMILY"
 #~ msgstr "СЕМЕЙСТВО"
 
@@ -16343,9 +15741,6 @@ msgstr ""
 
 #~ msgid "Suggestions"
 #~ msgstr "Варианты замены"
-
-#~ msgid "ROW"
-#~ msgstr "СТРОКА"
 
 #~ msgid "Those subjects ({}) were not found:"
 #~ msgstr "Не удалось найти следующие тематики ({}):"

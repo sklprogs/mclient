@@ -17,7 +17,7 @@ from table.controller import TABLE
 import logic as lg
 from logic import REQUEST
 import gui as gi
-from view import Expand, Omit, View, Prioritize, Wrap
+from view import View, Wrap, Phrases
 from prior_block.controller import BLOCK, PRIOR
 from settings.controller import SETTINGS, SAVE_SETTINGS
 from suggest.controller import SUGGEST
@@ -29,9 +29,9 @@ from save.controller import Save
 from popup.controller import POPUP
 import keylistener.gui as kg
 from subjects import SUBJECTS
-from block_mode import BLOCK_MODE
 from columns import COL_WIDTH
 from cells import Elems, Cells
+from search.controller import SEARCH
 
 
 class UpdateUI:
@@ -77,20 +77,24 @@ class UpdateUI:
         mes = [_('Subject prioritization')]
         prioritized = ARTICLES.get_prioritized()
         # PrioritizeSubjects keeps prioritization of subjects in prior_block
-        if CONFIG.new['OrderCells'] and CONFIG.new['PrioritizeSubjects'] \
-        and prioritized and not self.Parallel:
+        prior_cond = CONFIG.new['OrderCells'] and CONFIG.new['PrioritizeSubjects']
+        if prior_cond and prioritized:
             gi.objs.get_panel().btn_pri.activate()
         else:
             gi.objs.get_panel().btn_pri.inactivate()
-        if CONFIG.new['OrderCells'] and CONFIG.new['PrioritizeSubjects']:
+        if prior_cond:
             mes.append(_('Status: ON'))
             PRIOR.gui.cbx_pri.enable()
         else:
             mes.append(_('Status: OFF'))
             PRIOR.gui.cbx_pri.disable()
         if prioritized:
-            sub = _('{} subjects were prioritized')
-            sub = sub.format(len(prioritized))
+            if prior_cond:
+                sub = _('{} subjects were prioritized')
+                sub = sub.format(len(prioritized))
+            else:
+                sub = _('{} subjects can be prioritized')
+                sub = sub.format(len(prioritized))
         else:
             sub = _('Nothing to prioritize')
         mes.append(sub)
@@ -99,48 +103,49 @@ class UpdateUI:
     
     def update_block(self):
         f = '[MClient] mclient.UpdateUI.update_block'
-        ''' #NOTE: We cannot use 'ARTICLES.get_cells()' since it does not have
-            blocked items.
-        '''
-        blocked_subj = ARTICLES.get_blocked()
-        blocked_cells = ARTICLES.get_blocked_cells()
-        if blocked_subj:
-            blocked_subj = len(blocked_subj)
-        else:
-            blocked_subj = 0
-        if blocked_cells:
-            blocked_cells = len(blocked_cells)
-        else:
-            blocked_cells = 0
+        blocks = ARTICLES.get_blocks()
+        blcount = 0
+        subj = []
+        for block in blocks:
+            # Only BLOCK is used for subjects
+            if block.Block and block.text:
+                blcount += 1
+                if not block.subj in subj:
+                    subj.append(block.subj)
         mes = [_('Subject blocking')]
-        if CONFIG.new['BlockSubjects'] and blocked_subj:
+        if CONFIG.new['BlockSubjects'] and subj:
             gi.objs.get_panel().btn_blk.activate()
         else:
             gi.objs.get_panel().btn_blk.inactivate()
-        if CONFIG.new['BlockSubjects'] and blocked_cells:
+        if CONFIG.new['BlockSubjects']:
             mes.append(_('Status: ON'))
-            sub = _('Blocked {} subjects ({} cells)')
-            sub = sub.format(blocked_subj, blocked_cells)
+            BLOCK.gui.cbx_pri.enable()
         else:
             mes.append(_('Status: OFF'))
-            sub = _('Nothing was blocked')
+            BLOCK.gui.cbx_pri.disable()
+        if blcount:
+            if CONFIG.new['BlockSubjects']:
+                sub = _('{} blocks in {} subjects were blocked')
+                sub = sub.format(blcount, len(subj))
+            else:
+                sub = _('{} blocks in {} subjects can be blocked')
+                sub = sub.format(blcount, len(subj))
+        else:
+            sub = _('Nothing to block')
         mes.append(sub)
         gi.objs.panel.btn_blk.hint = '\n'.join(mes)
         gi.objs.panel.btn_blk.set_hint()
-        if CONFIG.new['BlockSubjects']:
-            BLOCK.gui.cbx_pri.enable()
-        else:
-            BLOCK.gui.cbx_pri.disable()
     
     def update_go_next(self):
+        # Update the button to go to the next article
         if ARTICLES.is_last():
             gi.objs.get_panel().btn_nxt.inactivate()
         else:
             gi.objs.get_panel().btn_nxt.activate()
     
     def update_go_prev(self):
-        # Update the button to move to the previous article
-        if ARTICLES.get_len():
+        # Update the button to go to the previous article
+        if ARTICLES.id > 0:
             gi.objs.get_panel().btn_prv.activate()
         else:
             gi.objs.get_panel().btn_prv.inactivate()
@@ -192,40 +197,33 @@ class App:
         self.set_hints()
         self.update_ui()
     
-    def copy_block(self):
-        if BLOCK_MODE.copy_block():
-            if CONFIG.new['Iconify']:
-                self.minimize()
+    def select_with_mouse(self, block_no_str):
+        ''' We must block changing cells in Table if Search is open; otherwise,
+            buttons in Search such as Next become unusable with mouse because
+            we won't be able to fix cell selection.
+        '''
+        f = '[MClient] mclient.App.select_with_mouse'
+        if SEARCH.Shown:
+            return
+        TABLE.select_with_mouse(block_no_str)
     
     def solve_copy(self):
-        if BLOCK_MODE.blockno > -1:
+        if CONFIG.new['BlockMode']:
             self.copy_block()
         else:
             self.copy_cell()
     
-    def solve_go_left(self):
-        if BLOCK_MODE.blockno > -1:
-            BLOCK_MODE.select_prev()
-        else:
-            TABLE.go_left()
+    def go_left(self):
+        TABLE.go_left()
     
-    def solve_go_right(self):
-        if BLOCK_MODE.blockno > -1:
-            BLOCK_MODE.select_next()
-        else:
-            TABLE.go_right()
+    def go_right(self):
+        TABLE.go_right()
     
-    def solve_go_down(self):
-        if BLOCK_MODE.blockno > -1:
-            BLOCK_MODE.select_next()
-        else:
-            TABLE.go_down()
+    def go_down(self):
+        TABLE.go_down()
     
-    def solve_go_up(self):
-        if BLOCK_MODE.blockno > -1:
-            BLOCK_MODE.select_prev()
-        else:
-            TABLE.go_up()
+    def go_up(self):
+        TABLE.go_up()
     
     def _set_hint(self, widget, action):
         section = CONFIG.new['actions'][action]
@@ -290,7 +288,14 @@ class App:
         if not text:
             rep.empty(f)
             return
-        rowno, colno = TABLE.get_cell()
+        cell = TABLE.get_cell()
+        if not cell:
+            rep.empty(f)
+            return
+        if len(cell) != 2:
+            rep.wrong_input(f, Graphical=False)
+            return
+        rowno, colno = cell[0], cell[1]
         max_width = self.get_width()
         width = TABLE.get_col_width(colno)
         height = TABLE.get_row_height(rowno)
@@ -308,7 +313,8 @@ class App:
         POPUP.fill(text)
         POPUP.adjust_position(x1, width, y1, height, max_width
                              ,CONFIG.new['popup']['center'])
-        POPUP.show()
+        # Do not call POPUP.show, because this is where we came from
+        POPUP.gui.show()
     
     def get_cell(self):
         f = '[MClient] mclient.App.get_cell'
@@ -326,15 +332,11 @@ class App:
     
     def get_wform(self):
         f = '[MClient] mclient.App.get_wform'
-        table = ARTICLES.get_table()
-        if not table:
+        block = TABLE.get_selected_block()
+        if not block:
             rep.empty(f)
             return
-        cell = self.get_cell()
-        if not cell:
-            rep.empty(f)
-            return
-        return cell.wform
+        return block.wform
     
     def copy_wform(self):
         f = '[MClient] mclient.App.copy_wform'
@@ -365,41 +367,14 @@ class App:
         if CONFIG.new['Iconify']:
             self.minimize()
     
-    def get_cell_url(self):
-        f = '[MClient] mclient.App.get_cell_url'
-        cell = self.get_cell()
-        if not cell:
-            rep.empty(f)
-            return
-        return cell.url
-    
-    def copy_cell_url(self):
-        f = '[MClient] mclient.App.copy_cell_url'
-        if not ARTICLES.get_len():
-            # Do not warn when there are no articles yet
-            rep.lazy(f)
-            return
-        url = self.get_cell_url()
-        if not url:
-            rep.empty(f)
-            return
-        url = SOURCES.fix_url(url)
-        CLIPBOARD.copy(url)
-        if CONFIG.new['Iconify']:
-            self.minimize()
-    
     def go_phrases(self):
         f = '[MClient] mclient.App.go_phrases'
-        tuple_ = TABLE.logic.get_phsubj()
-        if not tuple_:
-            rep.empty(f)
+        block = TABLE.logic.get_phsubj()
+        if not block:
+            rep.lazy(f)
             return
-        text, url = tuple_[0], tuple_[1]
-        if not url:
-            rep.empty(f)
-            return
-        REQUEST.search = text
-        REQUEST.url = url
+        REQUEST.search = block.text
+        REQUEST.url = block.url
         mes = _('Open link: {}').format(REQUEST.url)
         Message(f, mes).show_info()
         self.load_article(REQUEST.search, REQUEST.url)
@@ -465,7 +440,6 @@ class App:
     
     def toggle_alphabet(self):
         CONFIG.new['AlphabetizeTerms'] = not CONFIG.new['AlphabetizeTerms']
-        ARTICLES.delete_bookmarks()
         self.load_article()
     
     def add_history(self):
@@ -503,6 +477,7 @@ class App:
     def clear_history(self):
         ARTICLES.reset()
         REQUEST.reset()
+        self.history.clear()
         self.solve_screen()
     
     def go_back(self):
@@ -550,12 +525,6 @@ class App:
     def get_width(self):
         return self.gui.get_width()
     
-    def _set_col_num(self, window_width):
-        if window_width <= 1024:
-            return 3
-        else:
-            return 5
-    
     def suggest_col_widths(self):
         f = '[MClient] mclient.App.suggest_col_widths'
         table_width = self.get_width()
@@ -564,13 +533,13 @@ class App:
             return
         col_num = SETTINGS.gui.ent_num.get()
         if not col_num:
-            col_num = self._set_col_num(table_width)
+            col_num = CONFIG.new['columns']['num']
         col_num = Input(f, col_num).get_integer()
         if not 0 < col_num <= 10:
             mes = _('A value of this field should be within the range of {}-{}!')
             mes = mes.format(1, 10)
             Message(f, mes, True).show_warning()
-            col_num = self._set_col_num(table_width)
+            col_num = CONFIG.new['columns']['num']
         
         ''' How we got this formula. The recommended fixed column width
             is 63 (provided that there are 4 fixed columns). This value
@@ -592,56 +561,31 @@ class App:
         SETTINGS.gui.ent_num.set_text(col_num)
         SETTINGS.gui.ent_trm.set_text(term_width)
     
-    def set_col_num(self):
-        gi.objs.get_panel().opt_col.set(COL_WIDTH.term_num)
-    
     def apply_settings(self):
         SETTINGS.close()
         SUBJECTS.reset(ARTICLES.get_art_subj())
         SAVE_SETTINGS.run()
-        lg.com.export_style()
-        COL_WIDTH.reset()
-        COL_WIDTH.run()
-        self.set_col_num()
+        self.set_ui_colnum()
         # This loads the article and must come the last
-        self.set_columns()
+        self.reset_article()
     
-    def change_col_no(self, no):
-        gi.objs.get_panel().opt_col.set(no)
-        self.set_columns()
+    def change_colnum(self, no=0):
+        f = '[MClient] mclient.App.change_colnum'
+        if no:
+            gi.objs.get_panel().opt_col.set(no)
+        else:
+            no = gi.objs.get_panel().opt_col.get()
+            no = Input(f, no).get_integer()
+        COL_WIDTH.set_term_num(no)
+        self.reset_article()
 
-    def set_columns(self):
-        self.reset_columns()
+    def reset_article(self):
         if not gi.objs.get_article_proxy().is_welcome():
-            ARTICLES.delete_bookmarks()
             self.load_article()
         gi.objs.get_panel().ent_src.focus()
-
-    def reset_columns(self):
-        ''' Count only term columns since fixed columns can now have zero width
-            (they are not visible to the user and are not considered by them).
-        '''
-        f = '[MClient] mclient.App.reset_columns'
-        if not ARTICLES.is_parallel():
-            CONFIG.new['columns']['num'] = Input(title = f
-                                                ,value = gi.objs.get_panel().opt_col.get()).get_integer()
-        collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
-        mes = _('Set the number of columns to {} ({} in total)')
-        mes = mes.format(COL_WIDTH.term_num, collimit)
-        Message(f, mes).show_info()
     
-    def update_columns(self):
-        ''' Update a column number in GUI; adjust the column number (both logic
-            and GUI) in special cases.
-        '''
-        f = '[MClient] mclient.App.update_columns'
-        if not ARTICLES.is_parallel():
-            CONFIG.new['columns']['num'] = COL_WIDTH.term_num
-        gi.objs.get_panel().opt_col.set(COL_WIDTH.term_num)
-        collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
-        mes = _('Set the number of columns to {} ({} in total)')
-        mes = mes.format(COL_WIDTH.term_num, collimit)
-        Message(f, mes).show_info()
+    def set_ui_colnum(self):
+        gi.objs.get_panel().opt_col.set(CONFIG.new['columns']['num'])
     
     def auto_swap(self):
         f = '[MClient] mclient.App.auto_swap'
@@ -746,18 +690,12 @@ class App:
             # Do not warn when there are no articles yet
             rep.lazy(f)
             return
-        cell = TABLE.get_cell()
-        if not cell:
+        if not TABLE.logic.block:
             rep.empty(f)
             return
-        rowno, colno = cell[0], cell[1]
-        cell = ARTICLES.get_cell(rowno, colno)
-        if not cell:
-            rep.empty(f)
-            return
-        REQUEST.search = cell.text
-        if cell.url:
-            REQUEST.url = cell.url
+        REQUEST.search = TABLE.logic.block.text
+        if TABLE.logic.block.url:
+            REQUEST.url = TABLE.logic.block.url
             mes = _('Open link: {}').format(REQUEST.url)
             Message(f, mes).show_info()
             self.load_article(REQUEST.search, REQUEST.url)
@@ -765,12 +703,25 @@ class App:
             self.go_search()
     
     def copy_cell(self):
-        ''' Do not combine these conditions with 'and' since the interpreter
-            may decide to check the lighter condition first.
-        '''
         if TABLE.copy_cell():
             if CONFIG.new['Iconify']:
                 self.minimize()
+    
+    def copy_block(self):
+        if TABLE.copy_block():
+            if CONFIG.new['Iconify']:
+                self.minimize()
+    
+    def copy_block_url(self):
+        f = '[MClient] mclient.App.copy_block_url'
+        url = TABLE.get_block_url()
+        if not url:
+            rep.lazy(f)
+            return
+        url = SOURCES.fix_url(url)
+        CLIPBOARD.copy(url)
+        if CONFIG.new['Iconify']:
+            self.minimize()
     
     def copy_symbol(self):
         symbol = self.symbols.get()
@@ -786,6 +737,16 @@ class App:
         else:
             gi.objs.get_article_proxy().go_welcome()
     
+    def _get_blocked_subj(self, blocks):
+        subj = []
+        for block in blocks:
+            if not block.Block:
+                continue
+            if block.type in ('subj', 'phsubj') and block.text \
+            and not block.text in subj:
+                subj.append(block.text)
+        return subj
+    
     def load_article(self, search='', url=''):
         f = '[MClient] mclient.App.load_article'
         ''' #NOTE: each time the contents of the current page is changed
@@ -794,6 +755,7 @@ class App:
         SUGGEST.close()
         timer = Timer(f)
         timer.start()
+        COL_WIDTH.reset()
 
         if search or url:
             artid = ARTICLES.find(search, url)
@@ -805,13 +767,12 @@ class App:
             blocks = SOURCES.request(search, url)
             ielems = Elems(blocks)
             blocks = ielems.run()
-            cells = Cells(blocks).run()
+            # Reset subjects before running Omit (getting blocked subjects)
             SUBJECTS.reset(ielems.art_subj)
             ARTICLES.add(search = search
                         ,url = url
-                        ,cells = cells
+                        ,blocks = blocks
                         ,subjf = SUBJECTS.article
-                        ,blocked = SUBJECTS.block
                         ,prioritized = SUBJECTS.prior
                         ,art_subj = ielems.art_subj
                         ,phurl = ielems.phurl)
@@ -822,44 +783,31 @@ class App:
             Message(f, mes).show_info()
             ARTICLES.set_id(artid)
             SUBJECTS.reset(ARTICLES.get_art_subj())
-            cells = ARTICLES.get_cells()
+            blocks = ARTICLES.get_blocks()
             
         self.solve_screen()
         
-        cells = Expand(cells).run()
-        iomit = Omit(cells)
-        cells = iomit.run()
-        if CONFIG.new['OrderCells']:
-            cells = Prioritize(cells).run()
+        blocks = Cells(blocks).run()
+        blocks = Phrases(blocks).run()
+        blocks = View(blocks).run()
+        blocks = Wrap(blocks).run()
         
-        COL_WIDTH.reset()
-        COL_WIDTH.run()
-        
-        self.update_columns()
-        
-        cells = View(cells).run()
-        iwrap = Wrap(cells)
-        iwrap.run()
-        
-        TABLE.reset(iwrap.plain, iwrap.code)
-        
-        ARTICLES.set_blocked_cells(iomit.omit_cells)
-        ARTICLES.set_table(iwrap.cells)
+        self.set_ui_colnum()
+        TABLE.reset(blocks)
         
         #REQUEST.text = lg.com.get_text(cells)
         #colors = lg.com.get_colors(blocks)
         #lg.com.fix_colors(colors)
         
-        #TODO: elaborate
-        skipped = []
+        skipped = self._get_blocked_subj(blocks)
         ''' Empty article is not added either to memory or history, so we just
             do not clear the search field to be able to correct the typo.
         '''
-        if iwrap.plain or skipped:
+        if blocks or skipped:
             gi.objs.get_panel().ent_src.reset()
         elif skipped:
             mes = _('Nothing has been found (skipped subjects: {}).')
-            mes = mes.format(skipped)
+            mes = mes.format(len(skipped))
             Message(f, mes, True).show_info()
         else:
             mes = _('Nothing has been found.')
@@ -869,7 +817,7 @@ class App:
         UpdateUI().run()
         timer.end()
         gi.objs.get_panel().ent_src.focus()
-        ''' Do not put this in 'Table.reset' - that is too early, the article
+        ''' Do not put this in 'Table.reset' - this is too early, the article
             dictionary is not filled yet!
         '''
         TABLE.go_bookmark()
@@ -904,11 +852,6 @@ class App:
         SUGGEST.close()
         REQUEST.search = text
         self.go_search()
-    
-    def clear_search_field(self):
-        #TODO: implement
-        #objs.get_suggest().get_gui().close()
-        gi.objs.get_panel().ent_src.clear()
     
     def paste(self):
         gi.objs.get_panel().ent_src.set_text(CLIPBOARD.paste())
@@ -947,34 +890,48 @@ class App:
         # Mouse buttons cannot be bound
         self.gui.sig_close.connect(self.close)
         self.gui.sig_close.connect(self.quit)
-        self.gui.sig_pgdn.connect(TABLE.go_page_down)
-        self.gui.sig_pgup.connect(TABLE.go_page_up)
+        self.gui.sig_pgup.connect(TABLE.go_page)
+        self.gui.sig_pgdn.connect(lambda: TABLE.go_page(True))
+        
+        POPUP.gui.sig_show.connect(self.show_popup)
+        POPUP.gui.textbox.sig_up.connect(self.go_up)
+        POPUP.gui.textbox.sig_down.connect(self.go_down)
+        POPUP.gui.textbox.sig_left.connect(self.go_left)
+        POPUP.gui.textbox.sig_right.connect(self.go_right)
+        POPUP.gui.textbox.sig_start.connect(TABLE.go_start)
+        POPUP.gui.textbox.sig_end.connect(TABLE.go_end)
+        POPUP.gui.textbox.sig_pgup.connect(TABLE.go_page)
+        POPUP.gui.textbox.sig_pgdn.connect(lambda: TABLE.go_page(True))
+        POPUP.gui.textbox.sig_go.connect(self.go_keyboard)
+        POPUP.gui.textbox.sig_copy.connect(self.solve_copy)
+        POPUP.gui.bind(CONFIG.new['actions']['search_article_forward']['hotkeys']
+                      ,SEARCH.search_next)
+        POPUP.gui.bind(CONFIG.new['actions']['search_article_backward']['hotkeys']
+                      ,SEARCH.search_prev)
         
         self.gui.bind(('Ctrl+Q',), self.close)
         self.gui.bind(('Esc',), self.minimize)
-        self.gui.bind(('Down',), self.solve_go_down)
-        self.gui.bind(('Up',), self.solve_go_up)
+        self.gui.bind(('Down',), self.go_down)
+        self.gui.bind(('Up',), self.go_up)
         self.gui.bind(('Ctrl+Home',), TABLE.go_start)
         self.gui.bind(('Ctrl+End',), TABLE.go_end)
         self.gui.bind(('Home',), TABLE.go_line_start)
         self.gui.bind(('End',), TABLE.go_line_end)
         self.gui.bind(('F1',), ABOUT.toggle)
-        self.gui.bind(('F3',), TABLE.search_next)
-        self.gui.bind(('Shift+F3',), TABLE.search_prev)
-        self.gui.bind(('Ctrl+F',), TABLE.search.show)
+        self.gui.bind(('Ctrl+F',), SEARCH.show)
         self.gui.bind(('Return', 'Enter',), self.go_keyboard)
         self.gui.bind(('Ctrl+Return', 'Ctrl+Enter',), self.solve_copy)
         
-        self.gui.bind(('Alt+0',), lambda:self.change_col_no(10))
-        self.gui.bind(('Alt+1',), lambda:self.change_col_no(1))
-        self.gui.bind(('Alt+2',), lambda:self.change_col_no(2))
-        self.gui.bind(('Alt+3',), lambda:self.change_col_no(3))
-        self.gui.bind(('Alt+4',), lambda:self.change_col_no(4))
-        self.gui.bind(('Alt+5',), lambda:self.change_col_no(5))
-        self.gui.bind(('Alt+6',), lambda:self.change_col_no(6))
-        self.gui.bind(('Alt+7',), lambda:self.change_col_no(7))
-        self.gui.bind(('Alt+8',), lambda:self.change_col_no(8))
-        self.gui.bind(('Alt+9',), lambda:self.change_col_no(9))
+        self.gui.bind(('Alt+0',), lambda:self.change_colnum(10))
+        self.gui.bind(('Alt+1',), lambda:self.change_colnum(1))
+        self.gui.bind(('Alt+2',), lambda:self.change_colnum(2))
+        self.gui.bind(('Alt+3',), lambda:self.change_colnum(3))
+        self.gui.bind(('Alt+4',), lambda:self.change_colnum(4))
+        self.gui.bind(('Alt+5',), lambda:self.change_colnum(5))
+        self.gui.bind(('Alt+6',), lambda:self.change_colnum(6))
+        self.gui.bind(('Alt+7',), lambda:self.change_colnum(7))
+        self.gui.bind(('Alt+8',), lambda:self.change_colnum(8))
+        self.gui.bind(('Alt+9',), lambda:self.change_colnum(9))
         
         self.gui.bind(CONFIG.new['actions']['clear_history']['hotkeys']
                      ,self.clear_history)
@@ -1008,16 +965,16 @@ class App:
                      ,self.symbols.show)
         self.gui.bind(CONFIG.new['actions']['swap_langs']['hotkeys']
                      ,self.swap_langs)
-        self.gui.bind(CONFIG.new['actions']['toggle_block']['hotkeys']
-                     ,BLOCK.toggle_use)
         self.gui.bind(CONFIG.new['actions']['toggle_priority']['hotkeys']
                      ,PRIOR.toggle_use)
         self.gui.bind(CONFIG.new['actions']['show_block']['hotkeys']
                      ,BLOCK.toggle)
+        self.gui.bind(CONFIG.new['actions']['toggle_block']['hotkeys']
+                     ,BLOCK.toggle_use)
         self.gui.bind(CONFIG.new['actions']['show_prior']['hotkeys']
                      ,PRIOR.toggle)
         self.gui.bind(CONFIG.new['actions']['toggle_popup']['hotkeys']
-                     ,TABLE.show_popup)
+                     ,POPUP.toggle)
         self.gui.bind(CONFIG.new['actions']['toggle_alphabet']['hotkeys']
                      ,self.toggle_alphabet)
         self.gui.bind(CONFIG.new['actions']['reload_article']['hotkeys']
@@ -1033,11 +990,11 @@ class App:
         self.gui.bind(CONFIG.new['actions']['copy_article_url']['hotkeys']
                      ,self.copy_article_url)
         self.gui.bind(CONFIG.new['actions']['copy_url']['hotkeys']
-                     ,self.copy_cell_url)
+                     ,self.copy_block_url)
         self.gui.bind(CONFIG.new['actions']['copy_nominative']['hotkeys']
                      ,self.copy_wform)
         self.gui.bind(CONFIG.new['actions']['select_block']['hotkeys']
-                     ,BLOCK_MODE.toggle)
+                     ,TABLE.toggle_mode)
         self.gui.bind(CONFIG.new['actions']['next_lang1']['hotkeys']
                      ,self.set_next_lang1)
         self.gui.bind(CONFIG.new['actions']['next_lang2']['hotkeys']
@@ -1046,6 +1003,12 @@ class App:
                      ,self.set_prev_lang1)
         self.gui.bind(CONFIG.new['actions']['prev_lang2']['hotkeys']
                      ,self.set_prev_lang2)
+        self.gui.bind(CONFIG.new['actions']['re_search_article']['hotkeys']
+                     ,SEARCH.clear)
+        self.gui.bind(CONFIG.new['actions']['search_article_forward']['hotkeys']
+                     ,SEARCH.search_next)
+        self.gui.bind(CONFIG.new['actions']['search_article_backward']['hotkeys']
+                     ,SEARCH.search_prev)
         
         self.history.gui.bind(CONFIG.new['actions']['toggle_history']['hotkeys']
                              ,self.history.close)
@@ -1069,7 +1032,7 @@ class App:
         TABLE.gui.clicked.connect(self.go_url)
         TABLE.gui.sig_mmb.connect(self.minimize)
         TABLE.gui.sig_rmb.connect(self.solve_copy)
-        TABLE.gui.sig_popup.connect(self.show_popup)
+        TABLE.gui.delegate.sig_select.connect(self.select_with_mouse)
         ''' Recalculate pages each time the main window is resized. This allows
             to save resources and avoid getting dummy geometry which will be
             returned before the window is shown.
@@ -1081,7 +1044,7 @@ class App:
         gi.objs.panel.btn_blk.set_action(BLOCK.toggle)
         gi.objs.panel.btn_brw.set_action(self.logic.open_in_browser)
         gi.objs.panel.btn_cap.set_action(self.watch_clipboard)
-        gi.objs.panel.btn_clr.set_action(self.clear_search_field)
+        gi.objs.panel.btn_clr.set_action(SEARCH.clear)
         gi.objs.panel.btn_def.set_action(lambda x:self.define(False))
         gi.objs.panel.btn_hst.set_action(self.history.toggle)
         gi.objs.panel.btn_ins.set_action(self.paste)
@@ -1094,7 +1057,7 @@ class App:
         gi.objs.panel.btn_rp1.set_action(self.insert_repeat_sign)
         gi.objs.panel.btn_rp2.set_action(self.insert_repeat_sign2)
         gi.objs.panel.btn_sav.set_action(self.save.toggle)
-        gi.objs.panel.btn_ser.set_action(TABLE.search.toggle)
+        gi.objs.panel.btn_ser.set_action(SEARCH.toggle)
         gi.objs.panel.btn_set.set_action(SETTINGS.toggle)
         gi.objs.panel.btn_sym.set_action(self.symbols.show)
         gi.objs.panel.btn_swp.set_action(self.swap_langs)
@@ -1106,11 +1069,12 @@ class App:
         gi.objs.panel.ent_src.widget.sig_ctrl_end.connect(TABLE.go_end)
         gi.objs.panel.ent_src.widget.sig_ctrl_space.connect(self.show_suggestions)
         # Binding 'Left' and 'Right' to self.gui does not work for some reason
-        gi.objs.panel.ent_src.widget.sig_left_arrow.connect(self.solve_go_left)
-        gi.objs.panel.ent_src.widget.sig_right_arrow.connect(self.solve_go_right)
+        gi.objs.panel.ent_src.widget.sig_left_arrow.connect(self.go_left)
+        gi.objs.panel.ent_src.widget.sig_right_arrow.connect(self.go_right)
         gi.objs.panel.opt_lg1.widget.activated.connect(self.go_search)
         gi.objs.panel.opt_lg2.widget.activated.connect(self.go_search)
-        gi.objs.panel.opt_col.set_action(self.set_columns)
+        # Strangely, when no lambda is used, colnum is decremented by 1
+        gi.objs.panel.opt_col.set_action(lambda:self.change_colnum(0))
         
         self.symbols.gui.table.clicked.connect(self.paste_symbol)
         self.symbols.gui.table.sig_space.connect(self.paste_symbol)

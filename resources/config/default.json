@@ -165,7 +165,7 @@
         }
     ,"toggle_popup":
         {"hotkeys": ["Alt+X"]
-        ,"hint": "Toggle full cell text"
+        ,"hint": "Toggle popup"
         }
     ,"toggle_priority":
         {"hotkeys": ["Alt+P"]
@@ -181,14 +181,14 @@
         }
     }
 ,"rows": {"height": 42
-         ,"border": {"color": "#CCCCCC", "length": 70}
+         ,"border": {"color": "red", "length": 70}
          }
 ,"columns":
     {"num": 6
     ,"terms": {"width": 210}
     ,"1":
         {"type": "source"
-        ,"font": {"family": "Arial", "size": 12, "weight": "bold", "color": "red", "align": "center"}
+        ,"font": {"family": "Arial", "size": 12, "weight": "bold", "color": "#CB4154", "align": "center"}
         }
     ,"2":
         {"type": "dic"
@@ -236,20 +236,21 @@
 ,"web_search_url": "http://www.google.ru/search?ie=UTF-8&oe=UTF-8&sourceid=navclient=1&q=%s"
 ,"AlphabetizeTerms": false
 ,"Autoswap": false
+,"BlockMode": false
 ,"BlockSubjects": true
 ,"CaptureHotkey": true
+,"ClearSingleSource": true
 ,"Iconify": true
+,"OrderCells": true
 ,"PhraseCount": true
 ,"Ping": true
 ,"PrioritizeSubjects": true
-,"ShortSubjects": false
 ,"ShortSpeech": true
+,"ShortSubjects": false
 ,"ShowUserNames": true
-,"OrderCells": true
-,"ClearSingleSource": true
-,"timeout": "5.0"
 ,"hotkey_delay": 0
+,"timeout": "5.0"
 ,"config": {"min_version": 3}
-,"popup": {"center": true}
-,"selection": {"cell": "#FF0000", "block": "#00FFFF"}
+,"popup": {"center": true, "show": true}
+,"selection": {"cell": "red", "block": "#00FFFF"}
 }

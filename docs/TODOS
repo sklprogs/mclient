@@ -1,4 +1,24 @@
+- cell_text can be used here: search article, save article as txt,
+alphabetize terms (?), get cell duplicates
+
 all:
+- Panel buttons should not be disabled depending on logic
+- Enable panel buttons at welcome screen
+- Improve suggesting column widths
+- F2 should work in popups too
+- Ctrl+Shift+Del in history window should work too
+- Bind Home and End to popup
+- Implement selecting blocks upon mouse hovering and copying them in a popup.
+- (as an option) Delete stress in blocks like здр'авствуйте, прив'ет. Do not
+  delete it in trascription and in cases like Michael's and Petersons'.
+- convert single-character comments to embracing type;
+- set: article loading became too long;
+- add spaces between blocks where appropriate;
+- do not reset bookmarks when loading a different view, try to find the same
+  cell;
+- export .csv instead of .txt
+- Searching in article: if BlockMode, search in block.text; otherwise, search in
+  block.cell_text.
 - Catch RuntimeError:
 Traceback (most recent call last):
   File "/home/pete/bin/mclient/src/mclient.py", line 992, in quit

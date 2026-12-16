@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 # -*- coding: UTF-8 -*-
 
+import w3lib.url
+
 from skl_shared.localize import _
 from skl_shared.message.controller import Message, rep
 from skl_shared.graphics.root.controller import ROOT
@@ -12,59 +14,225 @@ from skl_shared.text_file import Read, Write
 from skl_shared.launch import Launch
 from skl_shared.table import Table
 from skl_shared.logic import Text
-from skl_shared.list import List
+from skl_shared.list import List, get_text_table
 
 from config import CONFIG
 
 # Search pattern must be lowercased
 #SEARCH = 'analyzer'
 #SEARCH = 'hello bye'
+#SEARCH = 'byte'
 #SEARCH = 'account'
 #SEARCH = 'constant-voltage welding source'
 #SEARCH = 'wine structure'
-#SEARCH = 'wine'
 #SEARCH = 'слово'
-SEARCH = 'word'
+#SEARCH = 'word'
 #SEARCH = 'pail'
 #SEARCH = 'absolute'
 #SEARCH = 'bottling'
 #SEARCH = 'book'
+SEARCH = 'hello'
 #SEARCH = 'good'
 #SEARCH = 'orderly'
-URL = 'https://www.multitran.com/m.exe?s=wine&l1=2&l2=1'
+#SEARCH = 'стартап'
+URL = f'https://www.multitran.com/m.exe?s={w3lib.url.safe_url_string(SEARCH)}&l1=2&l2=1'
 #HTM_FILE = '/home/pete/docs/mclient_tests/multitrancom (saved in browser)/account (2025-10-26).htm'
 #HTM_FILE = '/home/pete/docs/mclient_tests/multitrancom (saved in browser)/inundate (2024-04-08).html'
+
+def debug_cells(f, blocks, maxrow=23, maxrows=0):
+    if not f:
+        f = '[MClient] tests.sources.debug_cells'
+    headers = (_('ROW'), _('COL'), _('CELL'), _('BLOCK'), _('TYPE'), _('TEXT')
+              ,'IGNORE' ,'SOURCE', 'DIC', 'SUBJ', 'SUBJF', 'SUBJPR', 'SPEECH'
+              ,'SPEECHF', 'SPEECHPR', 'TERM')
+    rownos = []
+    colnos = []
+    cellnos = []
+    nos = []
+    types = []
+    texts = []
+    sources = []
+    dics = []
+    subj = []
+    subjf = []
+    subjpr = []
+    speech = []
+    speechf = []
+    speechpr = []
+    terms = []
+    ignore = []
+    for block in blocks:
+        rownos.append(block.rowno)
+        colnos.append(block.colno)
+        cellnos.append(block.cellno)
+        nos.append(block.no)
+        types.append(block.type)
+        text = block.text.replace('\n', ' ')
+        texts.append(f'"{text}"')
+        ignore.append(block.Ignore)
+        sources.append(block.source)
+        dics.append(block.dic)
+        subj.append(block.subj)
+        subjf.append(block.subjf)
+        subjpr.append(block.subjpr)
+        speech.append(block.speech)
+        speechf.append(block.speechf)
+        speechpr.append(block.speechpr)
+        term = block.term.replace('\n', ' ')
+        terms.append(f'"{term}"')
+    mes = Table(headers = headers
+               ,iterable = (rownos, colnos, cellnos, nos, types, texts, ignore
+                           ,sources, dics, subj, subjf, subjpr, speech, speechf
+                           ,speechpr, terms)
+               ,maxrow = maxrow, maxrows = maxrows).run()
+    return f'{f}:\n{mes}'
+
+
+def debug_cols(f, blocks, maxrow=23, maxrows=0):
+    if not f:
+        f = '[MClient] tests.sources.debug_cols'
+    headers = (_('ROW #'), _('COL #'), _('CELL #'), _('TEXT'), _('TYPES'), 'URL'
+              ,'COL1', 'COL2', 'COL3', 'COL4', 'COL5', 'COL6')
+    rowno = []
+    colno = []
+    cellno = []
+    text = []
+    types = []
+    url = []
+    col1 = []
+    col2 = []
+    col3 = []
+    col4 = []
+    col5 = []
+    col6 = []
+    for block in blocks:
+        rowno.append(block.rowno)
+        colno.append(block.colno)
+        cellno.append(block.cellno)
+        text.append(block.text)
+        types.append(block.type)
+        url.append(block.url)
+        col1.append(block.col1)
+        col2.append(block.col2)
+        col3.append(block.col3)
+        col4.append(block.col4)
+        col5.append(block.col5)
+        col6.append(block.col6)
+    iterable = [rowno, colno, cellno, text, types, url, col1, col2, col3, col4
+               ,col5, col6]
+    return Table(headers=headers, iterable=iterable, maxrow=maxrow
+                ,maxrows=maxrows).run()
+
+
+
+class WrapTable:
+    
+    def __init__(self):
+        self.set_values()
+    
+    def set_values(self):
+        self.Success = True
+        self.table = []
+        self.rownum = 0
+        self.colnum = 0
+        self.func = ''
+    
+    def reset(self, f='', blocks=[]):
+        self.set_values()
+        self.func = f
+        self.blocks = blocks
+    
+    def set_func(self):
+        if not self.func:
+            self.func = '[MClient] tests.sources.WrapTable.set_func'
+    
+    def set_num(self):
+        f = '[MClient] tests.sources.WrapTable.set_num'
+        if not self.Success:
+            rep.cancel(f)
+            return
+        rownos = [block.rowno for block in self.blocks]
+        colnos = [block.colno for block in self.blocks]
+        if not rownos or not colnos:
+            self.Success = False
+            return
+        self.rownum = max(rownos) + 1
+        self.colnum = max(colnos) + 1
+    
+    def set_table(self):
+        f = '[MClient] tests.sources.WrapTable.set_table'
+        if not self.Success:
+            rep.cancel(f)
+            return
+        self.table = get_text_table(self.rownum, self.colnum + 1)
+        for block in self.blocks:
+            try:
+                self.table[block.rowno][block.colno + 1] += f'({block.rowno},{block.colno})' + block.text.replace('\n', ' ')
+            except IndexError:
+                mes = _('List out of bounds at row #{}, column #{}!')
+                mes = mes.format(block.rowno, block.colno)
+                Message(f, mes).show_warning()
+                return
+        for rowno in range(self.rownum):
+            self.table[rowno][0] = str(rowno)
+    
+    def debug(self):
+        if not self.Success:
+            rep.cancel(self.func)
+            return ''
+        headers = list(range(self.colnum))
+        headers = [str(no) for no in headers]
+        headers.insert(0, '#')
+        mes = Table(headers = headers, iterable = self.table, maxrow = 32
+                   ,maxrows = 200, Transpose=True, ShowGap=False).run()
+        return f'{self.func}:\n{mes}'
+    
+    def run(self):
+        self.set_func()
+        self.set_num()
+        self.set_table()
+        return self.debug()
+
 
 
 class Wrap:
     
+    def _run(self, f, cSource, url=''):
+        from cells import Elems as cElems, Cells as cCells
+        from view import View as cView, Wrap as cWrap, Phrases
+        from subjects import SUBJECTS
+        if url:
+            blocks = cSource().request(SEARCH, url)
+        else:
+            blocks = cSource().request(SEARCH)
+        ielems = cElems(blocks)
+        blocks = ielems.run()
+        # Reset subjects before running Omit (getting blocked subjects)
+        SUBJECTS.reset(ielems.art_subj)
+        blocks = cCells(blocks).run()
+        blocks = Phrases(blocks).run()
+        blocks = cView(blocks).run()
+        iwrap = cWrap(blocks)
+        blocks = iwrap.run()
+        return debug_cells(f, blocks)
+        #return debug_cols(f, blocks)
+        #WRAP_TABLE.reset(f, blocks)
+        #return WRAP_TABLE.run()
+    
+    def run_all(self):
+        f = '[MClient] tests.sources.Wrap.run_all'
+        from manager import Sources as cSource
+        return self._run(f, cSource, URL)
+    
+    def run_mdic(self):
+        f = '[MClient] tests.sources.Wrap.run_mdic'
+        from sources.mdic.run import Source as cSource
+        return self._run(f, cSource)
+    
     def run_multitrancom(self):
         f = '[MClient] tests.sources.Wrap.run_multitrancom'
-        import articles as ARTICLES
-        # Do not change import style - we already have there Get, Tags, etc.
-        import sources.multitrancom.cleanup as cu
-        import sources.multitrancom.tags as tg
-        import sources.multitrancom.elems as el
-        import cells as cl
-        import view as vw
-        
-        text = Read(HTM_FILE).get()
-        timer = Timer(f)
-        timer.start()
-        text = cu.CleanUp(text).run()
-        blocks = tg.Tags(text).run()
-        blocks = el.Elems(blocks).run()
-        cells = cl.Cells(blocks).run()
-        
-        ARTICLES.add(SEARCH, URL, cells)
-        
-        cells = vw.Omit(cells).run()
-        cells = vw.Prioritize(cells).run()
-        cells = vw.View(cells).run()
-        iwrap = vw.Wrap(cells)
-        iwrap.run()
-        timer.end()
-        return iwrap.debug()
+        from sources.multitrancom.run import Source as cSource
+        return self._run(f, cSource, URL)
 
 
 
@@ -86,47 +254,53 @@ class Prioritize:
     
     def run_multitrancom(self):
         f = '[MClient] tests.sources.Prioritize.run_multitrancom'
-        import logic as lg
-        import sources.multitrancom.cleanup as cu
-        import sources.multitrancom.tags as tg
-        import sources.multitrancom.elems as el
-        import cells as cl
-        import view as vw
+        from sources.multitrancom.run import Source as cSource
+        from cells import Elems as cElems, Cells as cCells
         from subjects import SUBJECTS
-        
-        text = Read(HTM_FILE).get()
-        timer = Timer(f)
-        timer.start()
-        text = cu.CleanUp(text).run()
-        blocks = tg.Tags(text).run()
-        ielems = el.Elems(blocks)
+        blocks = cSource().request(SEARCH)
+        ielems = cElems(blocks)
         blocks = ielems.run()
-        cells = cl.Cells(blocks).run()
-
-        pairs = ielems.art_subj
-        if not pairs:
-            rep.empty(f)
-            return
-        SUBJECTS.reset(pairs)
-        
-        ARTICLES.add(search = SEARCH
-                    ,url = URL
-                    ,cells = cells
-                    ,subjf = SUBJECTS.article
-                    ,blocked = SUBJECTS.block
-                    ,prioritized = SUBJECTS.prior)
-
-        cells = vw.Omit(cells).run()
-        iprior = vw.Prioritize(cells)
-        iprior.run()
-        timer.end()
-        return iprior.debug()
+        # Reset subjects before running Omit (getting blocked subjects)
+        SUBJECTS.reset(ielems.art_subj)
+        blocks = cCells(blocks).run()
+        return debug_cells(blocks)
+    
+    def run_mdic(self):
+        f = '[MClient] tests.sources.Prioritize.run_mdic'
+        from sources.mdic.run import Source as cSource
+        from cells import Elems as cElems, Cells as cCells
+        from subjects import SUBJECTS
+        blocks = cSource().request(SEARCH)
+        ielems = cElems(blocks)
+        blocks = ielems.run()
+        # Reset subjects before running Omit (getting blocked subjects)
+        SUBJECTS.reset(ielems.art_subj)
+        blocks = cCells(blocks).run()
+        return debug_cells(blocks)
 
 
 
 class View:
     
+    def _run(self, f, cSource, url=''):
+        from cells import Elems as cElems, Cells as cCells
+        from view import View as cView, Wrap as cWrap, Phrases
+        from subjects import SUBJECTS
+        if url:
+            blocks = cSource().request(SEARCH, url)
+        else:
+            blocks = cSource().request(SEARCH)
+        ielems = cElems(blocks)
+        blocks = ielems.run()
+        # Reset subjects before running Omit (getting blocked subjects)
+        SUBJECTS.reset(ielems.art_subj)
+        blocks = cCells(blocks).run()
+        blocks = Phrases(blocks).run()
+        blocks = cView(blocks).run()
+        return debug_cells(f, blocks)
+    
     def run_all(self):
+        f = '[MClient] tests.sources.View.run_all'
         from manager import SOURCES
         from articles import ARTICLES
         from cells import Elems as cElems, Cells
@@ -137,11 +311,11 @@ class View:
         ARTICLES.add(SEARCH, URL, cells)
         cells = Omit(cells).run()
         cells = vPrioritize(cells).run()
-        iview = vView(cells)
-        iview.run()
-        return iview.debug()
+        blocks = vView(cells).run()
+        return debug_cells(f, blocks)
     
     def run_stardict(self):
+        f = '[MClient] tests.sources.View.run_stardict'
         import logic as lg
         import sources.stardict.cleanup as cu
         import sources.stardict.tags as tg
@@ -157,35 +331,18 @@ class View:
         ARTICLES.add(SEARCH, URL, cells)
         cells = vw.Omit(cells).run()
         cells = vw.Prioritize(cells).run()
-        iview = vw.View(cells)
-        iview.run()
-        return iview.debug()
+        blocks = vw.View(cells).run()
+        return debug_cells(f, blocks)
     
     def run_multitrancom(self):
         f = '[MClient] tests.sources.View.run_multitrancom'
-        import logic as lg
-        import sources.multitrancom.cleanup as cu
-        import sources.multitrancom.tags as tg
-        import sources.multitrancom.elems as el
-        import cells as cl
-        import view as vw
-        
-        text = Read(HTM_FILE).get()
-        timer = Timer(f)
-        timer.start()
-        text = cu.CleanUp(text).run()
-        blocks = tg.Tags(text).run()
-        blocks = el.Elems(blocks).run()
-        cells = cl.Cells(blocks).run()
-        
-        ARTICLES.add(SEARCH, URL, cells)
-        
-        cells = vw.Omit(cells).run()
-        cells = vw.Prioritize(cells).run()
-        iview = vw.View(cells)
-        iview.run()
-        timer.end()
-        return iview.debug()
+        from sources.multitrancom.run import Source as cSource
+        return self._run(f, cSource, URL)
+    
+    def run_mdic(self):
+        f = '[MClient] tests.sources.View.run_mdic'
+        from sources.mdic.run import Source as cSource
+        return self._run(f, cSource)
     
     def run_multitrandem(self):
         f = '[MClient] tests.sources.View.run_multitrandem'
@@ -242,14 +399,15 @@ class View:
 class Elems:
     
     def run_all(self):
+        f = '[MClient] tests.sources.Elems.run_all'
         from manager import SOURCES
         from cells import Elems as cElems
-        blocks = SOURCES.request(SEARCH)
-        ielems = cElems(blocks)
-        ielems.run()
-        return ielems.debug()
+        blocks = SOURCES.request(SEARCH, URL)
+        blocks = cElems(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_multitrandem(self):
+        f = '[MClient] tests.sources.Elems.run_multitrandem'
         import sources.multitrandem.get as gt
         import sources.multitrandem.tags as tg
         import sources.multitrandem.elems as el
@@ -263,14 +421,14 @@ class Elems:
             add = tg.Tags(chunks[i], i).run()
             if add:
                 blocks += add
-        ielems = el.Elems(blocks = blocks
+        blocks = el.Elems(blocks = blocks
                          ,abbr = None
                          ,langs = gt.ALL_DICS.get_langs()
-                         ,search = SEARCH)
-        ielems.run()
-        return ielems.debug()
+                         ,search = SEARCH).run()
+        return debug_cells(f, blocks)
     
     def run_stardict(self):
+        f = '[MClient] tests.sources.Elems.run_stardict'
         from sources.stardict.get import ALL_DICS
         import sources.stardict.cleanup as cu
         import sources.stardict.tags as tg
@@ -283,10 +441,11 @@ class Elems:
             article.code = cu.CleanUp(article.code).run()
             blocks += tg.Tags(article).run()
         blocks = mElems(blocks).run()
-        ielems = cElems(blocks)
-        return ielems.debug()
+        blocks = cElems(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_stardict_cells(self):
+        f = '[MClient] tests.sources.Elems.run_stardict_cells'
         from sources.stardict.cleanup import CleanUp as mCleanUp
         from sources.stardict.tags import Tags as mTags
         from sources.stardict.elems import Elems as mElems
@@ -297,40 +456,41 @@ class Elems:
         blocks = mTags(text).run()
         blocks = mElems(blocks).run()
         blocks = cElems(blocks).run()
-        icells = Cells(blocks)
-        icells.run()
-        return icells.debug()
+        blocks = Cells(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_fora(self):
+        f = '[MClient] tests.sources.Elems.run_fora'
         from cells import Elems as cElems
         from sources.fora.run import Source
         blocks = Source().request(SEARCH)
-        ielems = cElems(blocks)
-        ielems.run()
-        return ielems.debug()
+        blocks = cElems(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_mdic(self):
+        f = '[MClient] tests.sources.Elems.run_mdic'
         import sources.mdic.get as gt
         import sources.mdic.elems as el
         import cells as cl
         result = gt.ALL_DICS.search(SEARCH)
         blocks = el.Elems(result).run()
         ielems = cl.Elems(blocks)
-        ielems.run()
-        return ielems.debug()
+        blocks = ielems.run()
+        return debug_cells(f, blocks)
     
     def run_mdic_cells(self):
+        f = '[MClient] tests.sources.Elems.run_mdic_cells'
         import sources.mdic.get as gt
         import sources.mdic.elems as el
         import cells as cl
         result = gt.ALL_DICS.search(SEARCH)
         blocks = el.Elems(result).run()
         blocks = cl.Elems(blocks).run()
-        icell = cl.Cells(blocks)
-        icell.run()
-        return icell.debug()
+        blocks = cl.Cells(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_dsl(self):
+        f = '[MClient] tests.sources.Elems.run_dsl'
         import sources.dsl.cleanup as cu
         import sources.dsl.get as gt
         import sources.dsl.tags as tg
@@ -340,11 +500,11 @@ class Elems:
         for article in articles:
             article.code = cu.CleanUp(article.code).run()
             blocks += tg.Tags(article).run()
-        ielems = el.Elems(blocks)
-        ielems.run()
-        return ielems.debug()
+        blocks = el.Elems(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_dsl_cells(self):
+        f = '[MClient] tests.sources.Elems.run_dsl_cells'
         from sources.dsl.cleanup import CleanUp
         from sources.dsl.get import Get
         from sources.dsl.tags import Tags
@@ -357,22 +517,20 @@ class Elems:
             blocks += Tags(article).run()
         blocks = Elems(blocks).run()
         blocks = cElems(blocks).run()
-        icells = Cells(blocks)
-        icells.run()
-        return icells.debug()
+        blocks = Cells(blocks).run()
+        return debug_cells(f, blocks)
     
     def run_multitrancom(self):
         f = '[MClient] tests.sources.Elems.run_multitrancom'
-        import sources.multitrancom.get as gt
-        import sources.multitrancom.cleanup as cu
-        import sources.multitrancom.tags as tg
-        import sources.multitrancom.elems as el
-        code = gt.Get(search=SEARCH, url=URL).run()
-        code = cu.CleanUp(code).run()
-        blocks = tg.Tags(code).run()
-        ielems = el.Elems(blocks)
-        ielems.run()
-        return ielems.debug()
+        from sources.multitrancom.get import Get as mtGet
+        from sources.multitrancom.cleanup import CleanUp as mtCleanUp
+        from sources.multitrancom.tags import Tags as mtTags
+        from sources.multitrancom.elems import Elems as mtElems
+        code = mtGet(search=SEARCH, url=URL).run()
+        code = mtCleanUp(code).run()
+        blocks = mtTags(code).run()
+        blocks = mtElems(blocks).run()
+        return debug_cells(f, blocks)
 
 
 
@@ -740,29 +898,31 @@ class Source:
         return ielems.debug()
     
     def run_mdic(self):
-        from cells import Cells
+        f = '[MClient] tests.sources.Source.run_mdic'
+        from cells import Elems as cElems, Cells
         from sources.mdic.run import Source as mSource
         blocks = mSource().request(SEARCH)
+        blocks = cElems(blocks).run()
         icells = Cells(blocks)
-        icells.run()
-        return icells.debug()
+        blocks = icells.run()
+        return debug_cells(f, blocks)
     
     def run_dsl(self):
-        from cells import Cells
-        from sources.dsl.run import Source as mSource
-        blocks = mSource().request(SEARCH)
-        icells = Cells(blocks)
-        icells.run()
-        return icells.debug()
+        from cells import Elems as dElems
+        from sources.dsl.run import Source as dSource
+        blocks = dSource().request(SEARCH)
+        ielems = dElems(blocks)
+        ielems.run()
+        return ielems.debug()
     
     def run_multitrancom(self):
+        f = '[MClient] tests.sources.Source.run_multitrancom'
         from cells import Elems as cElems, Cells
         from sources.multitrancom.run import Source as mSource
         blocks = mSource().request(url=URL, search=SEARCH)
         blocks = cElems(blocks).run()
-        icells = Cells(blocks)
-        icells.run()
-        return icells.debug()
+        blocks = Cells(blocks).run()
+        return debug_cells(f, blocks)
 
 
 
@@ -1188,3 +1348,4 @@ class Suggest:
 
 
 com = Commands()
+WRAP_TABLE = WrapTable()

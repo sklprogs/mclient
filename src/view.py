@@ -2,445 +2,139 @@
 # -*- coding: UTF-8 -*-
 
 import copy
+from collections import defaultdict
 
 from skl_shared.localize import _
 from skl_shared.message.controller import Message, rep
 from skl_shared.list import List
 from skl_shared.table import Table
 
-from instance import Block, Cell
 from config import CONFIG
-from manager import SOURCES
 from format import Block as fmBlock
 from subjects import SUBJECTS
 from articles import ARTICLES
-from columns import COL_WIDTH
-from speech import SPEECH
-
-
-class OrderSources:
-    
-    def __init__(self):
-        self.ordered = []
-        self.prior = []
-    
-    def reset(self, sources):
-        self.sources = sources
-        self.set_prior()
-        self.order()
-    
-    def set_prior(self):
-        f = '[MClient] view.OrderSources.set_prior'
-        if not CONFIG.Success:
-            rep.cancel(f)
-            return
-        self.prior = CONFIG.new['sources']['prioritized'].keys()
-        mes = ', '.join(self.prior)
-        Message(f, mes).show_debug()
-    
-    def order(self):
-        f = '[MClient] view.OrderSources.order'
-        if not CONFIG.Success:
-            rep.cancel(f)
-            return
-        prior = [source for source in list(self.prior) \
-                if source in self.sources]
-        other = [source for source in self.sources if not source in prior]
-        other = sorted(other, key=lambda x: x.casefold())
-        self.ordered = prior + other
-        mes = ', '.join(self.ordered)
-        Message(f, mes).show_debug()
-    
-    def get_priority(self, source):
-        f = '[MClient] view.OrderSources.get_priority'
-        if not CONFIG.Success:
-            rep.cancel(f)
-            return -1
-        try:
-            return self.ordered.index(source)
-        except ValueError:
-            # This can happen if the source is blocked
-            return -1
-
+from columns import COL_WIDTH, FIXED_COLNUM
 
 
 class Phrases:
     
-    def __init__(self, cells):
-        self.last_dic = ''
-        self.last_source = ''
-        self.last_wform = ''
-        self.last_speech = ''
-        self.last_transc = ''
+    def __init__(self, blocks):
+        self.sourcepr = -1
+        self.dic = ''
+        self.subjpr = -1
+        self.wform = ''
+        self.speechpr = -1
+        self.transc = ''
+        self.cellno = -1
         self.phname = _('Phrases')
-        self.cells = cells
-        
-    def remove_phcount(self):
-        f = '[MClient] view.Phrases.remove_phcount'
-        if CONFIG.new['PhraseCount']:
+        self.blocks = blocks
+    
+    def set_sourcepr(self):
+        f = '[MClient] view.Phrases.set_sourcepr'
+        sourcepr = [block.sourcepr for block in self.blocks]
+        if not sourcepr:
             rep.lazy(f)
             return
-        count = old_len = 0
-        cell = None
-        for cell in self.cells:
-            old_len = len(cell.blocks)
-            cell.blocks = [block for block in cell.blocks \
-                          if block.type != 'phcount']
-            count += old_len - len(cell.blocks)
-        if cell:
-            rep.deleted(f, old_len - len(cell.blocks))
+        self.sourcepr = max(sourcepr) + 1
+        mes = f'"{self.sourcepr}"'
+        Message(f, mes).show_debug()
     
-    def set_last_source(self):
-        f = '[MClient] view.Phrases.set_last_source'
-        for cell in self.cells[::-1]:
-            for block in cell.blocks:
-                if block.source:
-                    self.last_source = block.source
-                    mes = f'"{self.last_source}"'
-                    Message(f, mes).show_debug()
-                    return
+    def set_subjpr(self):
+        f = '[MClient] view.Phrases.set_subjpr'
+        subjpr = [block.subjpr for block in self.blocks]
+        if not subjpr:
+            rep.lazy(f)
+            return
+        self.subjpr = max(subjpr) + 1
+        mes = f'"{self.subjpr}"'
+        Message(f, mes).show_debug()
     
-    def set_last_dic(self):
-        f = '[MClient] view.Phrases.set_last_dic'
-        for cell in self.cells[::-1]:
-            for block in cell.blocks:
-                if block.dic:
-                    self.last_dic = block.dic
-                    mes = f'"{self.last_dic}"'
-                    Message(f, mes).show_debug()
-                    return
+    def set_wform(self):
+        f = '[MClient] view.Phrases.set_wform'
+        wforms = [block.wform for block in self.blocks]
+        if not wforms:
+            rep.lazy(f)
+            return
+        self.wform = sorted(wforms)[-1]
+        mes = f'"{self.wform}"'
+        Message(f, mes).show_debug()
     
-    def set_last_wform(self):
-        f = '[MClient] view.Phrases.set_last_wform'
-        for cell in self.cells[::-1]:
-            if cell.wform:
-                self.last_wform = cell.wform
-                mes = f'"{self.last_wform}"'
-                Message(f, mes).show_debug()
-                return
+    def set_speechpr(self):
+        f = '[MClient] view.Phrases.set_speechpr'
+        speechpr = [block.speechpr for block in self.blocks]
+        if not speechpr:
+            rep.lazy(f)
+            return
+        self.speechpr = max(speechpr) + 1
+        mes = f'"{self.speechpr}"'
+        Message(f, mes).show_debug()
     
-    def set_last_speech(self):
-        f = '[MClient] view.Phrases.set_last_speech'
-        for cell in self.cells[::-1]:
-            if cell.speech:
-                self.last_speech = cell.speech
-                mes = f'"{self.last_speech}"'
-                Message(f, mes).show_debug()
-                return
+    def set_transc(self):
+        f = '[MClient] view.Phrases.set_transc'
+        transc = [block.transc for block in self.blocks]
+        if not transc:
+            rep.lazy(f)
+            return
+        self.transc = sorted(transc)[-1]
+        mes = f'"{self.transc}"'
+        Message(f, mes).show_debug()
     
-    def set_last_transc(self):
-        f = '[MClient] view.Phrases.set_last_transc'
-        for cell in self.cells[::-1]:
-            if cell.transc:
-                self.last_transc = cell.transc
-                mes = f'"{self.last_transc}"'
-                Message(f, mes).show_debug()
-                return
-    
-    def move(self):
-        ''' - phsubj is set to an incorrect row without this.
-            - Phrases may have synonyms attached to them and formatted as
-              comments, so moving by cellno is more precise.
-        '''
-        f = '[MClient] view.Phrases.move'
-        cellnos = [cell.no for cell in self.cells \
-                  if [block for block in cell.blocks if block.type == 'phrase']]
+    def set_cellno(self):
+        f = '[MClient] view.Phrases.set_cellno'
+        cellnos = [block.cellno for block in self.blocks]
         if not cellnos:
             rep.lazy(f)
             return
-        move = [cell for cell in self.cells if cell.no in cellnos]
-        sourcepr = self.get_sourcepr()
-        subjpr = self.get_subjpr()
-        speechpr = self.get_speechpr()
-        for cell in move:
-            cell.source = self.last_source
-            cell.sourcepr = sourcepr
-            cell.dic = self.last_dic
-            cell.subj = self.phname
-            cell.subjpr = subjpr + 1
-            cell.wform = self.last_wform
-            cell.transc = self.last_transc
-            cell.speech = self.last_speech
-            cell.speechpr = speechpr
-            for block in cell.blocks:
-                block.source = self.last_source
-                block.dic = self.last_dic
-                block.subj = block.subjf = self.phname
-            if cell.fixed_block:
-                cell.fixed_block.source = self.last_source
-                cell.fixed_block.dic = self.last_dic
-                cell.fixed_block.subj = cell.fixed_block.subjf = self.phname
-        other = [cell for cell in self.cells if not cell.no in cellnos]
-        # Initialize 'i' because it is further used, but 'other' may be empty
-        i = 0
-        for i in range(len(other)):
-            other[i].no = i
-        for j in range(len(move)):
-            move[j].no = j + i + 1
-        self.cells = other + move
-    
-    def renumber(self):
-        cellnos = []
-        old = cellno = -1
-        for cell in self.cells:
-            if cell.no != old:
-                cellno += 1
-                old = cell.no
-            cellnos.append(cellno)
-        for i in range(len(self.cells)):
-            self.cells[i].no = cellnos[i]
-    
-    def get_sourcepr(self):
-        sourcepr = [cell.sourcepr for cell in self.cells]
-        if not sourcepr:
-            return -1
-        return max(sourcepr)
-    
-    def get_speechpr(self):
-        speechpr = [cell.speechpr for cell in self.cells]
-        if not speechpr:
-            return -1
-        return max(speechpr)
-    
-    def get_subjpr(self):
-        subjpr = [cell.subjpr for cell in self.cells]
-        if not subjpr:
-            return -1
-        return max(subjpr)
-    
-    def run(self):
-        ''' At this point, blocks may have identical cellno (especially, this
-            concerns fixed blocks). Must be fixed before moving to the end.
-        '''
-        self.renumber()
-        self.set_last_source()
-        self.set_last_dic()
-        self.set_last_wform()
-        self.set_last_speech()
-        self.set_last_transc()
-        self.remove_phcount()
-        self.move()
-        # Do this again for easier debugging
-        self.renumber()
-        return self.cells
-
-
-
-class Expand:
-    
-    def __init__(self, cells):
-        ''' - Runs just after 'elems'. Fixed types are not restored yet at this
-              point.
-            - Run this class before blocking and prioritization since short and
-              full values can be sorted differently (especially this concerns
-              subjects, in which first letters of shortened and full texts may
-              differ).
-            - Creating a full clone of cells is necessary since blocks and cells
-              change their attributes. 'list' or 'copy.copy' is not enough.
-              Works with None.
-        '''
-        self.cells = copy.deepcopy(cells)
-    
-    def expand_speeches(self):
-        f = '[MClient] view.Expand.expand_speeches'
-        ''' Even if we expect parts of speech in a short form, we need to
-            process them because they should be localized for local sources.
-        '''
-        if CONFIG.new['ShortSpeech']:
-            for cell in self.cells:
-                cell.speech = SPEECH.shorten(cell.speech)
-        else:
-            for cell in self.cells:
-                cell.speech = SPEECH.expand(cell.speech)
-    
-    def expand_subjects(self):
-        # This takes ~0.0086s for 'set' on AMD E-300
-        f = '[MClient] view.Expand.expand_subjects'
-        if CONFIG.new['ShortSubjects']:
-            rep.lazy(f)
-            return
-        for cell in self.cells:
-            cell.subj = SUBJECTS.expand(cell.subj)
-    
-    def run(self):
-        self.expand_speeches()
-        self.expand_subjects()
-        return self.cells
-
-
-
-class Omit:
-    
-    def __init__(self, cells):
-        self.cells = cells
-        self.subj = []
-        self.omit_cells = []
-    
-    def set_subjects(self):
-        f = '[MClient] view.Omit.set_subjects'
-        if not CONFIG.new['BlockSubjects']:
-            rep.lazy(f)
-            return
-        subjects = [cell.subj for cell in self.cells]
-        subjects = sorted(set(subjects))
-        for subject in subjects:
-            if SUBJECTS.is_blocked(subject):
-                self.subj.append(subject)
-        mes = '; '.join(self.subj)
+        self.cellno = max(cellnos) + 1
+        mes = f'"{self.cellno}"'
         Message(f, mes).show_debug()
     
-    def omit_subjects(self):
-        f = '[MClient] view.Omit.omit_subjects'
-        if not CONFIG.new['BlockSubjects']:
+    def reassign(self):
+        ''' Phrases may have number of counts in Multitran ('phcount') and
+            synonyms attached to phrases; both are formatted as comments and
+            share the same cellno as the parent phrase block, so we need to use
+            cellnos.
+        '''
+        f = '[MClient] view.Phrases.reassign'
+        cellnos = [block.cellno for block in self.blocks \
+                  if block.type == 'phrase']
+        if not cellnos:
             rep.lazy(f)
             return
-        cells = []
-        for cell in self.cells:
-            if cell.subj in self.subj:
-                # Fixed types are not recreated yet
-                self.omit_cells.append(cell.text)
-            else:
-                cells.append(cell)
-        rep.matches(f, len(self.cells) - len(cells))
-        self.cells = cells
-        mes = _('Omitted cells: {}').format('; '.join(self.omit_cells))
-        Message(f, mes).show_debug()
-    
-    def omit_users(self):
-        f = '[MClient] view.Omit.omit_users'
-        if CONFIG.new['ShowUserNames']:
-            rep.lazy(f)
-            return
-        count = 0
-        for cell in self.cells:
-            old_len = len(cell.blocks)
-            cell.blocks = [block for block in cell.blocks \
-                          if block.type != 'user']
-            delta = old_len - len(cell.blocks)
-            if delta:
-                fragms = [block.text for block in cell.blocks]
-                cell.text = List(fragms).space_items().strip()
-            count += delta
-        rep.matches(f, count)
-    
+        start = min(cellnos)
+        phrases = [block for block in self.blocks if block.cellno in cellnos]
+        for block in phrases:
+            block.sourcepr = self.sourcepr
+            block.dic = self.dic
+            block.subjpr = self.subjpr
+            block.wform = self.wform
+            block.speechpr = self.speechpr
+            block.transc = self.transc
+            block.cellno = self.cellno + block.cellno - start
+            
     def run(self):
-        self.set_subjects()
-        self.omit_subjects()
-        self.omit_users()
-        return self.cells
-
-
-
-class Prioritize:
-    
-    def __init__(self, cells):
-        self.speech = SPEECH.get_settings()
-        self.cells = cells
-    
-    def debug(self, maxrow=50):
-        f = '[MClient] view.Prioritize.debug'
-        subj = []
-        subjpr = []
-        text = []
-        types = []
-        sources = []
-        sourcepr = []
-        nos = []
-        speech = []
-        speechpr = []
-        for cell in self.cells:
-            nos.append(cell.no)
-            text.append(cell.text)
-            types.append(', '.join(set([block.type for block in cell.blocks])))
-            sources.append(cell.source)
-            sourcepr.append(cell.sourcepr)
-            subj.append(cell.subj)
-            subjpr.append(cell.subjpr)
-            speech.append(cell.speech)
-            speechpr.append(cell.speechpr)
-        headers = (_('#'), _('TEXT'), _('TYPE'), 'SOURCE', 'SOURCEPR', 'SUBJ'
-                  ,'SUBJPR', 'SPEECH', 'SPEECHPR')
-        iterable = [nos, text, types, sources, sourcepr, subj, subjpr, speech
-                   ,speechpr]
-        mes = Table(headers = headers
-                   ,iterable = iterable
-                   ,maxrow = maxrow).run()
-        return f + ':\n' + mes
-    
-    def set_speech(self):
-        all_speech = sorted(set([cell.speech for cell in self.cells]))
-        speech_unp = [speech for speech in all_speech \
-                     if not speech in self.speech]
-        all_speech = self.speech + speech_unp
-        for i in range(len(all_speech)):
-            for cell in self.cells:
-                if cell.speech == all_speech[i]:
-                    cell.speechpr = i
-    
-    def set_subjects(self):
-        ''' All cells must have 'subjpr' set since they will not be further
-            sorted by 'subj', so do not cancel this procedure even if there are
-            no prioritized subjects, otherwise there may be sorting bugs, e.g.
-            multitran.com, EN-RU, 'full of it'.
-        '''
-        for cell in self.cells:
-            priority = SUBJECTS.get_priority(cell.subj)
-            if priority is not None:
-                cell.subjpr = priority
-        pr_cells = [cell for cell in self.cells if cell.subjpr > -1]
-        unp_cells = [cell for cell in self.cells if cell.subjpr == -1]
-        
-        pr_cells.sort(key=lambda x: (x.subjpr, x.no))
-        unp_cells.sort(key=lambda x: (x.subj.lower(), x.no))
-        
-        ''' Keep old 'subjpr' if 'subj' is the same since we may need to
-            alphabetize terms later.
-        '''
-        subj = ''
-        subjpr = -1
-        for cell in pr_cells:
-            if cell.subj == subj:
-                cell.subjpr = subjpr
-            else:
-                subj = cell.subj
-                subjpr += 1
-                cell.subjpr = subjpr
-        for cell in unp_cells:
-            if cell.subj == subj:
-                cell.subjpr = subjpr
-            else:
-                subj = cell.subj
-                subjpr += 1
-                cell.subjpr = subjpr
-        # [] + ['example'] == ['example']
-        self.cells = pr_cells + unp_cells
-    
-    def set_sources(self):
-        sources = set([cell.source for cell in self.cells if cell.source])
-        ORDER_SOURCES.reset(sources)
-        for cell in self.cells:
-            cell.sourcepr = ORDER_SOURCES.get_priority(cell.source)
-    
-    def run(self):
-        self.set_subjects()
-        self.set_speech()
-        self.set_sources()
-        return Phrases(self.cells).run()
+        self.set_sourcepr()
+        self.set_subjpr()
+        self.set_wform()
+        self.set_speechpr()
+        self.set_transc()
+        self.set_cellno()
+        self.reassign()
+        return self.blocks
 
 
 
 class View:
-    # Create user-specific cells
-    def __init__(self, cells):
+    # Order blocks as specified by the user
+    def __init__(self, blocks):
         self.Success = True
-        self.view = []
-        self.cells = cells
+        self.blocks = blocks
         # Must be recreated for each article loading/reloading
         self.fixed_cols = COL_WIDTH.get_fixed_types()
     
     def check(self):
         f = '[MClient] view.View.check'
-        if not self.cells:
+        if not self.blocks:
             self.Success = False
             rep.empty(f)
     
@@ -452,190 +146,12 @@ class View:
         if not CONFIG.new['OrderCells']:
             rep.empty(f)
             return
-        if CONFIG.new['AlphabetizeTerms'] and not ARTICLES.is_parallel() \
-        and not ARTICLES.is_separate():
-            self.cells.sort(key=lambda x: (x.col1, x.col2, x.col3, x.col4, x.col5, x.col6, x.text, x.no))
+        #if CONFIG.new['AlphabetizeTerms'] and not ARTICLES.is_parallel() \
+        #and not ARTICLES.is_separate():
+        if CONFIG.new['AlphabetizeTerms']:
+            self.blocks.sort(key=lambda b: (b.col1, b.col2, b.col3, b.col4, b.col5, b.col6, b.term, b.cellno, b.no))
         else:
-            self.cells.sort(key=lambda x: (x.col1, x.col2, x.col3, x.col4, x.col5, x.col6, x.no))
-    
-    def _create_fixed(self, i, type_, rowno):
-        f = '[MClient] view.View._create_fixed'
-        cell = Cell()
-        block = Block()
-        block.type = type_
-        cell.fixed_block = block
-        cell.blocks = [block]
-        cell.rowno = rowno
-        if is_phrase_type(self.cells[i]):
-            cell.subjpr = self.cells[i].subjpr
-            cell.speechpr = self.cells[i].speechpr
-            if type_ == 'subj':
-                cell.text = block.text = self.cells[i].subj
-            return cell
-        cell.source = self.cells[i].source
-        cell.dic = self.cells[i].dic
-        cell.subj = self.cells[i].subj
-        cell.subjpr = self.cells[i].subjpr
-        cell.wform = self.cells[i].wform
-        cell.transc = self.cells[i].transc
-        cell.speech = self.cells[i].speech
-        cell.speechpr = self.cells[i].speechpr
-        if type_ == 'source':
-            cell.text = block.text = self.cells[i].source
-        elif type_ == 'dic':
-            cell.text = block.text = self.cells[i].dic
-        elif type_ == 'subj':
-            cell.text = block.text = self.cells[i].subj
-        elif type_ == 'wform':
-            cell.text = block.text = self.cells[i].wform
-        elif type_ == 'transc':
-            cell.text = block.text = self.cells[i].transc
-        elif type_ == 'speech':
-            cell.text = block.text = self.cells[i].speech
-        elif not type_:
-            # Empty types are actually allowed since we can have empty columns
-            pass
-        else:
-            mes = _('An unknown mode "{}"!\n\nThe following modes are supported: "{}".')
-            mes = mes.format(type_, 'source, dic, subj, wform, transc, speech, or empty')
-            Message(f, mes, True).show_error()
-        return cell
-    
-    def restore_fixed(self):
-        f = '[MClient] view.View.restore_fixed'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        count = 0
-        i = 1
-        while i < len(self.cells):
-            if self.cells[i-1].rowno != self.cells[i].rowno:
-                rowno = self.cells[i].rowno
-                for type_ in self.fixed_cols:
-                    count += 1
-                    cell = self._create_fixed(i, type_, rowno)
-                    self.cells.insert(i, cell)
-                    i += 1
-            i += 1
-        rep.matches(f, count)
-    
-    def restore_first(self):
-        # Add fixed cells for the very first row
-        f = '[MClient] view.View.restore_first'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        count = 0
-        rowno = self.cells[0].rowno
-        for type_ in self.fixed_cols[::-1]:
-            count += 1
-            cell = self._create_fixed(0, type_, rowno)
-            self.cells.insert(0, cell)
-        rep.matches(f, count)
-    
-    def debug(self, maxrow=35):
-        f = '[MClient] view.View.debug'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        headers = (_('ROW #'), _('CELL #'), _('TEXT'), _('TYPES'), 'URL', 'COL1'
-                  ,'COL2', 'COL3', 'COL4', 'COL5', 'COL6')
-        rowno = []
-        no = []
-        text = []
-        types = []
-        url = []
-        col1 = []
-        col2 = []
-        col3 = []
-        col4 = []
-        col5 = []
-        col6 = []
-        for cell in self.cells:
-            rowno.append(cell.rowno)
-            no.append(cell.no)
-            text.append(cell.text)
-            url.append(cell.url)
-            col1.append(cell.col1)
-            col2.append(cell.col2)
-            col3.append(cell.col3)
-            col4.append(cell.col4)
-            col5.append(cell.col5)
-            col6.append(cell.col6)
-            cell_types = []
-            for block in cell.blocks:
-                cell_types.append(block.type)
-            types.append(', '.join(cell_types))
-        iterable = [rowno, no, text, types, url, col1, col2, col3, col4, col5
-                   ,col6]
-        return Table(headers=headers, iterable=iterable, maxrow=maxrow).run()
-    
-    def _renumber_cell_nos(self):
-        for i in range(len(self.cells)):
-            self.cells[i].no = i
-    
-    def _renumber_row_nos(self):
-        # Actually, we do this for prettier debug output
-        rownos = [0]
-        rowno = 0
-        i = 1
-        while i < len(self.cells):
-            if self.cells[i-1].rowno != self.cells[i].rowno:
-                rowno += 1
-            rownos.append(rowno)
-            i += 1
-        i = 0
-        while i < len(self.cells):
-            self.cells[i].rowno = rownos[i]
-            i += 1
-    
-    def renumber(self):
-        f = '[MClient] view.View.renumber'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        self._renumber_cell_nos()
-        self._renumber_row_nos()
-    
-    def clear_duplicates(self):
-        f = '[MClient] view.View.clear_duplicates'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        source = dic = subj = wform = transc = speech = ''
-        for cell in self.cells:
-            if not cell.fixed_block:
-               continue
-            if cell.fixed_block.type == 'source':
-                if cell.text == source:
-                    cell.text = cell.fixed_block.text = ''
-                else:
-                    source = cell.source
-            elif cell.fixed_block.type == 'dic':
-                if cell.text == dic:
-                    cell.text = cell.fixed_block.text = ''
-                else:
-                    dic = cell.dic
-            elif cell.fixed_block.type == 'subj':
-                if cell.text == subj or (not subj and not cell.subj):
-                    cell.text = cell.fixed_block.text = ''
-                else:
-                    subj = cell.subj
-            elif cell.fixed_block.type == 'wform':
-                if cell.text == wform:
-                    cell.text = cell.fixed_block.text = ''
-                else:
-                    wform = cell.wform
-            elif cell.fixed_block.type == 'transc':
-                if cell.text == transc:
-                    cell.text = cell.fixed_block.text = ''
-                else:
-                    transc = cell.transc
-            elif cell.fixed_block.type == 'speech':
-                if cell.text == speech:
-                    cell.text = cell.fixed_block.text = ''
-                else:
-                    speech = cell.speech
+            self.blocks.sort(key=lambda b: (b.col1, b.col2, b.col3, b.col4, b.col5, b.col6, b.cellno, b.no))
     
     def fill_cols(self):
         f = '[MClient] view.View.fill_cols'
@@ -648,330 +164,295 @@ class View:
         ''' Word forms must be case-sensitive; otherwise, they can be ordered
             like AST - ast - AST, etc.
         '''
-        for cell in self.cells:
+        for block in self.blocks:
             for i in range(len(self.fixed_cols)):
                 match i:
                     case 0:
                         match self.fixed_cols[i]:
                             case 'source':
-                                cell.col1 = cell.sourcepr
+                                block.col1 = block.sourcepr
                             case 'dic':
-                                cell.col1 = cell.dic.lower()
+                                block.col1 = block.dic.lower()
                             case 'subj':
-                                cell.col1 = cell.subjpr
+                                block.col1 = block.subjpr
                             case 'wform':
-                                cell.col1 = cell.wform
+                                block.col1 = block.wform
                             case 'speech':
-                                cell.col1 = cell.speechpr
+                                block.col1 = block.speechpr
                             case 'transc':
-                                cell.col1 = cell.transc
+                                block.col1 = block.transc
                     case 1:
                         match self.fixed_cols[i]:
                             case 'source':
-                                cell.col2 = cell.sourcepr
+                                block.col2 = block.sourcepr
                             case 'dic':
-                                cell.col2 = cell.dic.lower()
+                                block.col2 = block.dic.lower()
                             case 'subj':
-                                cell.col2 = cell.subjpr
+                                block.col2 = block.subjpr
                             case 'wform':
-                                cell.col2 = cell.wform
+                                block.col2 = block.wform
                             case 'speech':
-                                cell.col2 = cell.speechpr
+                                block.col2 = block.speechpr
                             case 'transc':
-                                cell.col2 = cell.transc
+                                block.col2 = block.transc
                     case 2:
                         match self.fixed_cols[i]:
                             case 'source':
-                                cell.col3 = cell.sourcepr
+                                block.col3 = block.sourcepr
                             case 'dic':
-                                cell.col3 = cell.dic.lower()
+                                block.col3 = block.dic.lower()
                             case 'subj':
-                                cell.col3 = cell.subjpr
+                                block.col3 = block.subjpr
                             case 'wform':
-                                cell.col3 = cell.wform
+                                block.col3 = block.wform
                             case 'speech':
-                                cell.col3 = cell.speechpr
+                                block.col3 = block.speechpr
                             case 'transc':
-                                cell.col3 = cell.transc
+                                block.col3 = block.transc
                     case 3:
                         match self.fixed_cols[i]:
                             case 'source':
-                                cell.col4 = cell.sourcepr
+                                block.col4 = block.sourcepr
                             case 'dic':
-                                cell.col4 = cell.dic.lower()
+                                block.col4 = block.dic.lower()
                             case 'subj':
-                                cell.col4 = cell.subjpr
+                                block.col4 = block.subjpr
                             case 'wform':
-                                cell.col4 = cell.wform
+                                block.col4 = block.wform
                             case 'speech':
-                                cell.col4 = cell.speechpr
+                                block.col4 = block.speechpr
                             case 'transc':
-                                cell.col4 = cell.transc
+                                block.col4 = block.transc
                     case 4:
                         match self.fixed_cols[i]:
                             case 'source':
-                                cell.col5 = cell.sourcepr
+                                block.col5 = block.sourcepr
                             case 'dic':
-                                cell.col5 = cell.dic.lower()
+                                block.col5 = block.dic.lower()
                             case 'subj':
-                                cell.col5 = cell.subjpr
+                                block.col5 = block.subjpr
                             case 'wform':
-                                cell.col5 = cell.wform
+                                block.col5 = block.wform
                             case 'speech':
-                                cell.col5 = cell.speechpr
+                                block.col5 = block.speechpr
                             case 'transc':
-                                cell.col5 = cell.transc
+                                block.col5 = block.transc
                     case 5:
                         match self.fixed_cols[i]:
                             case 'source':
-                                cell.col6 = cell.sourcepr
+                                block.col6 = block.sourcepr
                             case 'dic':
-                                cell.col6 = cell.dic.lower()
+                                block.col6 = block.dic.lower()
                             case 'subj':
-                                cell.col6 = cell.subjpr
+                                block.col6 = block.subjpr
                             case 'wform':
-                                cell.col6 = cell.wform
+                                block.col6 = block.wform
                             case 'speech':
-                                cell.col6 = cell.speechpr
+                                block.col6 = block.speechpr
                             case 'transc':
-                                cell.col6 = cell.transc
-    
-    def _get_last_subj(self):
-        for cell in self.cells[::-1]:
-            for block in cell.blocks:
-                if block.type == 'subj' and block.text == _('Phrases'):
-                    return cell
-    
-    def restore_url(self):
-        f = '[MClient] view.View.restore_url'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        last_subj = self._get_last_subj()
-        if not last_subj:
-            rep.lazy(f)
-            return
-        last_subj.url = last_subj.fixed_block.url = ARTICLES.get_phurl()
-    
-    def clear_single_source(self):
-        f = '[MClient] view.View.clear_single_source'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        if not CONFIG.new['ClearSingleSource']:
-            rep.lazy(f)
-            return
-        sources = set([cell.source for cell in self.cells if cell.source])
-        if len(sources) == 1:
-            for cell in self.cells:
-                cell.source = ''
+                                block.col6 = block.transc
     
     def run(self):
         self.check()
         self.fill_cols()
         self.sort()
-        self.clear_single_source()
-        self.restore_fixed()
-        self.restore_first()
-        self.clear_duplicates()
-        self.restore_url()
-        self.renumber()
-        return self.cells
+        return self.blocks
 
 
 
 class Wrap:
     
-    def __init__(self, cells):
-        ''' Since we create even empty columns, the number of fixed cells in
-            a row should always be 6 (unless new fixed types are added).
-        '''
-        self.Success = True
-        self.plain = []
-        self.code = []
-        self.cells = cells
-        self.fixed_len = COL_WIDTH.fixed_num
-        self.collimit = COL_WIDTH.fixed_num + COL_WIDTH.term_num
+    def __init__(self, blocks):
+        self.rowno = -1
+        self.colno = 0
+        self.first_fixed = ''
+        self.phcell_nos = []
+        self.HasPhsubj = False
+        self.blocks = blocks
     
-    def check(self):
-        f = '[MClient] view.Wrap.check'
-        if not self.cells:
-            self.Success = False
+    def set_phcell_nos(self):
+        for block in self.blocks:
+            if block.type == 'phrase':
+                self.phcell_nos.append(block.cellno)
+    
+    def set_first_fixed(self):
+        types = COL_WIDTH.get_fixed_types()
+        for type_ in types:
+            if type_:
+                self.first_fixed = type_
+                return
+    
+    def _set_text_by_type(self, block, column):
+        f = '[MClient] view.Wrap._set_text_by_type'
+        match column.type:
+            case 'source':
+                block.text = block.source
+            case 'dic':
+                block.text = block.dic
+            case 'subj':
+                if CONFIG.new['ShortSubjects']:
+                    block.text = block.subj
+                else:
+                    block.text = block.subjf
+            case 'wform':
+                block.text = block.wform
+            case 'speech':
+                if CONFIG.new['ShortSpeech']:
+                    block.text = block.speech
+                else:
+                    block.text = block.speechf
+            case 'transc':
+                block.text = block.transc
+            # Column types are read from config, so '' means column is not set
+            case '':
+                block.text = ''
+            case other if True:
+                mes = _('An unknown mode "{}"!\n\nThe following modes are supported: "{}".')
+                mes = mes.format(other, 'source, dic, subj, wform, speech or transc')
+                Message(f, mes, True).show_error()
+        return block
+    
+    def _create_block(self, block, column, Empty=False):
+        f = '[MClient] view.Wrap._create_block'
+        if not block or not column:
             rep.empty(f)
-            return
-        if self.collimit <= self.fixed_len:
-            self.Success = False
-            rep.condition(f, f'{self.collimit} > {self.fixed_len}')
+            return block
+        block = copy.deepcopy(block)
+        block.Delete = True
+        if Empty:
+            block.text = ''
+            block.type = column.type
+        elif block.cellno in self.phcell_nos:
+            if column.type == self.first_fixed and not self.HasPhsubj:
+                self.HasPhsubj = True
+                block.text = _('Phrases')
+                block.type = 'phsubj'
+                block.url = ARTICLES.get_phurl()
+            else:
+                block.text = ''
+                block.type = column.type
+        else:
+            block = self._set_text_by_type(block, column)
+            block.type = column.type
+        block.no = block.no - 1 + float(f'.{column.no + 1}')
+        block.cellno = block.cellno - 1 + float(f'.{column.no + 1}')
+        block.rowno = self.rowno
+        block.colno = self.colno
+        self.colno += 1
+        return block
     
-    def get_empty_cells(self, delta):
+    def _create_row(self, block, Empty=False):
         row = []
-        for type_ in range(delta):
-            cell = Cell()
-            cell.blocks = [Block()]
-            row.append(cell)
+        self.rowno += 1
+        self.colno = 0
+        for column in COL_WIDTH.columns[:FIXED_COLNUM]:
+            row.append(self._create_block(block, column, Empty))
         return row
     
     def wrap(self):
         f = '[MClient] view.Wrap.wrap'
-        if not self.Success:
-            rep.cancel(f)
+        if CONFIG.new['columns']['num'] < 0:
+            rep.wrong_input(f, CONFIG.new['columns']['num'])
             return
-        cells = []
-        row = []
-        rowno = 0
-        for cell in self.cells:
-            if len(row) == self.collimit:
-                cells.append(row)
-                if cell.rowno == rowno:
-                    row = self.get_empty_cells(self.fixed_len)
+        new_blocks = []
+        source = dic = subj = wform = speech = transc = ''
+        cellno = 0
+        for block in self.blocks:
+            if block.Ignore or block.Block:
+                continue
+            if (source, dic, subj, wform, speech, transc) != (block.source
+               ,block.dic, block.subj, block.wform, block.speech, block.transc):
+                # Required in both if and elif; otherwise, expect bugs
+                cellno = block.cellno
+                new_blocks += self._create_row(block)
+                source = block.source
+                dic = block.dic
+                subj = block.subj
+                wform = block.wform
+                speech = block.speech
+                transc = block.transc
+            elif block.cellno != cellno:
+                cellno = block.cellno
+                if self.colno + 1 >= COL_WIDTH.get_collimit():
+                    new_blocks += self._create_row(block, True)
                 else:
-                    row = []
-            elif cell.rowno != rowno:
-                row += self.get_empty_cells(self.collimit - len(row))
-                cells.append(row)
-                row = []
-            row.append(cell)
-            rowno = cell.rowno
-        row += self.get_empty_cells(self.collimit - len(row))
-        cells.append(row)
-        self.cells = cells
+                    self.colno += 1
+            new_blocks.append(block)
+            new_blocks[-1].rowno = self.rowno
+            new_blocks[-1].colno = self.colno
+        self.blocks = new_blocks
     
-    def _get_prev_cell(self, i, j):
-        if i >= len(self.cells):
+    def clear_single_source(self):
+        f = '[MClient] view.Wrap.clear_single_source'
+        if not CONFIG.new['ClearSingleSource']:
+            rep.lazy(f)
             return
-        while j >= 0:
-            try:
-                return self.cells[i][j]
-            except IndexError:
-                pass
-            j -= 1
-    
-    def _debug_cells(self, maxrow=60, maxrows=700):
-        f = '[MClient] view.Wrap._debug_cells'
-        mes = [f'{f}:']
-        headers = (_('CELL #'), _('ROW #'), _('COLUMN #'), _('TEXT'), _('CODE')
-                  ,'URL')
-        no = []
-        rowno = []
-        colno = []
-        text = []
-        code = []
-        url = []
-        for row in self.cells:
-            for cell in row:
-                no.append(cell.no)
-                rowno.append(cell.rowno)
-                colno.append(cell.colno)
-                text.append(cell.text)
-                code.append(cell.code)
-                url.append(cell.url)
-        iterable = [no, rowno, colno, text, code, url]
-        mes += Table(headers=headers, iterable=iterable, maxrow=maxrow
-                    ,maxrows=maxrows).run()
-        return '\n'.join(mes)
-    
-    def _debug_plain(self):
-        f = '[MClient] view.Wrap._debug_plain'
-        mes = [f'{f}:']
-        plain = []
-        for row in self.cells:
-            new_row = []
-            for cell in row:
-                text = f'({cell.rowno}, {cell.no}): {cell.text}'
-                new_row.append(text)
-            plain.append(new_row)
-        mes.append(str(plain))
-        return '\n'.join(mes)
-    
-    def _debug_code(self):
-        f = '[MClient] view.Wrap._debug_code'
-        mes = [f'{f}:']
-        code = []
-        for row in self.cells:
-            new_row = []
-            for cell in row:
-                text = f'({cell.rowno}, {cell.no}): {cell.code}'
-                new_row.append(text)
-            code.append(new_row)
-        mes.append(str(code))
-        return '\n'.join(mes)
-    
-    def debug(self):
-        f = '[MClient] view.Wrap.debug'
-        if not self.Success:
-            rep.cancel(f)
+        sources = set([block.source for block in self.blocks if block.source])
+        if len(sources) != 1:
+            rep.lazy(f)
             return
-        mes = [self._debug_cells()]
-        mes.append(self._debug_plain())
-        mes.append(self._debug_code())
-        return '\n\n'.join(mes)
+        count = 0
+        for block in self.blocks:
+            if block.type == 'source':
+                count += 1
+                block.text = ''
+        rep.matches(f, count)
     
-    def renumber(self):
-        f = '[MClient] view.Wrap.renumber'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        if not self.cells[0]:
-            self.Success = False
-            rep.empty(f)
-            return
-        no = 0
-        for i in range(len(self.cells)):
-            for j in range(len(self.cells[i])):
-                self.cells[i][j].no = no
-                self.cells[i][j].rowno = i
-                self.cells[i][j].colno = j
-                no += 1
+    def clear_duplicates(self):
+        f = '[MClient] view.Wrap.clear_duplicates'
+        source = dic = subj = wform = speech = transc = ''
+        for block in self.blocks:
+            if block.type == 'source':
+                if block.source == source:
+                    block.text = ''
+                else:
+                    source = block.source
+            if block.type == 'dic':
+                if block.dic == dic:
+                    block.text = ''
+                else:
+                    dic = block.dic
+            if block.type == 'subj':
+                if block.subj == subj:
+                    block.text = ''
+                else:
+                    subj = block.subj
+            if block.type == 'wform':
+                if block.wform == wform:
+                    block.text = ''
+                else:
+                    wform = block.wform
+            if block.type == 'speech':
+                if block.speech == speech:
+                    block.text = ''
+                else:
+                    speech = block.speech
+            if block.type == 'transc':
+                if block.transc == transc:
+                    block.text = ''
+                else:
+                    transc = block.transc
+    
+    def set_cell_text(self):
+        cell_dic = defaultdict(list)
+        for block in self.blocks:
+            if not block.Ignore and not block.Block:
+                cell_dic[block.cellno].append(block)
+        for cellno, cell in cell_dic.items():
+            cell_text = [block.text for block in cell]
+            cell_text = List(cell_text).space_items()
+            for block in cell:
+                block.cell_text = cell_text
     
     def format(self):
-        # Takes ~0.871s for 'set' on AMD E-300
-        f = '[MClient] view.Wrap.format'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        for row in self.cells:
-            for cell in row:
-                cell_code = []
-                for block in cell.blocks:
-                    cell_code.append(fmBlock(block, cell.colno).run())
-                cell.code = List(cell_code).space_items()
-    
-    def set_plain(self):
-        f = '[MClient] view.Wrap.set_plain'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        for row in self.cells:
-            new_row = []
-            for cell in row:
-                new_row.append(cell.text)
-            self.plain.append(new_row)
-    
-    def set_code(self):
-        f = '[MClient] view.Wrap.set_code'
-        if not self.Success:
-            rep.cancel(f)
-            return
-        for row in self.cells:
-            new_row = []
-            for cell in row:
-                new_row.append(cell.code)
-            self.code.append(new_row)
+        self.blocks = [fmBlock(block).run() for block in self.blocks]
     
     def run(self):
-        self.check()
+        self.set_phcell_nos()
+        self.set_first_fixed()
         self.wrap()
-        self.renumber()
+        self.clear_single_source()
+        self.clear_duplicates()
+        self.set_cell_text()
         self.format()
-        self.set_plain()
-        self.set_code()
-        return self.cells
-
-
-def is_phrase_type(cell):
-    for block in cell.blocks:
-        if block.type in ('phsubj', 'phrase', 'phcount'):
-            return True
-
-
-ORDER_SOURCES = OrderSources()
+        return self.blocks

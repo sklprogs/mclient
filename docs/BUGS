@@ -1,4 +1,35 @@
 all:
+- expanding subjects does not work
+- prioritization outputs wrong stat
+- at a long page, when hovering over panel buttons, the page goes down 1 screen
+- mdic, hello, MClient mode: When going down through first column, "smb" is
+changed to Phrases at the end.
+- mdic, hello, MClient mode: Fix sorting: do not take into account sources
+  if mode does not cover them (e.g., "амер." subjects should be put together)
+  them
+- mdic: cell -> absolute cell: Page Up is very slow
+- [blocks] Traceback (most recent call last):
+  File "/home/pete/bin/mclient/src/mclient.py", line 906, in quit
+    self.thread.end()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/pete/bin/mclient/src/keylistener/gui.py", line 70, in end
+    self.catcher.cancel()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/pete/bin/mclient/src/keylistener/gui.py", line 50, in cancel
+    self.sig_end.emit()
+    ^^^^^^^^^^^^
+RuntimeError: wrapped C/C++ object of type Catcher has been deleted
+Аварийный останов
+- hello -> алло [manual input]:
+  File "/home/pete/bin/mclient/src/table/gui.py", line 54, in update
+    self.arraydata[rowno][colno] = code
+- hello: cannot find "hello int"
+- *sometimes* going to next/previous page is too slow, see 'cell' (.mdic)
+- when some cells are blocked, Block button is off and its tooltip says some
+  blocks are blocked with 0 blocked subjects
+- настройка: pretty make fails ("oil&gas." is not escaped)
+- whoopee water: Сленг, but not blocked
+- if the 1st article is not found (e.g. "pile on to"), the history starts from 0
 - strong case: all sources, not set + wforms + speech + subj + dics + sources:
   wforms are duplicated and not prioritized
 - fend for: no phsubj
@@ -14,6 +45,8 @@ all:
 - rework Table: adjust column widths correctly
 
 mclient:
+- EN-RU: celadon: 2 cells are joined into 1 cell: "селадон (кит. фарфор
+светло-зеленого цвета эпохи Сун the Sung Dynasty) возлюбленный"
 - EN-RU: inpersonate: condition not observed
 - EN-RU: backbone: subjects not prioritized (special page?)
 - EN-RU: alcamo: trash in article

@@ -18,41 +18,11 @@ class Tag:
 
 
 
-class Cell:
-    
-    def __init__(self):
-        self.fixed_block = None
-        self.blocks = []
-        self.no = -1
-        self.rowno = -1
-        self.colno = -1
-        self.subjpr = -1
-        self.speechpr = -1
-        self.sourcepr = -1
-        self.code = ''
-        self.speech = ''
-        self.source = ''
-        self.dic = ''
-        self.subj = ''
-        self.text = ''
-        self.transc = ''
-        self.url = ''
-        self.wform = ''
-        self.col1 = ''
-        self.col2 = ''
-        self.col3 = ''
-        self.col4 = ''
-        self.col5 = ''
-        self.col6 = ''
-
-
-
 class Block:
     ''' Cannot be reimported in sources since we would need to load this module
         from different places.    
     '''
     def __init__(self):
-        self.cellno = -1
         self.subj = ''
         self.subjf = ''
         self.text = ''
@@ -63,6 +33,34 @@ class Block:
         self.type = 'comment'
         self.dic = ''
         self.source = ''
+        # Preserve original order after sorting
+        self.no = -1
+        # This is assigned in sources that are processed once; do not reset
+        self.cellno = -1
+        self.Delete = False
+        self.speech = ''
+        self.speechf = ''
+        self.transc = ''
+        self.wform = ''
+        self.term = ''
+        self.reset()
+    
+    def reset(self):
+        self.Ignore = False
+        self.Block = False
+        self.rowno = -1
+        self.colno = -1
+        self.subjpr = -1
+        self.speechpr = -1
+        self.sourcepr = -1
+        self.cell_text = ''
+        self.code = ''
+        self.col1 = ''
+        self.col2 = ''
+        self.col3 = ''
+        self.col4 = ''
+        self.col5 = ''
+        self.col6 = ''
 
 
 

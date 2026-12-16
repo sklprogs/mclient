@@ -152,7 +152,8 @@ class Trash:
         f = '[MClient] sources.multitrancom.elems.Trash.remove_year'
         old_len = len(self.blocks)
         self.blocks = [block for block in self.blocks \
-                      if not block.url.startswith('a=506&pl=')]
+                      if not block.url.startswith('a=506&pl=') \
+                      and not (block.type == 'comment' and block.text == '|')]
         rep.matches(f, old_len-len(self.blocks))
     
     def run(self):
@@ -554,12 +555,6 @@ class Elems:
                 block.type = 'transc'
         rep.matches(f, count)
     
-    def delete_empty(self):
-        f = '[MClient] sources.multitrancom.elems.Elems.delete_empty'
-        old_len = len(self.blocks)
-        self.blocks = [block for block in self.blocks if block.text.strip()]
-        rep.matches(f, old_len-len(self.blocks))
-    
     def convert_user_subj(self):
         # "Gruzovik" and other entries that function as 'subj'
         f = '[MClient] sources.multitrancom.elems.Elems.convert_user_subj'
@@ -570,11 +565,14 @@ class Elems:
             and self.blocks[i-1].cellno != self.blocks[i].cellno:
                 count += 1
                 self.blocks[i].type = 'subj'
+                self.blocks[i].subj = self.blocks[i].subjf = self.blocks[i].text
             i += 1
         rep.matches(f, count)
     
     def set_see_also(self):
         # Example: "beg the question"
+        f = '[MClient] sources.multitrancom.elems.Elems.set_see_also'
+        count = 0
         i = 1
         while i < len(self.blocks):
             if self.blocks[i-1].type == 'term' \
@@ -585,7 +583,13 @@ class Elems:
                 self.blocks[i].cellno = self.blocks[i-1].cellno + 0.1
                 if not self.blocks[i-1].url:
                     self.blocks[i-1].url = self.blocks[i].url
+                count += 1
+                self.blocks[i-1].subj = self.blocks[i-1].subjf \
+                                      = self.blocks[i-1].text \
+                                      = self.blocks[i].subj \
+                                      = self.blocks[i].subjf = _('See also')
             i += 1
+        rep.matches(f, count)
     
     def strip_blocks(self):
         # Needed for 'phsubj' and such 'wform' as 'English Thesaurus'
@@ -666,8 +670,6 @@ class Elems:
         self.Parallel = itrash.Parallel
         self.Separate = iseparate.Separate or isuggest.Success
         self.set_not_found()
-        # Remove empty blocks only after removing trash
-        self.delete_empty()
         self.add_head()
         self.set_transc()
         self.separate_sp_transc()
