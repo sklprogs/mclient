@@ -267,7 +267,13 @@ class Wrap:
         self.rowno = -1
         self.colno = 0
         self.first_fixed = ''
+        self.phcell_nos = []
         self.HasPhsubj = False
+    
+    def set_phcell_nos(self):
+        for block in self.blocks:
+            if block.type == 'phrase':
+                self.phcell_nos.append(block.cellno)
     
     def set_first_fixed(self):
         types = COL_WIDTH.get_fixed_types()
@@ -316,13 +322,14 @@ class Wrap:
         if Empty:
             block.text = ''
             block.type = column.type
-        elif block.type == 'phrase' and column.type == self.first_fixed:
-            if self.HasPhsubj:
-                block.text = ''
-            else:
+        elif block.cellno in self.phcell_nos:
+            if column.type == self.first_fixed and not self.HasPhsubj:
                 self.HasPhsubj = True
                 block.text = _('Phrases')
                 block.type = 'phsubj'
+            else:
+                block.text = ''
+                block.type = column.type
         else:
             block = self._set_text_by_type(block, column)
             block.type = column.type
@@ -440,6 +447,7 @@ class Wrap:
         self.blocks = [fmBlock(block).run() for block in self.blocks]
     
     def run(self):
+        self.set_phcell_nos()
         self.set_first_fixed()
         self.wrap()
         self.clear_single_source()
