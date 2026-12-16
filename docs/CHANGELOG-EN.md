@@ -1,12 +1,14 @@
 (in development)
 * Remove duplicate cells
+
+## 8.1
 * Accelerate article loading
-* Make cell visibility check more precise
 * Refactor code, remove cells intermediate structure
 * Fix webpage export
 * Indicate empty blocks in .txt export
 * Selection of separate blocks is an alternative mode now
 * Improve logic of showing full cell contents
+* Make cell visibility check more precise
 
 ## 8.0.3
 * Remove "| year" block (multitran.com)
