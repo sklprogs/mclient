@@ -263,12 +263,12 @@ class View:
 class Wrap:
     
     def __init__(self, blocks):
-        self.blocks = blocks
         self.rowno = -1
         self.colno = 0
         self.first_fixed = ''
         self.phcell_nos = []
         self.HasPhsubj = False
+        self.blocks = blocks
     
     def set_phcell_nos(self):
         for block in self.blocks:
@@ -327,6 +327,7 @@ class Wrap:
                 self.HasPhsubj = True
                 block.text = _('Phrases')
                 block.type = 'phsubj'
+                block.url = ARTICLES.get_phurl()
             else:
                 block.text = ''
                 block.type = column.type
