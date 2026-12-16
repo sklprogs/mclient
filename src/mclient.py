@@ -77,20 +77,24 @@ class UpdateUI:
         mes = [_('Subject prioritization')]
         prioritized = ARTICLES.get_prioritized()
         # PrioritizeSubjects keeps prioritization of subjects in prior_block
-        if CONFIG.new['OrderCells'] and CONFIG.new['PrioritizeSubjects'] \
-        and prioritized and not self.Parallel:
+        prior_cond = CONFIG.new['OrderCells'] and CONFIG.new['PrioritizeSubjects']
+        if prior_cond and prioritized:
             gi.objs.get_panel().btn_pri.activate()
         else:
             gi.objs.get_panel().btn_pri.inactivate()
-        if CONFIG.new['OrderCells'] and CONFIG.new['PrioritizeSubjects']:
+        if prior_cond:
             mes.append(_('Status: ON'))
             PRIOR.gui.cbx_pri.enable()
         else:
             mes.append(_('Status: OFF'))
             PRIOR.gui.cbx_pri.disable()
         if prioritized:
-            sub = _('{} subjects were prioritized')
-            sub = sub.format(len(prioritized))
+            if prior_cond:
+                sub = _('{} subjects were prioritized')
+                sub = sub.format(len(prioritized))
+            else:
+                sub = _('{} subjects can be prioritized')
+                sub = sub.format(len(prioritized))
         else:
             sub = _('Nothing to prioritize')
         mes.append(sub)
@@ -103,7 +107,8 @@ class UpdateUI:
         blcount = 0
         subj = []
         for block in blocks:
-            if (block.Ignore or block.Block) and block.text:
+            # Only BLOCK is used for subjects
+            if block.Block and block.text:
                 blcount += 1
                 if not block.subj in subj:
                     subj.append(block.subj)
@@ -119,9 +124,14 @@ class UpdateUI:
             mes.append(_('Status: OFF'))
             BLOCK.gui.cbx_pri.disable()
         if blcount:
-            sub = _('Blocked {} blocks in {} subjects').format(blcount, len(subj))
+            if CONFIG.new['BlockSubjects']:
+                sub = _('{} blocks in {} subjects were blocked')
+                sub = sub.format(blcount, len(subj))
+            else:
+                sub = _('{} blocks in {} subjects can be blocked')
+                sub = sub.format(blcount, len(subj))
         else:
-            sub = _('Nothing was blocked')
+            sub = _('Nothing to block')
         mes.append(sub)
         gi.objs.panel.btn_blk.hint = '\n'.join(mes)
         gi.objs.panel.btn_blk.set_hint()
