@@ -9,6 +9,8 @@
 * Selection of separate blocks is an alternative mode now
 * Improve logic of showing full cell contents
 * Make cell visibility check more precise
+* Add 'Smart tool' mode
+* Improve storing the current selection
 
 ## 8.0.3
 * Remove "| year" block (multitran.com)
