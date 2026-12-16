@@ -33,7 +33,8 @@ class Settings(QWidget):
                      ,_('Word forms'), _('Transcriptions')
                      ,_('Parts of speech'), _('Do not set'))
         self.stitems = (_('Full'), PRODUCT, _('Multitran')
-                       ,_('Cut to the chase'), _('Clearness'), _('Custom'))
+                       ,_('Cut to the chase'), _('Clearness'), _('Smart tool')
+                       ,_('Custom'))
         self.spitems = (_('Noun'), _('Verb'), _('Adjective'), _('Abbreviation')
                        ,_('Adverb'), _('Preposition'), _('Pronoun'))
 
@@ -271,6 +272,14 @@ class Settings(QWidget):
                and self.opt_cl5.get() == _('Do not set') \
                and self.opt_cl6.get() == _('Do not set')
     
+    def _is_tool(self):
+        return self.opt_cl1.get() == _('Word forms') \
+               and self.opt_cl2.get() == _('Parts of speech') \
+               and self.opt_cl3.get() == _('Subjects') \
+               and self.opt_cl4.get() == _('Do not set') \
+               and self.opt_cl5.get() == _('Sources') \
+               and self.opt_cl6.get() == _('Do not set')
+    
     def update_style(self):
         if self._is_full():
             self.opt_stl.set(_('Full'))
@@ -282,6 +291,8 @@ class Settings(QWidget):
             self.opt_stl.set(_('Cut to the chase'))
         elif self._is_clearness():
             self.opt_stl.set(_('Clearness'))
+        elif self._is_tool():
+            self.opt_stl.set(_('Smart tool'))
         else:
             self.opt_stl.set(_('Custom'))
 
@@ -321,6 +332,13 @@ class Settings(QWidget):
             self.opt_cl3.set(_('Parts of speech'))
             self.opt_cl4.set(_('Word forms'))
             self.opt_cl5.set(_('Do not set'))
+            self.opt_cl6.set(_('Do not set'))
+        elif self.opt_stl.get() == _('Smart tool'):
+            self.opt_cl1.set(_('Word forms'))
+            self.opt_cl2.set(_('Parts of speech'))
+            self.opt_cl3.set(_('Subjects'))
+            self.opt_cl4.set(_('Do not set'))
+            self.opt_cl5.set(_('Sources'))
             self.opt_cl6.set(_('Do not set'))
         elif self.opt_stl.get() == _('Custom'):
             pass
