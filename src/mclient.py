@@ -359,16 +359,12 @@ class App:
     
     def go_phrases(self):
         f = '[MClient] mclient.App.go_phrases'
-        tuple_ = TABLE.logic.get_phsubj()
-        if not tuple_:
-            rep.empty(f)
+        block = TABLE.logic.get_phsubj()
+        if not block:
+            rep.lazy(f)
             return
-        text, url = tuple_[0], tuple_[1]
-        if not url:
-            rep.empty(f)
-            return
-        REQUEST.search = text
-        REQUEST.url = url
+        REQUEST.search = block.text
+        REQUEST.url = block.url
         mes = _('Open link: {}').format(REQUEST.url)
         Message(f, mes).show_info()
         self.load_article(REQUEST.search, REQUEST.url)
