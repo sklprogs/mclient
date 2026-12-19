@@ -317,6 +317,7 @@ class Table(QTableView):
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         self.setMouseTracking(True)
+        self.setAutoScroll(False)
     
     def show_borders(self, Show=False):
         self.setShowGrid(Show)

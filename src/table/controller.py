@@ -143,7 +143,7 @@ class Table:
             rep.empty(f)
             return
         self.logic.block = block
-        self.select()
+        self.select(Scroll=False)
     
     def update_cell(self, Select=False):
         f = '[MClient] table.controller.Table.update_cell'
@@ -153,7 +153,7 @@ class Table:
         self.logic.block = fm.Block(self.logic.block, Select).run()
         self.model.update(self.logic.block.rowno, self.logic.block.colno, self.logic.get_cell_code())
         
-    def select(self):
+    def select(self, Scroll=True):
         f = '[MClient] table.controller.Table.select'
         if not self.logic.check_block():
             rep.cancel(f)
@@ -161,7 +161,8 @@ class Table:
         index = self.model.index(self.logic.block.rowno, self.logic.block.colno)
         self.gui.set_cur_index(index)
         self.update_cell(CONFIG.new['BlockMode'])
-        self.scroll_block()
+        if Scroll:
+            self.scroll_block()
         if CONFIG.new['rows']['height'] > 0 \
         and (self.logic.block.rowno, self.logic.block.colno) in WIDE_ROWS \
         and CONFIG.new['popup']['show']:
@@ -230,12 +231,11 @@ class Table:
             if cur_page == max_page:
                 rep.lazy(f)
                 return
-        elif cur_page == 0:
-            rep.lazy(f)
-            return
-        if Forward:
             delta = 1
         else:
+            if cur_page == 0:
+                rep.lazy(f)
+                return
             delta = -1
         self.update_cell()
         row_min, row_max = self._get_page_limits(cur_page + delta)
