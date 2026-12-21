@@ -26,7 +26,8 @@ class Elems:
     
     def set_subjf(self):
         for block in self.blocks:
-            block.subjf = SUBJECTS.expand(block.subj)
+            if not block.subjf:
+                block.subjf = SUBJECTS.expand(block.subj)
     
     def set_phurl(self):
         f = '[MClient] cells.Elems.set_phurl'
@@ -254,6 +255,7 @@ class Elems:
         self.fill_fixed()
         # Do this only after self.fill_fixed
         self.set_subjf()
+        SUBJECTS.reset(self.art_subj)
         # Do this only after self.fill_fixed
         self.set_speechf()
         # Do this only after self.set_subjf but before self.remove_fixed
