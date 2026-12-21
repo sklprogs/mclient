@@ -1,7 +1,5 @@
 all:
-- expanding subjects does not work
-- prioritization outputs wrong stat
-- at a long page, when hovering over panel buttons, the page goes down 1 screen
+- prioritization stat does not update after applying settings
 - mdic, hello, MClient mode: When going down through first column, "smb" is
 changed to Phrases at the end.
 - mdic, hello, MClient mode: Fix sorting: do not take into account sources
